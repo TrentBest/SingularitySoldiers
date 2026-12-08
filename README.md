@@ -1,0 +1,108 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center">
+  <a href="https://github.com/TrentBest">
+    <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop — animated moniker" width="720" />
+  </a>
+</p>
+
+# SingularitySoldiers
+
+**The people behind the campaign. The systems behind the soldier. The stories that survive them.**
+
+SingularitySoldiers is the soldier-domain archive and learning companion for [raWWar](https://github.com/TrentBest/raWWar). It is where a visitor can understand how a soldier is organized, equipped, qualified, directed, supported, changed by experience, and remembered across a persistent war.
+
+This repository is being revived from an empty GitHub repository. There is no committed Unity implementation here to preserve or claim as working software. The first milestone establishes the domain, evidence rules, and an interactive browser experience. Soldier simulation remains owned by raWWar.
+
+## ✳️ 00 — Identity
+
+SingularitySoldiers is not a second combat simulator, an isolated character creator, or a collection of disconnected lore pages.
+
+It is a **domain companion**: a place to inspect soldier records and the systems that give those records meaning, then follow those people through the histories and campaigns in which they participate.
+
+The archive should ultimately be useful to three audiences:
+
+- **Players and visitors** who want to meet the people behind the battle.
+- **Designers and researchers** who want to understand the organization, behavior, logistics, and consequences of a soldier at scale.
+- **Developers and educators** who want a source-grounded explanation of the technology and its boundaries.
+
+## 🟦 01 — What it represents
+
+A soldier is more than a mesh, loadout, or health bar. The domain spans:
+
+- **Identity and belonging** — individual, faction, sub-faction, organization, unit, and assignment.
+- **Role and authority** — duties, orders, permissions, command relationships, and rules of engagement.
+- **Capability and readiness** — skills, qualifications, certifications, equipment, medical/readiness state, and prerequisites.
+- **Behavior and decisions** — current state, goals, context, constraints, shared gestures, and individual variation.
+- **Sustainment** — ammunition, equipment condition, supply, maintenance, transport, and recovery.
+- **Service and consequence** — deployments, actions, learning, injuries, survival, loss, and the people affected.
+- **Memory and narrative** — verified events, personal perspectives, institutional records, disputed accounts, and later remembrance.
+
+These are domain areas to model and verify, not a claim that all are already implemented in raWWar.
+
+## 🟣 02 — Why a separate companion exists
+
+raWWar is the authoritative war simulation and owns the runtime behavior and persistent consequences of its soldiers. That experience needs to remain focused on running the war.
+
+SingularitySoldiers gives the soldier domain room to be explained, explored, compared, and taught without moving simulation ownership into a documentation or presentation repository.
+
+The distinction is deliberate:
+
+> raWWar determines what happened. SingularitySoldiers helps people understand who was involved, what shaped their capabilities, and what those events meant.
+
+A record shown here must eventually be traceable to an authoritative raWWar identity or event. Until that integration exists, sample records are explicitly marked as illustrative fixtures.
+
+## 🩵 03 — How the Workshop fits together
+
+| System | Owns |
+|---|---|
+| [raWWar](https://github.com/TrentBest/raWWar) | Soldier simulation, world state, orders as executed, combat outcomes, and persistent consequences |
+| **SingularitySoldiers** | Soldier-domain reference, archive presentation, learning material, and soldier-focused exploration |
+| [StoryBuilder](https://github.com/TrentBest/StoryBuilder) | World bible, historical continuity, characters, campaigns, scenes, and narrative provenance |
+| [FSM_API](https://github.com/TrentBest/FSM_API) | Finite-state-machine and state/context primitives where adopted by the owning runtime |
+| [Gestures](https://github.com/TrentBest) | Shared behavior foundations and controlled variation, where the actual package contract supports it |
+| [Physics](https://github.com/TrentBest) | Physical interaction and consequences |
+| [Renderer](https://github.com/TrentBest/TheSingularityWorkshop.Renderer) / [Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize) | Rendering and visual representation; neither becomes the owner of soldier simulation |
+| [StoryBuilder](https://github.com/TrentBest/StoryBuilder) + [CiAi](https://github.com/TrentBest/TheSingularityWorkshop.CiAi) | Narrative coordination and governed development automation, respectively |
+
+The exact package/API integrations are **planned until source and tests prove them**. This repository must not invent dependency contracts or imply that a link is an executable integration.
+
+## 🟢 04 — See it in a minute
+
+The first browser experience is being built as a local, static archive: an editorial command archive with soldier dossiers, organizational context, capability explanations, and campaign-story entry points.
+
+The initial exhibit will use clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
+
+Once the site and validation are ready, its source will live in this repository and its deployment will be prepared through GitHub Actions. **No Pages deployment is authorized by this initial bootstrap.** Deployment remains a deliberate, separately approved operation.
+
+## 🟪 05 — Documentation and evidence
+
+Start here:
+
+- [Documentation index](DOCUMENTATION_INDEX.md)
+- [Domain model](docs/DOMAIN.md)
+- [Architecture and ownership](docs/ARCHITECTURE.md)
+- [Record and event provenance](docs/RECORD_PROVENANCE.md)
+- [Story and campaign coordination](docs/STORY_COORDINATION.md)
+- [Implementation status and evidence](docs/IMPLEMENTATION_STATUS.md)
+- [Gallery](docs/GALLERY.md)
+
+Documentation follows the Workshop's [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/master/DOCUMENTATION_STANDARD.md): source-backed claims, explicit evidence classes, honest diagrams, a reader-first journey, and no pretending that plans are implemented features.
+
+## Current status
+
+<badge>Revival bootstrap</badge>
+
+- Repository state at revival: empty; no source files, branches, or prior commits were available.
+- Domain: being defined against the raWWar ownership boundary.
+- Browser archive: planned initial implementation; not yet verified.
+- Live raWWar data integration: not implemented.
+- StoryBuilder continuity: coordination contract being established; no new canon is asserted here.
+- CI / CiAi: validation and automation integration to be established against the actual workflow contracts.
+- GitHub Pages: not deployed.
+
+---
+
+**Build the soldier. Understand the system. Remember the person.**
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
