@@ -37,7 +37,6 @@
     "############"
   ];
   const player = { x:6.0, y:9.0, angle:-Math.PI/2 };
-  const start = { ...player };
   let width=0, height=0, dpr=1, running=false, introTimer=null, beat=0, last=0, selected=null, helpVisible=false;
   const fov=Math.PI/3;
   function resize(){
