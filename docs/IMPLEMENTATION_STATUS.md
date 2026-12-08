@@ -23,7 +23,7 @@ Update this ledger whenever source, tests, or deployment state changes.
 | First-person Archive Outpost | Implemented prototype; browser review pending | [Outpost](../outpost.html), [Gallery](GALLERY.md); no live simulation or Renderer/Visualize integration |
 | Searchable dossier archive | Implemented with synthetic fixtures | [Gallery](GALLERY.md); browser review pending |
 | Automated site validation | Workflow configured; execution unverified | GitHub Actions job failed before runner steps were reported; inspect repository Actions availability/startup |
-| CiAi ADP registration | Not configured | Requires actual approved profile and immutable workflow contract |
+| CiAi declarations | Implemented; validation pending | [Manifest](../.ciai/repository.json), [progress](../.ciai/progress.json), [integration boundary](CI_AI_INTEGRATION.md); ADP remains null/disabled |
 | GitHub Pages | Not deployed | Manual-only staging/deployment workflow prepared; no dispatch performed |
 
 ## Evidence rules
@@ -52,9 +52,9 @@ A workflow file existing is not proof that it passed. A successful site build is
 
 - Active branch: `development`; default branch remains `main`; the observed branch set is `main` + `development`, not the required `development` + `master`.
 - Repository visibility remains private.
-- Latest observed Archive Verification run for the preceding revision: [run #48008018371](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48008018371). GitHub reported the job failed, but the connector returned no step records or job logs. This does not establish that the validator itself failed.
-- Latest observed Sith Policy run: [run #48008018376](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48008018376). Its runner/step outcome still needs diagnosis.
+- Latest observed Archive Verification run before the latest CiAi declaration/validator changes: [run #48189632518](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48189632518). GitHub reported the job failed, but the connector returned no step records or job logs. This does not establish that the validator itself failed.
+- Latest observed Sith Policy run before the latest CiAi declaration/validator changes: [run #48189632531](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48189632531). Its runner/step outcome still needs diagnosis.
 - Pages workflow remains manual-only, with pinned actions. No deployment dispatch or deployment has occurred.
 - The Pages site is intended to be public. Do not change repository visibility merely to make Pages eligible; confirm the account plan and Pages settings first.
 
-The first-person outpost and its touch controls are committed to `development`; browser execution, responsive review, CI execution, and Pages artifact inspection remain outstanding.
+The first-person outpost, touch controls, CiAi manifest, and unassessed progress declaration are committed to `development`; browser execution, responsive review, CiAi contract validation, CI execution, and Pages artifact inspection remain outstanding.
