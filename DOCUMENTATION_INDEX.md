@@ -14,7 +14,9 @@ SingularitySoldiers is a soldier-domain archive and learning companion for raWWa
 - [Record and event provenance](docs/RECORD_PROVENANCE.md) — identity, event lineage, and the difference between live data, fixtures, and canon.
 - [Story and campaign coordination](docs/STORY_COORDINATION.md) — StoryBuilder boundaries, historical scale, and continuity workflow.
 - [CiAi integration](docs/CI_AI_INTEGRATION.md) — repository checks, policy reporting, and the deployment gate.
-- [Implementation status](docs/IMPLEMENTATION_STATUS.md) — verified, source-checked, planned, and blocked work.\n- [UML and use-case inventory](docs/UML/README.md) — view coverage, provenance, and visitor goals.\n- [Use cases](docs/UML/USE_CASES.md) — visitor goals and evidence.
+- [Implementation status](docs/IMPLEMENTATION_STATUS.md) — verified, source-checked, planned, and blocked work.
+- [UML and use-case inventory](docs/UML/README.md) — view coverage, provenance, and visitor goals.
+- [Use cases](docs/UML/USE_CASES.md) — visitor goals and evidence.
 
 ## Evidence classes
 
