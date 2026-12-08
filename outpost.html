@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d16">
+  <meta name="description" content="Enter the SingularitySoldiers archive outpost: an illustrative first-person exploration of soldier identity, capability, readiness, and service.">
+  <title>Archive Outpost | SingularitySoldiers</title>
+  <link rel="stylesheet" href="assets/outpost.css">
+  <script src="assets/outpost.js" defer></script>
+</head>
+<body>
+  <main id="experience" aria-label="SingularitySoldiers first-person archive outpost">
+    <canvas id="world" aria-label="First-person view of the archive outpost. Use WASD or arrow keys to move and turn."></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="hud-top">
+      <a class="insignia" href="index.html" aria-label="Return to personnel archive">SS</a>
+      <div><strong>SINGULARITY SOLDIERS</strong><small>PERSONNEL ARCHIVE / OUTPOST 01</small></div>
+      <div class="live-state"><i></i><span>LOCAL EXHIBIT</span><b>FIXTURE DATA</b></div>
+    </header>
+    <div class="reticle" aria-hidden="true"><i></i><b></b></div>
+    <div class="location-readout"><small>SECTOR / ARCHIVE RING</small><strong id="sector">ARRIVAL CHAMBER</strong><span id="coordinates">GRID 06 : 08</span></div>
+    <div class="interaction-prompt" id="prompt" aria-live="polite">LOOK TOWARD A TERMINAL · LEFT CLICK TO INSPECT</div>
+    <div class="controls-help" id="controls-help">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span>
+      <span><kbd>←</kbd><kbd>→</kbd> TURN</span>
+      <span><kbd>CLICK</kbd> INTERACT</span>
+      <span><kbd>ESC</kbd> PAUSE</span>
+    </div>
+    <button class="manual-link" id="help-toggle" type="button">CONTROLS / HELP</button>
+    <section class="projection" id="projection" aria-live="polite" hidden>
+      <button class="projection-close" id="projection-close" type="button" aria-label="Close projection">×</button>
+      <p class="eyebrow" id="projection-kicker">ARCHIVE TERMINAL / 001</p>
+      <h1 id="projection-title">Identity & belonging</h1>
+      <p id="projection-copy"></p>
+      <div class="projection-evidence"><span>RECORD CLASS</span><b>ILLUSTRATIVE FIXTURE</b></div>
+      <a id="projection-link" href="index.html#personnel">OPEN PERSONNEL ARCHIVE ↗</a>
+    </section>
+    <section class="arrival" id="arrival">
+      <div class="arrival-grid"></div>
+      <div class="arrival-copy">
+        <p class="eyebrow"><span></span> SINGULARITY WORKSHOP / DOMAIN OUTPOST</p>
+        <p class="arrival-index" id="arrival-index">ARRIVAL SEQUENCE / 01</p>
+        <h1 id="arrival-title">A soldier is<br><em>more than a unit.</em></h1>
+        <p id="arrival-copy">Enter the archive built around the person behind the callsign — and the systems, choices, and consequences that shape a life of service.</p>
+        <div class="arrival-meta"><span>RAWWAR COMPANION</span><span>NO LIVE SIMULATION CONNECTION</span></div>
+        <div class="arrival-actions">
+          <button class="primary" id="explore" type="button">SKIP / EXPLORE NOW ↗</button>
+          <button class="secondary" id="replay" type="button">REPLAY INTRO</button>
+        </div>
+      </div>
+      <div class="arrival-mark" aria-hidden="true"><div class="mark-ring"></div><div class="mark-ring two"></div><div class="mark-core">✳</div><span>PERSON / SYSTEM / MEMORY</span></div>
+      <div class="arrival-progress"><i id="arrival-progress"></i></div>
+    </section>
+    <section class="pause-screen" id="pause-screen" hidden>
+      <p class="eyebrow">OUTPOST PAUSED</p><h2>Take a moment.</h2>
+      <p>Your place in the archive is preserved for this visit.</p>
+      <button class="primary" id="resume" type="button">RESUME EXPLORATION</button>
+      <a href="index.html">RETURN TO PERSONNEL ARCHIVE ↗</a>
+      <button class="secondary" id="replay-pause" type="button">REPLAY ARRIVAL</button>
+    </section>
+    <footer class="hud-bottom"><span>THE SINGULARITY WORKSHOP</span><span>EVERY RECORD HAS A SOURCE / EVERY STORY HAS A STATUS</span><a href="field-manual.html">FIELD MANUAL ↗</a></footer>
+  </main>
+</body>
+</html>
