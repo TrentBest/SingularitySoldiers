@@ -12,7 +12,7 @@ A passing static-site check is not proof of raWWar integration, simulation behav
 
 The Workshop's CiAi repository contains its own .NET contract-verification workflow and an advisory Sith Policy workflow. The package-specific build/pack gate is not directly applicable to this static site. Do not copy a NuGet pipeline or manufacture a package merely to claim CiAi adoption.
 
-The intended integration path is:
+The repository now has a read-only Sith Policy workflow based on CiAi's advisory branch inventory approach. It does not mutate refs or publish generated files. The initial branch inventory is `main` + `development`, so it correctly reports a deviation from the permanent `development` + `master` policy. The connector used for this revival does not expose branch rename/delete or default-branch administration.\n\nThe intended next integration path is:
 1. retain a small repository-local validation workflow;
 2. adopt CiAi's repository/branch policy reporting in read-only mode;
 3. register this repository with the Workshop's autonomous development pipeline when its actual profile/approval contract is available;
@@ -27,7 +27,7 @@ A read-only policy report should expose the observed branch inventory. Resolve t
 
 ## Deployment gate
 
-The Pages workflow is intentionally manual-only. It may build and deploy only when a maintainer deliberately dispatches it from the intended revision after reviewing the artifact. The workflow is not triggered by push or pull request. This bootstrap does not change repository Pages settings and does not dispatch the deployment workflow.
+The Pages workflow is intentionally manual-only. It validates and stages only the archive, assets, and documentation into a `site/` artifact; it is not triggered by push or pull request. It may build and deploy only when a maintainer deliberately dispatches it from the intended revision after reviewing the artifact. The workflow is not triggered by push or pull request. This bootstrap does not change repository Pages settings and does not dispatch the deployment workflow.
 
 ## Future ADP contract
 
