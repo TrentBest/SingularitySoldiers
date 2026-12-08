@@ -37,3 +37,4 @@ The timeline distinguishes operational events from later interpretation and narr
 Open [index.html](../index.html) in a modern browser. The site uses local HTML, CSS, and JavaScript only. It requires no build tool or network connection for the core archive.
 
 For validation, run `python scripts/validate_site.py`. All people and service events in the initial exhibit are fictional fixtures.
+\n## Field manual\n\nThe visitor-facing [Field Manual](../field-manual.html) summarizes the domain, ownership boundaries, evidence classes, and StoryBuilder continuity rules in a Pages-compatible HTML document. The full maintainer documentation remains in the repository's Markdown reference set.\n
