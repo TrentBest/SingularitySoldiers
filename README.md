@@ -84,6 +84,7 @@ Start here:
 - [Record and event provenance](docs/RECORD_PROVENANCE.md)
 - [Story and campaign coordination](docs/STORY_COORDINATION.md)
 - [Implementation status and evidence](docs/IMPLEMENTATION_STATUS.md)
+- [CiAi repository declaration](docs/CI_AI_INTEGRATION.md)
 - [Gallery](docs/GALLERY.md)
 
 Documentation follows the Workshop's [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/master/DOCUMENTATION_STANDARD.md): source-backed claims, explicit evidence classes, honest diagrams, a reader-first journey, and no pretending that plans are implemented features.
