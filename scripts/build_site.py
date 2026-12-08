@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage only the public archive and its documentation for GitHub Pages."""
+"""Stage only the public archive experience for GitHub Pages."""
 from pathlib import Path
 import shutil
 
@@ -13,7 +13,6 @@ def main():
     shutil.copy2(ROOT / "index.html", SITE / "index.html")
     shutil.copy2(ROOT / "field-manual.html", SITE / "field-manual.html")
     shutil.copytree(ROOT / "assets", SITE / "assets")
-    shutil.copytree(ROOT / "docs", SITE / "docs")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
     print(f"Staged static archive at {SITE}")
 
