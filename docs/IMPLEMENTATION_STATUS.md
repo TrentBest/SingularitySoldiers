@@ -20,7 +20,8 @@ Update this ledger whenever source, tests, or deployment state changes.
 | Live soldier data | Not implemented | Requires authoritative raWWar read contract and adapter |
 | Event provenance | Target contract | [Record provenance](RECORD_PROVENANCE.md) |
 | StoryBuilder coordination | Proposed workflow | [Story coordination](STORY_COORDINATION.md) |
-| Static archive UI | Implemented as a static fixture-driven exhibit | [Gallery](GALLERY.md); browser review pending |
+| First-person Archive Outpost | Implemented prototype; browser review pending | [Outpost](../outpost.html), [Gallery](GALLERY.md); no live simulation or Renderer/Visualize integration |
+| Searchable dossier archive | Implemented with synthetic fixtures | [Gallery](GALLERY.md); browser review pending |
 | Automated site validation | Workflow configured; execution unverified | GitHub Actions job failed before runner steps were reported; inspect repository Actions availability/startup |
 | CiAi ADP registration | Not configured | Requires actual approved profile and immutable workflow contract |
 | GitHub Pages | Not deployed | Manual-only staging/deployment workflow prepared; no dispatch performed |
@@ -29,17 +30,17 @@ Update this ledger whenever source, tests, or deployment state changes.
 
 **Verified** means built or run against a named commit with reproducible steps. **Source-checked** means inspected in source but not executed. **Fixture** means synthetic data used to test or demonstrate the interface. **Conceptual** means authored design, not an implementation claim. **Planned** means accepted next work, not yet present.
 
-A workflow file existing is not proof that it passed. A successful site build is not proof that the page is deployed. A displayed dossier is not proof of live raWWar integration.
+A workflow file existing is not proof that it passed. A successful site build is not proof that the page is deployed. A displayed dossier is not proof of live raWWar integration. A first-person browser scene is not proof of Renderer/Visualize integration.
 
 ## Immediate next steps
 
-1. Complete the static archive and its validation script.
-2. Run validation locally and through GitHub Actions.
-3. Review the exhibit and revise against the Workshop visual bar.
-4. Coordinate the first proposed campaign record with StoryBuilder.
+1. Review the outpost in desktop and mobile browsers; verify movement, collision, terminal selection, keyboard focus, and reduced-motion behavior.
+2. Execute the Python validator and JavaScript syntax check in CI; resolve the Actions runner/startup failure.
+3. Refine the scene against StoryBuilder's cinematic contract and owner feedback.
+4. Complete the first proposed StoryBuilder campaign record with two perspectives and a continuity ledger.
 5. Define a source-derived raWWar soldier/event contract before building a live adapter.
 6. Resolve the bootstrap branch exception and register the repo with CiAi ADP.
-7. Request deployment approval only after the experience is ready.
+7. Verify private-repository Pages eligibility and repository settings before any deployment.
 
 ## Coordination and operational follow-up
 
