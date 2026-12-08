@@ -53,4 +53,5 @@ Before the first deployment:
 - only then dispatch the manual workflow from the reviewed revision.
 
 No repository visibility or Pages settings have been changed in this revival.
-\nThe Pages staging script publishes only `index.html`, `field-manual.html`, and the required assets. It does not publish maintainer-only Markdown documentation, workflow files, scripts, or repository metadata.\n
+
+The Pages staging script publishes only `index.html`, `field-manual.html`, and the required assets. It does not publish maintainer-only Markdown documentation, workflow files, scripts, or repository metadata.
