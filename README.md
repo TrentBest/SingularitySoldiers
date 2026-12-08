@@ -68,7 +68,7 @@ The exact package/API integrations are **planned until source and tests prove th
 
 ## 🟢 04 — See it in a minute
 
-The first browser experience is implemented as a local, static archive: an editorial command archive with soldier dossiers, organizational context, capability explanations, and campaign-story entry points. A companion [Field Manual](field-manual.html) explains the domain and evidence boundaries.
+The first browser experience is implemented as a local, static archive: an editorial command archive with soldier dossiers spanning identity, organizational chain, authority, qualifications, readiness, equipment, sustainment, behavior, and service history, plus campaign-story entry points. A companion [Field Manual](field-manual.html) explains the domain and evidence boundaries.
 
 The initial exhibit uses clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
 
