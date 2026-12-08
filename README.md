@@ -98,7 +98,7 @@ Documentation follows the Workshop's [FSM_COS Documentation Standard](https://gi
 - Browser experience: first-person outpost prototype and searchable fixture-driven archive implemented; browser review and CI verification remain outstanding.
 - Live raWWar data integration: not implemented.
 - StoryBuilder continuity: coordination contract documented; no new canon is asserted here.
-- CI / CiAi: repository-local validation and read-only Sith branch reporting are configured; GitHub Actions jobs are currently failing before any runner steps execute.
+- CI / CiAi: repository-local validation, read-only Sith reporting, and CiAi manifest/progress declarations are configured; the reusable CiAi validator and ADP enrollment remain disabled. GitHub Actions jobs are currently failing before any runner steps execute.
 - GitHub Pages: staging workflow prepared and manual-only; not deployed.
 
 ---
