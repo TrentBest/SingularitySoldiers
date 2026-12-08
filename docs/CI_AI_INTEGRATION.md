@@ -34,3 +34,4 @@ The Pages workflow is intentionally manual-only. It validates and stages only th
 Before connecting this repository to the autonomous pipeline, record the selected CiAi profile and exact configuration entry point; immutable approved workflow SHA where required; allowed paths and repository scope; validation commands/evidence outputs; actions explicitly excluded from automation; and who authorizes Pages deployment and release operations.
 
 The pipeline must not infer authorization to publish, release, deploy, or delete a branch from a successful test run.
+\n## Open operational follow-up\n\n[SingularitySoldiers issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1) tracks the Actions startup failure and initial branch-policy exception. The workflow runs are being created, but GitHub reports failed jobs with no runner assignment and no step records. The validation script must not be called passed until a run executes its steps successfully.\n
