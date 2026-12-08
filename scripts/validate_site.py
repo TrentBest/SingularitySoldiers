@@ -94,9 +94,25 @@ def main():
         for marker in ('id="world"', 'id="arrival"', "SKIP / EXPLORE NOW", "WASD", "ILLUSTRATIVE FIXTURE", "StoryBuilder"):
             if marker not in outpost_text:
                 ERRORS.append(f"first-person outpost is missing marker: {marker}")
-        for asset in ("assets/outpost.css", "assets/outpost.js"):
-            if not (ROOT / asset).is_file():
-                ERRORS.append(f"first-person outpost asset is missing: {asset}")
+        outpost_parser = SiteParser()
+        outpost_parser.feed(outpost_text)
+        outpost_duplicates = sorted({item for item in outpost_parser.ids if outpost_parser.ids.count(item) > 1})
+        if outpost_duplicates:
+            ERRORS.append("duplicate outpost HTML ids: " + ", ".join(outpost_duplicates))
+        for tag, href in outpost_parser.links:
+            if href.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
+                continue
+            target = href.split("#", 1)[0]
+            if target and not (ROOT / target).resolve().is_file():
+                ERRORS.append(f"broken outpost {tag} link: {href}")
+        for src in outpost_parser.scripts:
+            if src.startswith(("https://", "http://")) or not (ROOT / src).is_file():
+                ERRORS.append(f"missing or external outpost script: {src}")
+    outpost_css = ROOT / "assets/outpost.css"
+    if not outpost_css.is_file():
+        ERRORS.append("assets/outpost.css is missing")
+    elif "prefers-reduced-motion" not in outpost_css.read_text(encoding="utf-8"):
+        ERRORS.append("outpost CSS must include prefers-reduced-motion treatment")
     outpost_js = ROOT / "assets/outpost.js"
     if outpost_js.is_file():
         source = outpost_js.read_text(encoding="utf-8")
@@ -142,8 +158,12 @@ def main():
         ids = [item.get("id") for item in workstreams]
         if progress.get("schema") != "ciai.progress.v1" or progress.get("repository") != "TrentBest/SingularitySoldiers":
             ERRORS.append("CiAi progress declaration identity/schema is invalid")
-        if sum(weights) != 100 or len(ids) != len(set(ids)):
-            ERRORS.append("CiAi progress weights must total 100 and workstream IDs must be unique")
+        if not all(isinstance(weight, int) and weight > 0 for weight in weights):
+            ERRORS.append("CiAi progress weights must be positive integers")
+        elif sum(weights) != 100:
+            ERRORS.append("CiAi progress weights must total 100")
+        if len(ids) != len(set(ids)):
+            ERRORS.append("CiAi progress workstream IDs must be unique")
         for item in workstreams:
             if item.get("assessmentStatus") == "not-assessed" and item.get("completionPercent") is not None:
                 ERRORS.append(f"unassessed CiAi workstream must have null completion: {item.get('id')}")
