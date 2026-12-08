@@ -1,18 +1,30 @@
 # Gallery
 
-**A soldier is a person in a system, not a unit icon.** The archive lets a visitor move from an individual dossier to the organization, capability, behavior, sustainment, and history that explain that person's place in the campaign.
+**A soldier is a person in a system, not a unit icon.** The visitor enters an archive outpost, explores its terminals, and then inspects the detailed personnel records behind the exhibits.
 
-## Exhibit 01 — Personnel archive
+## Exhibit 01 — Archive Outpost
+
+**Status: first-person browser prototype; review pending.**
+
+A skippable five-beat arrival introduces the domain, ownership boundaries, fixture status, and exploration controls. The visitor enters a ray-cast browser environment, moves with WASD or arrow keys, turns with the arrow keys, and left-clicks a terminal in view to open an in-world dossier projection.
+
+The three terminals introduce identity and belonging; capability, authorization, and readiness; and service, memory, and StoryBuilder continuity. The visitor can leave each projection for the corresponding personnel, organization, systems, or story reference.
+
+**It proves:** a local browser-only first-person teaching environment and bounded terminal interactions are implemented in source.
+
+**It does not prove:** live raWWar simulation, authoritative soldier records, Renderer/Visualize integration, physics-backed movement, or StoryBuilder data integration. The terminal records are authored explanations and the associated dossiers remain synthetic fixtures.
+
+## Exhibit 02 — Personnel archive
 
 **Status: fixture-driven initial implementation.**
 
-The archive presents synthetic soldier dossiers. It demonstrates identity, organizational chain, assignment, authority/permissions, qualification evidence, readiness dimensions, equipment condition, sustainment, behavior snapshot, and service timeline.
+The searchable archive presents synthetic soldier dossiers. It demonstrates identity, organizational chain, assignment, authority/permissions, qualification evidence, readiness dimensions, equipment condition, sustainment, behavior snapshot, and service timeline.
 
 **It proves:** the static interface can organize and explain a soldier-domain record.
 
 **It does not prove:** raWWar implements these fields, the records exist in a simulation, or the UI is connected to live data.
 
-## Exhibit 02 — Organizational chain
+## Exhibit 03 — Organizational chain
 
 **Status: conceptual model.**
 
@@ -20,13 +32,13 @@ The archive presents synthetic soldier dossiers. It demonstrates identity, organ
 
 The hierarchy teaches where a soldier belongs. Temporary attachments, command relationships, and task assignments require separate relationship edges.
 
-## Exhibit 03 — Capability and readiness
+## Exhibit 04 — Capability and readiness
 
 **Status: conceptual model with fixture examples.**
 
 The exhibit separates qualifications (evidence-backed capability), authorization (permission to act), readiness (contextual availability), and equipment state (what is actually assigned and serviceable).
 
-## Exhibit 04 — Service and memory
+## Exhibit 05 — Service and memory
 
 **Status: conceptual model with fixture events.**
 
@@ -34,7 +46,7 @@ The timeline distinguishes operational events from later interpretation and narr
 
 ## Reproduce
 
-Open [index.html](../index.html) in a modern browser. The site uses local HTML, CSS, and JavaScript only. It requires no build tool or network connection for the core archive.
+Open [outpost.html](../outpost.html) in a modern browser for the first-person prototype, or [index.html](../index.html) for the personnel archive. Both use local HTML, CSS, and JavaScript only. The outpost supports keyboard movement and turning; mouse interaction opens the terminal currently under the reticle.
 
 For validation, run `python scripts/validate_site.py`. All people and service events in the initial exhibit are fictional fixtures.
 
