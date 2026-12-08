@@ -41,6 +41,14 @@ The Story Foundation is working intent, not automatic canon. Proposed arcs remai
 
 The first useful collaboration is a small StoryBuilder campaign record with one clearly labeled proposed historical window, one unit and a small cast, one scene from two perspectives, a continuity ledger distinguishing known facts/proposals/open questions, and a mapping table reserved for future raWWar event IDs. This proves the collaboration model without asserting unsupported war history.
 
+## Pages experience hand-off
+
+The visitor-facing opening and exploration flow follows StoryBuilder's proposed [Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md) and [Ecosystem Narrative Charter](https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_NARRATIVE_CHARTER.md). SingularitySoldiers chooses first-person exploration because the soldier archive is an explorable place of records and perspectives.
+
+The current browser prototype implements a skippable five-beat arrival and three interactive archive terminals. Its scene is illustrative: no authoritative raWWar soldier/event feed, StoryBuilder workspace feed, Renderer backend, Visualize backend, or CreatorNetwork media delivery is connected. Audio is intentionally absent; the scene remains silent and understandable without it. The next StoryBuilder collaboration slice should supply a proposed campaign record, a small cast and unit, and two perspectives with explicit proposal/canon status. Operational event IDs remain placeholders until raWWar exposes them.
+
+The outpost's visitor sequence is: arrival; purpose; composition and ownership; illustrative proof; and handoff into the dossier archive, field manual, or StoryBuilder campaign record. This is a repository-owned prototype and does not imply that StoryBuilder authored or approved new canon.
+
 ## Coordination thread
 
 The initial hand-off is tracked in [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39). It asks StoryBuilder to develop one proposed historical window and a small multi-perspective campaign slice without asserting new canon or inventing raWWar event IDs.
