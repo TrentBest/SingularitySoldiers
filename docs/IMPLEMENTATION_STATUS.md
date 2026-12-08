@@ -47,14 +47,13 @@ A workflow file existing is not proof that it passed. A successful site build is
 - Actions startup / branch-policy exception: [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1)
 - Pages workflow: manual-only; no deployment dispatch has occurred.
 
-## Latest verified repository state
+## Latest observed repository state before this implementation pass
 
-- Active branch: `development`; current observed head: `7ee3b1d914679437e096595ba3b5ad415cedeaa1`.
-- Default branch remains `main`; observed branch set is `main` + `development`, not the required `development` + `master`.
+- Active branch: `development`; default branch remains `main`; the observed branch set is `main` + `development`, not the required `development` + `master`.
 - Repository visibility remains private.
-- The archive and visitor-facing [Field Manual](../field-manual.html) are committed. Dossiers now expose organizational chain, assignment/authority, qualification evidence, readiness dimensions, equipment condition, sustainment, behavior context, and service history. The Pages build stages only the archive, field manual, and required assets.
-- Latest Archive Verification run: [latest Archive Verification run #48007963576](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48007963576). GitHub again reported `runner_id=0` and an empty step list, so no validation command ran.. GitHub reported the job as failed with `runner_id=0` and no step records. The validation script therefore has not been executed by that workflow; this is not evidence that the script's checks failed.
-- Pages deployment workflow is manual-only, with the deploy action pinned to a verified v4 commit. No deployment dispatch or deployment has occurred.
-- GitHub Pages eligibility for this private repository depends on the account plan; the published site is publicly accessible even when the source repository is private, subject to GitHub's plan/enterprise controls. See [GitHub Pages availability](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+- Latest observed Archive Verification run for the preceding revision: [run #48008018371](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48008018371). GitHub reported the job failed, but the connector returned no step records or job logs. This does not establish that the validator itself failed.
+- Latest observed Sith Policy run: [run #48008018376](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48008018376). Its runner/step outcome still needs diagnosis.
+- Pages workflow remains manual-only, with pinned actions. No deployment dispatch or deployment has occurred.
+- The Pages site is intended to be public. Do not change repository visibility merely to make Pages eligible; confirm the account plan and Pages settings first.
 
-The JavaScript source was syntax-parsed during repository inspection, and the HTML IDs, fixture warning, reduced-motion stylesheet, field-manual link, and domain-field markers were checked. These source-level checks do not replace executing the repository's Python validator or a browser review.
+The first-person outpost and its touch controls are committed to `development`; browser execution, responsive review, CI execution, and Pages artifact inspection remain outstanding.
