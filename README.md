@@ -68,11 +68,11 @@ The exact package/API integrations are **planned until source and tests prove th
 
 ## 🟢 04 — See it in a minute
 
-The first browser experience is being built as a local, static archive: an editorial command archive with soldier dossiers, organizational context, capability explanations, and campaign-story entry points.
+The first browser experience is implemented as a local, static archive: an editorial command archive with soldier dossiers, organizational context, capability explanations, and campaign-story entry points. A companion [Field Manual](field-manual.html) explains the domain and evidence boundaries.
 
-The initial exhibit will use clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
+The initial exhibit uses clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
 
-Once the site and validation are ready, its source will live in this repository and its deployment will be prepared through GitHub Actions. **No Pages deployment is authorized by this initial bootstrap.** Deployment remains a deliberate, separately approved operation.
+The source, field manual, validation script, and manual-only Pages workflow now live in this repository. Structural source inspection has been performed; GitHub Actions has not yet executed its job steps. **No Pages deployment is authorized by this initial bootstrap.** Deployment remains a deliberate, separately approved operation.
 
 ## 🟪 05 — Documentation and evidence
 
