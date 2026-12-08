@@ -12,7 +12,9 @@ A passing static-site check is not proof of raWWar integration, simulation behav
 
 The Workshop's CiAi repository contains its own .NET contract-verification workflow and an advisory Sith Policy workflow. The package-specific build/pack gate is not directly applicable to this static site. Do not copy a NuGet pipeline or manufacture a package merely to claim CiAi adoption.
 
-The repository now has a read-only Sith Policy workflow based on CiAi's advisory branch inventory approach. It does not mutate refs or publish generated files. The initial branch inventory is `main` + `development`, so it correctly reports a deviation from the permanent `development` + `master` policy. The connector used for this revival does not expose branch rename/delete or default-branch administration.\n\nThe intended next integration path is:
+The repository now has a read-only Sith Policy workflow based on CiAi's advisory branch inventory approach. It does not mutate refs or publish generated files. The initial branch inventory is `main` + `development`, so it correctly reports a deviation from the permanent `development` + `master` policy. The connector used for this revival does not expose branch rename/delete or default-branch administration.
+
+The intended next integration path is:
 1. retain a small repository-local validation workflow;
 2. adopt CiAi's repository/branch policy reporting in read-only mode;
 3. register this repository with the Workshop's autonomous development pipeline when its actual profile/approval contract is available;
@@ -34,4 +36,7 @@ The Pages workflow is intentionally manual-only. It validates and stages only th
 Before connecting this repository to the autonomous pipeline, record the selected CiAi profile and exact configuration entry point; immutable approved workflow SHA where required; allowed paths and repository scope; validation commands/evidence outputs; actions explicitly excluded from automation; and who authorizes Pages deployment and release operations.
 
 The pipeline must not infer authorization to publish, release, deploy, or delete a branch from a successful test run.
-\n## Open operational follow-up\n\n[SingularitySoldiers issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1) tracks the Actions startup failure and initial branch-policy exception. The workflow runs are being created, but GitHub reports failed jobs with no runner assignment and no step records. The validation script must not be called passed until a run executes its steps successfully.\n
+
+## Open operational follow-up
+
+[SingularitySoldiers issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1) tracks the Actions startup failure and initial branch-policy exception. The workflow runs are being created, but GitHub reports failed jobs with no runner assignment and no step records. The validation script must not be called passed until a run executes its steps successfully.
