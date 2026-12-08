@@ -90,13 +90,13 @@ Documentation follows the Workshop's [FSM_COS Documentation Standard](https://gi
 
 ## Current status
 
-<badge>Revival bootstrap</badge>
+**Revival bootstrap**
 
-- Repository state at revival: empty; no source files, branches, or prior commits were available.
-- Domain: being defined against the raWWar ownership boundary.
-- Browser archive: planned initial implementation; not yet verified.
+- Repository state at revival: empty; no source files or commits were available.
+- Domain and ownership contract: documented.
+- Browser archive: initial static implementation in progress.
 - Live raWWar data integration: not implemented.
-- StoryBuilder continuity: coordination contract being established; no new canon is asserted here.
+- StoryBuilder continuity: coordination contract documented; no new canon is asserted here.
 - CI / CiAi: validation and automation integration to be established against the actual workflow contracts.
 - GitHub Pages: not deployed.
 
