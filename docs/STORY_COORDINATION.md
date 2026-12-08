@@ -40,3 +40,4 @@ The Story Foundation is working intent, not automatic canon. Proposed arcs remai
 ## First collaboration slice
 
 The first useful collaboration is a small StoryBuilder campaign record with one clearly labeled proposed historical window, one unit and a small cast, one scene from two perspectives, a continuity ledger distinguishing known facts/proposals/open questions, and a mapping table reserved for future raWWar event IDs. This proves the collaboration model without asserting unsupported war history.
+\n## Coordination thread\n\nThe initial hand-off is tracked in [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39). It asks StoryBuilder to develop one proposed historical window and a small multi-perspective campaign slice without asserting new canon or inventing raWWar event IDs.\n
