@@ -52,8 +52,8 @@ A workflow file existing is not proof that it passed. A successful site build is
 
 - Active branch: `development`; default branch remains `main`; the observed branch set is `main` + `development`, not the required `development` + `master`.
 - Repository visibility remains private.
-- Latest observed Archive Verification run before the latest CiAi declaration/validator changes: [run #48189632518](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48189632518). GitHub reported the job failed, but the connector returned no step records or job logs. This does not establish that the validator itself failed.
-- Latest observed Sith Policy run before the latest CiAi declaration/validator changes: [run #48189632531](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48189632531). Its runner/step outcome still needs diagnosis.
+- Latest observed Archive Verification run before the latest CiAi declaration/validator changes: [run #48190071883](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48189632518). GitHub reported the job failed, but the connector returned no step records or job logs. This does not establish that the validator itself failed.
+- Latest observed Sith Policy run before the latest CiAi declaration/validator changes: [run #48190071972](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48189632531). Its runner/step outcome still needs diagnosis.
 - Pages workflow remains manual-only, with pinned actions. No deployment dispatch or deployment has occurred.
 - The Pages site is intended to be public. Do not change repository visibility merely to make Pages eligible; confirm the account plan and Pages settings first.
 
