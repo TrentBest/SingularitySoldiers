@@ -46,3 +46,13 @@ A workflow file existing is not proof that it passed. A successful site build is
 - StoryBuilder narrative hand-off: [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39)
 - Actions startup / branch-policy exception: [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1)
 - Pages workflow: manual-only; no deployment dispatch has occurred.
+
+## Latest verified repository state
+
+- Active branch: `development`; current observed head: `ac17d9567da0e91b4dbabf0f4276f7ddff4ea024`.
+- Default branch remains `main`; observed branch set is `main` + `development`, not the required `development` + `master`.
+- Repository visibility remains private.
+- The archive and visitor-facing [Field Manual](../field-manual.html) are committed. The Pages build stages only those public-facing files and required assets.
+- Latest Archive Verification run: [GitHub Actions run #48007751287](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48007751287). GitHub reported the job as failed with `runner_id=0` and no step records. The validation script therefore has not been executed by that workflow; this is not evidence that the script's checks failed.
+- Pages deployment workflow is manual-only, with the deploy action pinned to a verified v4 commit. No deployment dispatch or deployment has occurred.
+- GitHub Pages eligibility for this private repository depends on the account plan; the published site is publicly accessible even when the source repository is private, subject to GitHub's plan/enterprise controls. See [GitHub Pages availability](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
