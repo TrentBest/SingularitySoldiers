@@ -48,7 +48,7 @@ A workflow file existing is not proof that it passed. A successful site build is
 - Actions startup / branch-policy exception: [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1)
 - Pages workflow: manual-only; no deployment dispatch has occurred.
 
-## Latest observed repository state before this implementation pass
+## Latest observed repository state at this checkpoint
 
 - Active branch: `development`; default branch remains `main`; the observed branch set is `main` + `development`, not the required `development` + `master`.
 - Repository visibility remains private.
