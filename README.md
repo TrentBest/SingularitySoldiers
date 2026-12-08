@@ -68,11 +68,11 @@ The exact package/API integrations are **planned until source and tests prove th
 
 ## 🟢 04 — See it in a minute
 
-The first browser experience is implemented as a local, static archive: an editorial command archive with soldier dossiers spanning identity, organizational chain, authority, qualifications, readiness, equipment, sustainment, behavior, and service history, plus campaign-story entry points. A companion [Field Manual](field-manual.html) explains the domain and evidence boundaries.
+The browser experience now has two connected surfaces: a **first-person Archive Outpost** with a skippable five-beat arrival, WASD/arrow navigation, and interactive dossier terminals; and the **Personnel Archive** with searchable, detailed soldier dossiers. The [Field Manual](field-manual.html) explains the domain and evidence boundaries. The outpost is a browser-side teaching scene, not a live simulation or a Renderer/Visualize integration.
 
 The initial exhibit uses clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
 
-The source, field manual, validation script, and manual-only Pages workflow now live in this repository. Structural source inspection has been performed; GitHub Actions has not yet executed its job steps. **Pages deployment has not been run.** The manual workflow is prepared; first verify private-repository Pages eligibility, repository Pages settings, and GitHub Actions runner availability, then deploy the reviewed revision.
+The source, outpost controller, field manual, validation script, and manual-only Pages workflow now live in this repository. The new outpost is a prototype awaiting browser review and exact-head CI execution. **Pages deployment has not been run.** The manual workflow is prepared; first verify private-repository Pages eligibility, repository Pages settings, and GitHub Actions runner availability, then deploy the reviewed revision.
 
 ## 🟪 05 — Documentation and evidence
 
@@ -94,7 +94,7 @@ Documentation follows the Workshop's [FSM_COS Documentation Standard](https://gi
 
 - Repository state at revival: empty; no source files or commits were available.
 - Domain and ownership contract: documented.
-- Browser archive: fixture-driven static archive implemented; browser review and CI verification remain outstanding.
+- Browser experience: first-person outpost prototype and searchable fixture-driven archive implemented; browser review and CI verification remain outstanding.
 - Live raWWar data integration: not implemented.
 - StoryBuilder continuity: coordination contract documented; no new canon is asserted here.
 - CI / CiAi: repository-local validation and read-only Sith branch reporting are configured; GitHub Actions jobs are currently failing before any runner steps execute.
