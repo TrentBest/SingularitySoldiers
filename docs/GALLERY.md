@@ -6,7 +6,7 @@
 
 **Status: fixture-driven initial implementation.**
 
-The archive presents synthetic soldier dossiers. It demonstrates identity, unit assignment, qualifications, readiness dimensions, equipment, current-state observations, and a service timeline.
+The archive presents synthetic soldier dossiers. It demonstrates identity, organizational chain, assignment, authority/permissions, qualification evidence, readiness dimensions, equipment condition, sustainment, behavior snapshot, and service timeline.
 
 **It proves:** the static interface can organize and explain a soldier-domain record.
 
