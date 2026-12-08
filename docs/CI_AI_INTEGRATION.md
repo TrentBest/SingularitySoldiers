@@ -40,3 +40,16 @@ The pipeline must not infer authorization to publish, release, deploy, or delete
 ## Open operational follow-up
 
 [SingularitySoldiers issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1) tracks the Actions startup failure and initial branch-policy exception. The workflow runs are being created, but GitHub reports failed jobs with no runner assignment and no step records. The validation script must not be called passed until a run executes its steps successfully.
+
+## GitHub Pages visibility and eligibility
+
+The repository is currently private. GitHub Pages is available for public repositories on GitHub Free; publishing from a private repository requires GitHub Pro, Team, or Enterprise. A Pages site is publicly accessible even when its source repository is private, unless an Enterprise Cloud private-site access configuration applies. See [GitHub's Pages availability and publishing guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+
+Before the first deployment:
+- verify the account plan supports Pages for this private repository, or explicitly authorize a repository visibility change;
+- confirm the Pages site should be public;
+- review every staged file for sensitive or private content;
+- enable/configure Pages in repository settings;
+- only then dispatch the manual workflow from the reviewed revision.
+
+No repository visibility or Pages settings have been changed in this revival.
