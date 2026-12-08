@@ -72,7 +72,7 @@ The first browser experience is implemented as a local, static archive: an edito
 
 The initial exhibit uses clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
 
-The source, field manual, validation script, and manual-only Pages workflow now live in this repository. Structural source inspection has been performed; GitHub Actions has not yet executed its job steps. **No Pages deployment is authorized by this initial bootstrap.** Deployment remains a deliberate, separately approved operation.
+The source, field manual, validation script, and manual-only Pages workflow now live in this repository. Structural source inspection has been performed; GitHub Actions has not yet executed its job steps. **Pages deployment has not been run.** The manual workflow is prepared; first verify private-repository Pages eligibility, repository Pages settings, and GitHub Actions runner availability, then deploy the reviewed revision.
 
 ## 🟪 05 — Documentation and evidence
 
