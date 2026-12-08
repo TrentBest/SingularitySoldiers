@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Field manual for the SingularitySoldiers archive: domain, systems, ownership, provenance, and story continuity.">
+  <title>Field Manual | SingularitySoldiers</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">SS</span><span><strong>SINGULARITY</strong><small>FIELD MANUAL</small></span></a>
+    <nav class="topnav" aria-label="Manual navigation"><a href="index.html">Archive</a><a href="#domain">Domain</a><a href="#ownership">Ownership</a><a href="#evidence">Evidence</a></nav>
+    <div class="top-status"><span class="status-dot"></span> REFERENCE / 001</div>
+  </header>
+  <main>
+    <section class="hero" style="min-height:360px">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> FIELD MANUAL / DOMAIN REFERENCE</p>
+        <h1>Know the person.<br><em>Know the system.</em></h1>
+        <p class="hero-lede">A field guide to the soldier domain, the systems that shape a person's service, and the boundaries that keep simulation, presentation, and story truthful.</p>
+        <div class="hero-actions"><a class="primary-action" href="index.html#personnel">Return to personnel archive <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="orbit-core"><span class="core-cross">⌬</span><span class="core-label">DOMAIN<br>REFERENCE</span></div><div class="art-caption">SOURCE BEFORE CLAIM<br><span>PROVENANCE BEFORE STORY</span></div></div>
+    </section>
+
+    <section class="section-block" id="domain">
+      <div class="section-heading"><div><p class="eyebrow">01 / DOMAIN</p><h2>The complete <em>soldier.</em></h2></div><p class="section-intro">A persistent participant in an organization and a world. Identity, authority, capabilities, equipment, decisions, supply, and history are connected.</p></div>
+      <div class="systems-grid">
+        <article class="system-card"><span class="system-number">DOMAIN / 01</span><div class="system-glyph">◎</div><h3>Identity & belonging</h3><p>Stable identity, faction, sub-faction, organization, facility, unit, and time-bounded assignment.</p><span class="system-question">WHO IS THIS PERSON?</span></article>
+        <article class="system-card"><span class="system-number">DOMAIN / 02</span><div class="system-glyph">⌖</div><h3>Role & authority</h3><p>Duties, command relationships, orders, permissions, constraints, and applicable rules.</p><span class="system-question">WHAT MAY THEY DO?</span></article>
+        <article class="system-card"><span class="system-number">DOMAIN / 03</span><div class="system-glyph">✳</div><h3>Capability</h3><p>Skills, qualifications, certifications, evaluations, evidence, and effective periods.</p><span class="system-question">WHAT HAVE THEY DEMONSTRATED?</span></article>
+        <article class="system-card"><span class="system-number">DOMAIN / 04</span><div class="system-glyph">◷</div><h3>Readiness</h3><p>Person, equipment, support, assignment, environment, and assessment time.</p><span class="system-question">ARE THEY READY NOW?</span></article>
+        <article class="system-card"><span class="system-number">DOMAIN / 05</span><div class="system-glyph">⌬</div><h3>Equipment & sustainment</h3><p>Assigned gear, serviceability, ammunition/resources, supply, maintenance, transport, and recovery.</p><span class="system-question">WHAT CAN BE SUSTAINED?</span></article>
+        <article class="system-card"><span class="system-number">DOMAIN / 06</span><div class="system-glyph">⟲</div><h3>Behavior & consequence</h3><p>State, intent, context, orders, shared behaviors, physical limits, activity, and outcomes.</p><span class="system-question">WHAT HAPPENED — AND WHY?</span></article>
+      </div>
+      <p class="org-footnote">This is a human-authored domain model, not a statement that all these capabilities are implemented in the current raWWar source. Concrete contracts must be source-checked before they are treated as APIs.</p>
+    </section>
+
+    <section class="section-block" id="ownership">
+      <div class="section-heading"><div><p class="eyebrow">02 / OWNERSHIP</p><h2>One truth. <em>Clear boundaries.</em></h2></div><p class="section-intro">The companion archive explains and presents the soldier domain. It does not become a second authority for the war.</p></div>
+      <div class="org-visual">
+        <div class="org-level"><span class="org-index">01</span><div><b>raWWar</b><small>Simulation authority: soldier state, orders, equipment, outcomes, persistent consequences</small></div><span class="org-count">SOURCE OF TRUTH</span></div>
+        <div class="org-connector"></div>
+        <div class="org-level org-individual"><span class="org-index">02</span><div><b>SingularitySoldiers</b><small>Read-only domain companion: dossier projections, learning, archive, provenance</small></div><span class="org-count">PRESENTATION</span></div>
+        <div class="org-connector"></div>
+        <div class="org-level"><span class="org-index">03</span><div><b>StoryBuilder</b><small>World bible, history, characters, campaign, scene, canon/proposal status</small></div><span class="org-count">NARRATIVE</span></div>
+        <div class="org-connector"></div>
+        <div class="org-level"><span class="org-index">04</span><div><b>Shared Workshop technology</b><small>FSM_API, Gestures, Physics, Renderer, Visualize, GUI, CiAi — each in its own lane</small></div><span class="org-count">CAPABILITIES</span></div>
+      </div>
+      <p class="org-footnote">The connections shown here are ownership and intended information boundaries. No live raWWar adapter or StoryBuilder data integration is implemented yet.</p>
+    </section>
+
+    <section class="section-block" id="evidence">
+      <div class="section-heading"><div><p class="eyebrow">03 / EVIDENCE</p><h2>Never confuse <em>record with story.</em></h2></div><p class="section-intro">The archive must make it obvious what is known, what is illustrative, what is fictional, and what remains unresolved.</p></div>
+      <div class="systems-grid">
+        <article class="system-card"><span class="system-number">EVIDENCE / A</span><h3>Live source record</h3><p>Read-only data from an authoritative raWWar source with stable identity and source time/revision.</p><span class="system-question">OPERATIONAL SOURCE</span></article>
+        <article class="system-card"><span class="system-number">EVIDENCE / B</span><h3>Runtime observation</h3><p>A captured event or state from a named simulation run, valid only for that run and time.</p><span class="system-question">OBSERVED INSTANCE</span></article>
+        <article class="system-card"><span class="system-number">EVIDENCE / C</span><h3>Fixture</h3><p>Synthetic data used to demonstrate or test the interface. Never operational truth.</p><span class="system-question">ILLUSTRATIVE ONLY</span></article>
+        <article class="system-card"><span class="system-number">EVIDENCE / D</span><h3>Story proposal</h3><p>Authored narrative that has not been accepted into StoryBuilder canon.</p><span class="system-question">PROPOSED FICTION</span></article>
+        <article class="system-card"><span class="system-number">EVIDENCE / E</span><h3>Canonical story</h3><p>StoryBuilder-approved fictional continuity, presented as fiction with its provenance.</p><span class="system-question">ACCEPTED FICTION</span></article>
+        <article class="system-card"><span class="system-number">EVIDENCE / F</span><h3>Interpretation</h3><p>A perspective or analysis about an event. It never replaces the underlying source event.</p><span class="system-question">ATTRIBUTED PERSPECTIVE</span></article>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">04 / CONTINUITY</p><h2>History is a <em>living record.</em></h2></div><p class="section-intro">StoryBuilder's current historical spine is a working premise, not immutable canon. Campaigns should be composed in layers and expanded only when the story needs them.</p></div>
+      <div class="story-rail">
+        <article class="story-stop"><span class="story-era">WORKING SCALE / 01</span><h3>Recovery</h3><p>From rupture toward a more cooperative planetary order.</p><span class="story-status">FOUNDATION</span></article>
+        <article class="story-stop"><span class="story-era">WORKING SCALE / 02</span><h3>Solar System</h3><p>Settlement, institutions, trade, and frontier responsibilities.</p><span class="story-status">FOUNDATION</span></article>
+        <article class="story-stop"><span class="story-era">WORKING SCALE / 03</span><h3>Interstellar</h3><p>Migration, divergence, reconnection, and local histories.</p><span class="story-status">FOUNDATION</span></article>
+        <article class="story-stop"><span class="story-era">WORKING SCALE / 04</span><h3>Far future</h3><p>A civilization so distributed that Earth is remembered but unlocatable.</p><span class="story-status">FOUNDATION</span></article>
+      </div>
+      <p class="story-note">The exact wars, units, characters, dates, and campaign outcomes are open until StoryBuilder accepts them. See the repository's Story Foundation for the authoritative working premise.</p>
+    </section>
+
+    <section class="closing-panel"><div><p class="eyebrow">THE ARCHIVE RULE</p><h2>Every record has a source.<br>Every story has a <em>status.</em></h2></div><p>When the source is missing, stale, or uncertain, say so. A truthful gap is better than a fabricated answer.</p><a class="text-link" href="index.html">Return to the archive <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="footer"><span>THE SINGULARITY WORKSHOP</span><span>SINGULARITYSOLDIERS / FIELD MANUAL</span><span>HUMAN-AUTHORED DOMAIN REFERENCE</span></footer>
+</body>
+</html>
