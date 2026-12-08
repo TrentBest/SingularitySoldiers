@@ -1,0 +1,57 @@
+{
+  "schema": "ciai.progress.v1",
+  "repository": "TrentBest/SingularitySoldiers",
+  "title": "SingularitySoldiers development",
+  "updatedUtc": "2026-12-08T23:42:00Z",
+  "method": "weighted-workstreams-v1",
+  "workstreams": [
+    {
+      "id": "soldier-domain",
+      "label": "Soldier domain model and authoritative raWWar contract",
+      "weight": 20,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "archive-experience",
+      "label": "First-person outpost and dossier archive",
+      "weight": 20,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "provenance-integration",
+      "label": "Source provenance and read-only live data integration",
+      "weight": 20,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "story-coordination",
+      "label": "StoryBuilder continuity and campaign handoff",
+      "weight": 15,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "ci-publication",
+      "label": "CiAi contracts, CI evidence, and Pages publication",
+      "weight": 15,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "documentation",
+      "label": "Documentation, diagrams, and reproducible evidence",
+      "weight": 10,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    }
+  ]
+}
