@@ -1,0 +1,30 @@
+# SingularitySoldiers Documentation
+
+SingularitySoldiers is a soldier-domain archive and learning companion for raWWar. Read the domain and ownership boundary before treating any sample record as simulation data.
+
+## Start with the experience
+
+1. [Open the Soldier Archive](index.html) — static browser experience; displayed people are illustrative fixtures until live provenance is implemented.
+2. [Gallery](docs/GALLERY.md) — what each exhibit demonstrates and how to verify it.
+3. [Domain model](docs/DOMAIN.md) — the concepts a complete soldier record must represent.
+
+## Understand the system
+
+- [Architecture and ownership](docs/ARCHITECTURE.md) — which repository owns simulation, presentation, narrative, and shared capabilities.
+- [Record and event provenance](docs/RECORD_PROVENANCE.md) — identity, event lineage, and the difference between live data, fixtures, and canon.
+- [Story and campaign coordination](docs/STORY_COORDINATION.md) — StoryBuilder boundaries, historical scale, and continuity workflow.
+- [CiAi integration](docs/CI_AI_INTEGRATION.md) — repository checks, policy reporting, and the deployment gate.
+- [Implementation status](docs/IMPLEMENTATION_STATUS.md) — verified, source-checked, planned, and blocked work.
+
+## Evidence classes
+
+- **Verified** — built/run against a named revision, with reproducible steps.
+- **Source-checked** — inspected in source, but not executed.
+- **Conceptual** — an illustrative model or design proposal, not a claim about current behavior.
+- **Fixture** — synthetic data used to demonstrate presentation or schema.
+
+## Documentation policy
+
+The source is authoritative for implementation claims. raWWar owns soldier behavior and consequences; StoryBuilder owns fictional continuity and campaign composition; this repository owns soldier-domain explanation and archive presentation. Diagrams and visuals state whether they are source-derived, runtime-captured, human-authored, or conceptual.
+
+The shared [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/master/DOCUMENTATION_STANDARD.md) is normative for the Workshop reader journey, evidence discipline, UML inventory, and verification expectations.
