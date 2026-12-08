@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Dependency-free structural checks for the SingularitySoldiers static archive."""
+from html.parser import HTMLParser
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+ERRORS = []
+
+class SiteParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids = []
+        self.links = []
+        self.scripts = []
+        self.has_lang = False
+        self.has_description = False
+        self.fixture_warning = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "html" and attrs.get("lang"):
+            self.has_lang = True
+        if attrs.get("id"):
+            self.ids.append(attrs["id"])
+        if tag in {"a", "link"} and attrs.get("href"):
+            self.links.append((tag, attrs["href"]))
+        if tag == "script" and attrs.get("src"):
+            self.scripts.append(attrs["src"])
+        if tag == "meta" and attrs.get("name") == "description" and attrs.get("content"):
+            self.has_description = True
+
+    def handle_data(self, data):
+        if "ILLUSTRATIVE ARCHIVE" in data and "NOT LIVE" in data:
+            self.fixture_warning = True
+
+def main():
+    html_path = ROOT / "index.html"
+    if not html_path.is_file():
+        ERRORS.append("index.html is missing")
+        return report()
+    parser = SiteParser()
+    parser.feed(html_path.read_text(encoding="utf-8"))
+
+    duplicates = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
+    if duplicates:
+        ERRORS.append("duplicate HTML ids: " + ", ".join(duplicates))
+    if not parser.has_lang:
+        ERRORS.append("html element must declare a language")
+    if not parser.has_description:
+        ERRORS.append("meta description is missing")
+    if not parser.fixture_warning:
+        ERRORS.append("visible illustrative/not-live data warning is missing")
+
+    for tag, href in parser.links:
+        if href.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
+            continue
+        target = href.split("#", 1)[0]
+        if not target:
+            continue
+        resolved = (ROOT / target).resolve()
+        if ROOT.resolve() not in resolved.parents and resolved != ROOT.resolve():
+            ERRORS.append(f"link escapes repository: {href}")
+        elif not resolved.exists():
+            ERRORS.append(f"broken local {tag} link: {href}")
+
+    for src in parser.scripts:
+        if src.startswith(("https://", "http://")):
+            ERRORS.append(f"external script is not allowed: {src}")
+        elif not (ROOT / src).is_file():
+            ERRORS.append(f"missing script asset: {src}")
+
+    css_path = ROOT / "assets/site.css"
+    js_path = ROOT / "assets/archive.js"
+    if not css_path.is_file():
+        ERRORS.append("assets/site.css is missing")
+    elif "prefers-reduced-motion" not in css_path.read_text(encoding="utf-8"):
+        ERRORS.append("CSS must include prefers-reduced-motion treatment")
+    if not js_path.is_file():
+        ERRORS.append("assets/archive.js is missing")
+    else:
+        js = js_path.read_text(encoding="utf-8")
+        for marker in ("FIX-001", "FIX-002", "FIX-003", "SYNTHETIC FIXTURE"):
+            if marker not in js:
+                ERRORS.append(f"fixture data/label missing marker: {marker}")
+
+    index = ROOT / "DOCUMENTATION_INDEX.md"
+    if not index.is_file():
+        ERRORS.append("DOCUMENTATION_INDEX.md is missing")
+    else:
+        docs = index.read_text(encoding="utf-8")
+        for required in ("docs/DOMAIN.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md"):
+            if required not in docs:
+                ERRORS.append(f"documentation index is missing {required}")
+    return report()
+
+def report():
+    if ERRORS:
+        print("SingularitySoldiers validation FAILED")
+        for error in ERRORS:
+            print(f" - {error}")
+        return 1
+    print("SingularitySoldiers validation PASSED")
+    print(" - HTML metadata and IDs")
+    print(" - local links and script assets")
+    print(" - visible fixture warning")
+    print(" - reduced-motion support")
+    print(" - documentation index coverage")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
