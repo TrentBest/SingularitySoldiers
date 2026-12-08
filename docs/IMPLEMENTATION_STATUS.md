@@ -40,4 +40,9 @@ A workflow file existing is not proof that it passed. A successful site build is
 5. Define a source-derived raWWar soldier/event contract before building a live adapter.
 6. Resolve the bootstrap branch exception and register the repo with CiAi ADP.
 7. Request deployment approval only after the experience is ready.
-\n## Coordination and operational follow-up\n\n- StoryBuilder narrative hand-off: [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39)\n- Actions startup / branch-policy exception: [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1)\n- Pages workflow: manual-only; no deployment dispatch has occurred.\n
+
+## Coordination and operational follow-up
+
+- StoryBuilder narrative hand-off: [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39)
+- Actions startup / branch-policy exception: [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1)
+- Pages workflow: manual-only; no deployment dispatch has occurred.
