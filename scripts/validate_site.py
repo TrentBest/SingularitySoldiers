@@ -2,6 +2,7 @@
 """Dependency-free structural checks for the SingularitySoldiers static archive."""
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -120,6 +121,37 @@ def main():
         for required in ("docs/DOMAIN.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md", "docs/UML/README.md", "docs/UML/INVENTORY.md", "docs/UML/USE_CASES.md"):
             if required not in docs:
                 ERRORS.append(f"documentation index is missing {required}")
+
+    manifest_path = ROOT / ".ciai" / "repository.json"
+    progress_path = ROOT / ".ciai" / "progress.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("schema") != "ciai.repository.v2" or manifest.get("repository") != "TrentBest/SingularitySoldiers":
+            ERRORS.append("CiAi repository manifest identity/schema is invalid")
+        if manifest.get("adp") is not None:
+            ERRORS.append("CiAi ADP must remain disabled until explicitly approved")
+        if not isinstance(manifest.get("relationships"), list) or not isinstance(manifest.get("dependencies"), list):
+            ERRORS.append("CiAi manifest relationship/dependency declarations must be arrays")
+    except (OSError, json.JSONDecodeError) as error:
+        ERRORS.append(f"CiAi repository manifest is missing or invalid JSON: {error}")
+
+    try:
+        progress = json.loads(progress_path.read_text(encoding="utf-8"))
+        workstreams = progress.get("workstreams", [])
+        weights = [item.get("weight") for item in workstreams]
+        ids = [item.get("id") for item in workstreams]
+        if progress.get("schema") != "ciai.progress.v1" or progress.get("repository") != "TrentBest/SingularitySoldiers":
+            ERRORS.append("CiAi progress declaration identity/schema is invalid")
+        if sum(weights) != 100 or len(ids) != len(set(ids)):
+            ERRORS.append("CiAi progress weights must total 100 and workstream IDs must be unique")
+        for item in workstreams:
+            if item.get("assessmentStatus") == "not-assessed" and item.get("completionPercent") is not None:
+                ERRORS.append(f"unassessed CiAi workstream must have null completion: {item.get('id')}")
+            if item.get("assessmentStatus") == "reviewed" and (item.get("completionPercent") is None or not item.get("evidence")):
+                ERRORS.append(f"reviewed CiAi workstream requires a score and evidence: {item.get('id')}")
+    except (OSError, json.JSONDecodeError) as error:
+        ERRORS.append(f"CiAi progress declaration is missing or invalid JSON: {error}")
+
     return report()
 
 def report():
@@ -135,6 +167,7 @@ def report():
     print(" - reduced-motion support")
     print(" - field manual content")
     print(" - documentation index coverage")
+    print(" - CiAi manifest and weighted progress declarations")
     return 0
 
 if __name__ == "__main__":
