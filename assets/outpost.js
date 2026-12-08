@@ -113,6 +113,12 @@
   $("replay").addEventListener("click",showIntro);$("replay-pause").addEventListener("click",showIntro);
   $("resume").addEventListener("click",start);$("projection-close").addEventListener("click",closeProjection);
   $("help-toggle").addEventListener("click",()=>{helpVisible=!helpVisible;$("controls-help").classList.toggle("show",helpVisible);});
+  document.querySelectorAll("[data-hold]").forEach(button=>{
+    const key=button.dataset.hold;
+    button.addEventListener("pointerdown",event=>{event.preventDefault();keys.add(key);button.setPointerCapture(event.pointerId);});
+    const release=()=>keys.delete(key);
+    button.addEventListener("pointerup",release);button.addEventListener("pointercancel",release);button.addEventListener("lostpointercapture",release);
+  });
   canvas.addEventListener("click",inspect);
   window.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();if(e.key==="Escape"){if(!projection.hidden)closeProjection();else pauseGame();return;}if(!projection.hidden)return;keys.add(e.key);});
   window.addEventListener("keyup",e=>keys.delete(e.key));window.addEventListener("blur",()=>keys.clear());
