@@ -84,7 +84,16 @@ def main():
             if marker not in js:
                 ERRORS.append(f"fixture data/label missing marker: {marker}")
 
-    manual = ROOT / "field-manual.html"\n    if not manual.is_file():\n        ERRORS.append("field-manual.html is missing")\n    else:\n        manual_text = manual.read_text(encoding="utf-8")\n        for marker in ("ILLUSTRATIVE", "StoryBuilder", "raWWar", "PROVENANCE"):\n            if marker not in manual_text:\n                ERRORS.append(f"field manual is missing marker: {marker}")\n\n    index = ROOT / "DOCUMENTATION_INDEX.md"
+    manual = ROOT / "field-manual.html"
+    if not manual.is_file():
+        ERRORS.append("field-manual.html is missing")
+    else:
+        manual_text = manual.read_text(encoding="utf-8")
+        for marker in ("StoryBuilder", "raWWar", "PROVENANCE", "ILLUSTRATIVE"):
+            if marker not in manual_text:
+                ERRORS.append(f"field manual is missing marker: {marker}")
+
+    index = ROOT / "DOCUMENTATION_INDEX.md"
     if not index.is_file():
         ERRORS.append("DOCUMENTATION_INDEX.md is missing")
     else:
@@ -105,6 +114,7 @@ def report():
     print(" - local links and script assets")
     print(" - visible fixture warning")
     print(" - reduced-motion support")
+    print(" - field manual content")
     print(" - documentation index coverage")
     return 0
 
