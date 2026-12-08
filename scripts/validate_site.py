@@ -89,7 +89,7 @@ def main():
         ERRORS.append("DOCUMENTATION_INDEX.md is missing")
     else:
         docs = index.read_text(encoding="utf-8")
-        for required in ("docs/DOMAIN.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md"):
+        for required in ("docs/DOMAIN.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md", "docs/UML/README.md", "docs/UML/INVENTORY.md", "docs/UML/USE_CASES.md"):
             if required not in docs:
                 ERRORS.append(f"documentation index is missing {required}")
     return report()
