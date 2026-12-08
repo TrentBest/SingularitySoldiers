@@ -94,11 +94,11 @@ Documentation follows the Workshop's [FSM_COS Documentation Standard](https://gi
 
 - Repository state at revival: empty; no source files or commits were available.
 - Domain and ownership contract: documented.
-- Browser archive: initial static implementation in progress.
+- Browser archive: fixture-driven static archive implemented; browser review and CI verification remain outstanding.
 - Live raWWar data integration: not implemented.
 - StoryBuilder continuity: coordination contract documented; no new canon is asserted here.
-- CI / CiAi: validation and automation integration to be established against the actual workflow contracts.
-- GitHub Pages: not deployed.
+- CI / CiAi: repository-local validation and read-only Sith branch reporting are configured; GitHub Actions jobs are currently failing before any runner steps execute.
+- GitHub Pages: staging workflow prepared and manual-only; not deployed.
 
 ---
 
