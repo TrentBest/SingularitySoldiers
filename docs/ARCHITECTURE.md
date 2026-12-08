@@ -15,7 +15,7 @@ raWWar ───────────────► SingularitySoldiers
 simulation authority      archive · learning · presentation
 world state                soldier-domain explanations
 soldier lifecycle          dossier / organization / history
-orders & outcomes          static browser experience
+orders & outcomes          static first-person browser outpost and searchable dossier archive
        │                         │
        ├── FSM_API               ├── Renderer / Visualize
        ├── Gestures              │   (visual representation only)
@@ -66,7 +66,7 @@ One operational truth; explicit stable identities; temporal truth for assignment
 
 ## Current topology
 
-The browser experience is a static site with local fixture data. There is no API, database, authentication layer, telemetry feed, or raWWar adapter in the current milestone. GitHub Pages is a future hosting option and is not deployed.
+The browser experience is a static site with local fixture data. Its first-person outpost uses a browser-side ray-cast renderer, a bounded movement controller, and click-to-inspect terminal projections; the searchable dossier archive is the detailed record view. There is no API, database, authentication layer, telemetry feed, or raWWar adapter in the current milestone. GitHub Pages is a future hosting option and is not deployed.
 
 ## Required future evidence
 
