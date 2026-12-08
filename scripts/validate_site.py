@@ -84,6 +84,25 @@ def main():
             if marker not in js:
                 ERRORS.append(f"fixture data/label missing marker: {marker}")
 
+
+    outpost = ROOT / "outpost.html"
+    if not outpost.is_file():
+        ERRORS.append("outpost.html is missing")
+    else:
+        outpost_text = outpost.read_text(encoding="utf-8")
+        for marker in ('id="world"', 'id="arrival"', "SKIP / EXPLORE NOW", "WASD", "ILLUSTRATIVE FIXTURE", "StoryBuilder"):
+            if marker not in outpost_text:
+                ERRORS.append(f"first-person outpost is missing marker: {marker}")
+        for asset in ("assets/outpost.css", "assets/outpost.js"):
+            if not (ROOT / asset).is_file():
+                ERRORS.append(f"first-person outpost asset is missing: {asset}")
+    outpost_js = ROOT / "assets/outpost.js"
+    if outpost_js.is_file():
+        source = outpost_js.read_text(encoding="utf-8")
+        for marker in ("requestAnimationFrame", "ArrowLeft", "ArrowRight", "terminals", "Escape"):
+            if marker not in source:
+                ERRORS.append(f"first-person controller is missing marker: {marker}")
+
     manual = ROOT / "field-manual.html"
     if not manual.is_file():
         ERRORS.append("field-manual.html is missing")
