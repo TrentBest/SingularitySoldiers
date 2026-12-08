@@ -6,7 +6,7 @@ Update this ledger whenever source, tests, or deployment state changes.
 
 - Repository: `TrentBest/SingularitySoldiers`
 - Initial GitHub state observed: private repository, empty contents, no commits, no branches.
-- Bootstrap: initial README commit on `main`; `development` branch created from that commit.
+- Bootstrap: initial README commit on `main`; `development` branch created from that commit. Active work is on `development`.
 - Existing source recovery: no committed Unity project or source was found in this repository.
 - raWWar baseline: inspected repository tree is a Unity project starter with a sample scene and FSM_API plugin; no soldier implementation was found in that tree.
 
@@ -20,10 +20,10 @@ Update this ledger whenever source, tests, or deployment state changes.
 | Live soldier data | Not implemented | Requires authoritative raWWar read contract and adapter |
 | Event provenance | Target contract | [Record provenance](RECORD_PROVENANCE.md) |
 | StoryBuilder coordination | Proposed workflow | [Story coordination](STORY_COORDINATION.md) |
-| Static archive UI | Initial implementation in progress | [Gallery](GALLERY.md); run local validation |
-| Automated site validation | Planned | Add workflow and execute before calling verified |
+| Static archive UI | Implemented as a static fixture-driven exhibit | [Gallery](GALLERY.md); browser review pending |
+| Automated site validation | Workflow configured; execution unverified | GitHub Actions job failed before runner steps were reported; inspect repository Actions availability/startup |
 | CiAi ADP registration | Not configured | Requires actual approved profile and immutable workflow contract |
-| GitHub Pages | Not deployed | Manual deployment gate only |
+| GitHub Pages | Not deployed | Manual-only staging/deployment workflow prepared; no dispatch performed |
 
 ## Evidence rules
 
