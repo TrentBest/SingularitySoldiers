@@ -18,7 +18,7 @@ The three terminals introduce identity and belonging; capability, authorization,
 
 **Status: fixture-driven initial implementation.**
 
-The searchable archive presents synthetic soldier dossiers. It demonstrates identity, organizational chain, assignment, authority/permissions, qualification evidence, readiness dimensions, equipment condition, sustainment, behavior snapshot, and service timeline.
+The searchable archive presents synthetic soldier dossiers. It demonstrates identity, organizational chain, assignment, authority/permissions, qualification evidence, readiness dimensions, equipment condition, sustainment, behavior snapshot, and service timeline. Search and category filters keep the selected dossier synchronized with the visible result set; an empty result set clears the dossier rather than leaving a hidden person displayed.
 
 **It proves:** the static interface can organize and explain a soldier-domain record.
 
