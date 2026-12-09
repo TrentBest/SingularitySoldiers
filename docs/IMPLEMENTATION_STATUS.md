@@ -8,7 +8,7 @@ Update this ledger whenever source, tests, or deployment state changes.
 - Initial GitHub state observed: private repository, empty contents, no commits, no branches.
 - Bootstrap: initial README commit on `main`; `development` branch created from that commit. Active work is on `development`.
 - Existing source recovery: no committed Unity project or source was found in this repository.
-- raWWar baseline: inspected repository tree is a Unity project starter with a sample scene and FSM_API plugin; no soldier implementation was found in that tree.
+- raWWar baseline: the inspected project is a Unity starter; the current `Packages/manifest.json` lists Unity packages but no documented soldier/event read API was found in the inspected README or manifest. Upstream contract tracked in [raWWar issue #18](https://github.com/TrentBest/raWWar/issues/18).
 
 ## Capability ledger
 
@@ -16,7 +16,7 @@ Update this ledger whenever source, tests, or deployment state changes.
 |---|---|---|
 | Soldier domain vocabulary | Human-authored domain model | [Domain](DOMAIN.md); validate against raWWar source as it evolves |
 | Simulation ownership boundary | Source-checked | [Architecture](ARCHITECTURE.md) |
-| Soldier schema/API | Planned | Derive from raWWar source and tests; do not publish a guessed contract |
+| Soldier schema/API | Blocked on upstream contract | [raWWar issue #18](https://github.com/TrentBest/raWWar/issues/18); derive consumer adapter from source and tests, never guess |
 | Live soldier data | Not implemented | Requires authoritative raWWar read contract and adapter |
 | Event provenance | Target contract | [Record provenance](RECORD_PROVENANCE.md) |
 | StoryBuilder coordination | Proposed workflow | [Story coordination](STORY_COORDINATION.md) |
