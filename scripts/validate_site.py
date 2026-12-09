@@ -134,7 +134,7 @@ def main():
         ERRORS.append("sourcebooks.html is missing")
     else:
         sourcebooks_text = sourcebooks.read_text(encoding="utf-8")
-        for marker in ("NOT YET SURPS-REGISTERED", "TABLETOP", "LOD 4", "FIRST VOLUME"):
+        for marker in ("NO REGISTERED BOOK FEED IS CONNECTED YET", "APPLICATION CONSUMER", "SURPS", "DISCOVER", "PRESENT", "issue/19"):
             if marker not in sourcebooks_text:
                 ERRORS.append(f"SURPS sourcebook page is missing marker: {marker}")
         sourcebooks_parser = SiteParser()
@@ -148,39 +148,22 @@ def main():
             if target and not (ROOT / target).resolve().is_file():
                 ERRORS.append(f"broken sourcebook {tag} link: {href}")
 
-    soldier_page = ROOT / "soldier-sourcebook.html"
-    if not soldier_page.is_file():
-        ERRORS.append("soldier-sourcebook.html is missing")
-    else:
-        soldier_page_parser = SiteParser()
-        soldier_page_parser.feed(soldier_page.read_text(encoding="utf-8"))
-        for tag, href in soldier_page_parser.links:
-            if href.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
-                continue
-            target = href.split("#", 1)[0]
-            if target and not (ROOT / target).resolve().is_file():
-                ERRORS.append(f"broken soldier sourcebook {tag} link: {href}")
-
+    # Local manuscript notes are not staged or presented as registered SURPS books.
     sourcebook_plan = ROOT / "docs" / "SURPS_SOURCEBOOKS.md"
-    soldier_book = ROOT / "docs" / "sourcebooks" / "THE_SOLDIER.md"
-    if not sourcebook_plan.is_file() or not soldier_book.is_file():
-        ERRORS.append("SURPS sourcebook plan or first manuscript is missing")
+    if not sourcebook_plan.is_file():
+        ERRORS.append("SURPS consumer handoff is missing")
     else:
         plan_text = sourcebook_plan.read_text(encoding="utf-8")
-        book_text = soldier_book.read_text(encoding="utf-8")
-        for marker in ("Paper-and-pencil equivalence", "LOD 1", "LOD 4", "proposed"):
-            if marker not in plan_text:
-                ERRORS.append(f"SURPS sourcebook plan is missing marker: {marker}")
-        for marker in ("Capability and qualification", "Readiness is contextual", "Service, memory, and provenance", "Tabletop", "Digital"):
-            if marker not in book_text:
-                ERRORS.append(f"Soldier sourcebook draft is missing marker: {marker}")
+        for marker in ("not a SURPS sourcebook authoring", "issue #19", "consumer", "authoritative"):
+            if marker.lower() not in plan_text.lower():
+                ERRORS.append(f"SURPS consumer handoff is missing marker: {marker}")
 
     index = ROOT / "DOCUMENTATION_INDEX.md"
     if not index.is_file():
         ERRORS.append("DOCUMENTATION_INDEX.md is missing")
     else:
         docs = index.read_text(encoding="utf-8")
-        for required in ("docs/DOMAIN.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md", "docs/SURPS_SOURCEBOOKS.md", "docs/sourcebooks/THE_SOLDIER.md", "docs/UML/README.md", "docs/UML/INVENTORY.md", "docs/UML/USE_CASES.md"):
+        for required in ("docs/DOMAIN.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md", "docs/SURPS_SOURCEBOOKS.md", "docs/UML/README.md", "docs/UML/INVENTORY.md", "docs/UML/USE_CASES.md"):
             if required not in docs:
                 ERRORS.append(f"documentation index is missing {required}")
 
@@ -269,6 +252,7 @@ def report():
     print(" - visible fixture warning")
     print(" - reduced-motion support")
     print(" - field manual content")
+    print(" - SURPS consumer ownership and reader contract boundary")
     print(" - documentation index coverage")
     print(" - CiAi manifest and weighted progress declarations")
     return 0
