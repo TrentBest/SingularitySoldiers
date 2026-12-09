@@ -45,12 +45,12 @@ All entries are **proposed**, not registered or accepted SURPS publications.
 
 | Candidate | Scope | Contribution | State |
 |---|---|---|---|
-| The Soldier: Identity, Service & Readiness | Identity, assignment, authority, capability, readiness, equipment, sustainment, service record | SingularitySoldiers | Draft started |
-| Military Organizations & Command | Factions, services, units, command relationships, authority, attachments, orders | SingularitySoldiers with raWWar validation | Proposed |
-| Training, Doctrine & Qualification | Learning, practice, evaluation evidence, qualifications, doctrine, readiness | SingularitySoldiers with Gestures/raWWar contracts | Proposed |
-| Arms, Equipment & Sustainment | Equipment roles, condition, maintenance, supply, transport, medical support | Co-author with owning domains | Proposed |
-| Warfare Across Eras | Technology, institutions, doctrine, logistics across periods | SURPS-wide; StoryBuilder chronology | Proposed |
-| Irregular & Asymmetric Warfare | Piracy, resistance, insurgency, banditry, clandestine and asymmetric conflict | SURPS-wide; StoryBuilder context | Proposed |
+| The Soldier: Identity, Service & Readiness | Identity, assignment, authority, capability, readiness, equipment, sustainment, service record | SURPS-owned book; domain input from raWWar and consumer examples from SingularitySoldiers | Exploratory local notes only |
+| Military Organizations & Command | Factions, services, units, command relationships, authority, attachments, orders | SURPS book; implementation facts from owning domains | Candidate scope only |
+| Training, Doctrine & Qualification | Learning, practice, evaluation evidence, qualifications, doctrine, readiness | SURPS book; evidence/contracts from Gestures and raWWar | Candidate scope only |
+| Arms, Equipment & Sustainment | Equipment roles, condition, maintenance, supply, transport, medical support | SURPS book; authoritative details from owning domains | Candidate scope only |
+| Warfare Across Eras | Technology, institutions, doctrine, logistics across periods | SURPS book; StoryBuilder provides continuity-reviewed fictional context | Candidate scope only |
+| Irregular & Asymmetric Warfare | Piracy, resistance, insurgency, banditry, clandestine and asymmetric conflict | SURPS book; domain and narrative sources retain their ownership | Candidate scope only |
 
 A prior local manuscript at `docs/sourcebooks/THE_SOLDIER.md` is retained only as unregistered exploratory input for the SURPS owner to accept, reject, or relocate. It is not a SURPS book and is no longer part of the visitor-facing site.
 
