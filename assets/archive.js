@@ -88,15 +88,26 @@ function visiblePeople() {
 function renderList() {
   const people = visiblePeople();
   if (!people.length) {
+    selectedId = null;
     list.innerHTML = '<div class="empty-results"><strong>No matching dossier</strong>Try another name, role, or unit.</div>';
+    renderDossier(null);
     return;
   }
+
+  // Keep the selected dossier inside the active filter/search result set.
+  // A hidden record must never remain displayed as though it matched.
+  if (!people.some(person => person.id === selectedId)) {
+    selectedId = people[0].id;
+  }
+
   list.innerHTML = people.map(person => `
     <button class="person-card ${person.id === selectedId ? "selected" : ""}" type="button" data-id="${escapeHtml(person.id)}" aria-pressed="${person.id === selectedId}">
       <span class="person-avatar">${escapeHtml(person.initials)}</span>
       <span><span class="person-name">${escapeHtml(person.name)}</span><span class="person-role">${escapeHtml(person.role)}</span><span class="person-unit">${escapeHtml(person.organization.unit.toUpperCase())}</span></span>
       <span class="person-side"><b>${escapeHtml(person.id)}</b><small>${escapeHtml(person.status)}</small></span>
     </button>`).join("");
+
+  renderDossier(people.find(person => person.id === selectedId));
 }
 
 function chips(items, className = "qual-chip") {
