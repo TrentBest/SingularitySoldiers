@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Barracks and formation-drill prototype: learn marching cadence, respond to facing calls, and follow visual formation cues.">
+  <title>Barracks | SingularitySoldiers</title>
+  <link rel="stylesheet" href="assets/barracks.css">
+  <script src="assets/barracks.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">SS</span><span><strong>SINGULARITY</strong><small>TRAINING BARRACKS</small></span></a>
+    <nav aria-label="Barracks navigation"><a href="outpost.html">Outpost</a><a href="index.html">Archive</a><a href="field-manual.html">Field manual</a></nav>
+    <span class="top-state"><i></i> LOCAL TRAINING SIM / FIXTURE</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">TRAINING WING / MODULE 001</p><h1>Find the rhythm.<br><em>Hold the line.</em></h1>
+      <p class="lede">A first exercise in coordinated movement. Match the cadence with alternating feet, listen for facing calls, and use the translucent formation ghosts to find your place.</p>
+      <p class="notice">TRAINING PROTOTYPE · NO LIVE GESTURES PACKAGE OR RAWWAR CONNECTION</p></div>
+      <div class="hero-mark" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="crest">✳</div><small>DRILL / 001</small></div>
+    </section>
+    <section class="drill-layout" aria-label="Marching training exercise">
+      <div class="training-stage">
+        <div class="stage-head"><span>FORMATION BAY / A</span><span id="phase">STANDBY</span></div>
+        <div class="formation" id="formation" aria-label="Formation guide with translucent ghost positions">
+          <div class="formation-grid"></div>
+          <div class="ghost-row"><div class="ghost"><span>01</span><i></i></div><div class="ghost"><span>02</span><i></i></div><div class="ghost"><span>03</span><i></i></div><div class="ghost"><span>04</span><i></i></div></div>
+          <div class="player-ghost" id="player-ghost"><span>YOU</span><div class="ghost-feet"><i id="ghost-left"></i><i id="ghost-right"></i></div></div>
+          <div class="facing-indicator" id="facing-indicator">↑</div>
+          <div class="ground-label">FOLLOW THE GHOSTS · KEEP YOUR INTERVAL</div>
+        </div>
+        <div class="stage-foot"><span>FORMATION GUIDE</span><span id="formation-hint">Stand on the marked position, facing forward.</span></div>
+      </div>
+      <aside class="instructor">
+        <p class="eyebrow">DRILL INSTRUCTOR</p><div class="instructor-sigil">⌖</div>
+        <div class="call-label">CURRENT CALL</div><h2 id="call-title">At ease.</h2><p id="call-copy">Press Begin Drill when you are ready. Watch the cadence indicator before taking your first step.</p>
+        <div class="cadence"><div><span>CADENCE</span><b id="bpm">80</b><small>BPM</small></div><div class="beat-lights"><i id="beat-a"></i><i id="beat-b"></i><i id="beat-c"></i><i id="beat-d"></i></div></div>
+        <div class="metrics"><div><small>ACCURACY</small><b id="accuracy">—</b></div><div><small>STEPS</small><b id="steps">0</b></div><div><small>STREAK</small><b id="streak">0</b></div></div>
+      </aside>
+    </section>
+    <section class="controls-panel">
+      <div class="section-title"><div><p class="eyebrow">01 / FOOTWORK</p><h2>March on the beat.</h2></div><p>Alternate left and right. A clean step lands near the beat; an early, late, or repeated foot breaks cadence.</p></div>
+      <div class="foot-controls">
+        <button class="foot-button left" id="left-foot" type="button" disabled><span class="foot-icon">◁</span><b>LEFT FOOT</b><small>F · LEFT</small></button>
+        <div class="beat-center"><div class="pulse" id="pulse"></div><strong id="next-foot">LEFT</strong><small id="timing">WAITING FOR CADENCE</small></div>
+        <button class="foot-button right" id="right-foot" type="button" disabled><span class="foot-icon">▷</span><b>RIGHT FOOT</b><small>J · RIGHT</small></button>
+      </div>
+      <div class="command-panel"><div><p class="eyebrow">02 / COMMAND RESPONSE</p><h2>Facing movements.</h2><p id="facing-prompt">When a facing call is issued, respond with the matching direction. The formation ghost will show the target orientation.</p></div>
+        <div class="facing-buttons"><button type="button" data-facing="left" disabled>LEFT</button><button type="button" data-facing="front" disabled>FRONT</button><button type="button" data-facing="right" disabled>RIGHT</button><button type="button" data-facing="about" disabled>ABOUT</button></div>
+      </div>
+      <div class="drill-actions"><button class="primary" id="start" type="button">BEGIN DRILL ↗</button><button class="secondary" id="reset" type="button">RESET</button><label class="tempo">TEMPO <input id="tempo" type="range" min="60" max="120" step="5" value="80"><b id="tempo-value">80 BPM</b></label></div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite">Instructor standing by. This exercise uses a visual metronome; no sound or motion sensor is required.</p>
+    </section>
+    <section class="principles">
+      <article><span>01</span><h3>Cadence is shared.</h3><p>Your footfalls are individual inputs. The rhythm is the common reference that keeps a formation together.</p></article>
+      <article><span>02</span><h3>Commands change intent.</h3><p>A facing call changes the requested orientation. The player responds; the guide shows the intended result.</p></article>
+      <article><span>03</span><h3>Gestures give behavior a language.</h3><p>Reusable gestures should make intent and coordinated action legible, while the owning simulation remains responsible for authoritative outcomes.</p></article>
+    </section>
+    <section class="next-step"><div><p class="eyebrow">TRAINING WING / NEXT MODULE</p><h2>From the parade ground<br>to the <em>field.</em></h2><p>Future modules can build on this barracks: formation changes, command recognition, squad signals, movement drills, and VR interaction.</p></div><a href="field-manual.html">READ THE FIELD MANUAL ↗</a></section>
+  </main>
+  <footer><span>THE SINGULARITY WORKSHOP</span><span>SINGULARITYSOLDIERS / TRAINING BARRACKS</span><span>LOCAL PROTOTYPE · NOT OPERATIONAL</span></footer>
+</body>
+</html>
