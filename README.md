@@ -68,7 +68,7 @@ The exact package/API integrations are **planned until source and tests prove th
 
 ## 🟢 04 — See it in a minute
 
-The browser experience now has two connected surfaces: a **first-person Archive Outpost** with a skippable five-beat arrival, WASD/arrow navigation, and interactive dossier terminals; and the **Personnel Archive** with searchable, detailed soldier dossiers. The [Field Manual](field-manual.html) explains the domain and evidence boundaries. The outpost is a browser-side teaching scene, not a live simulation or a Renderer/Visualize integration.
+The browser experience now has three connected surfaces: the **Archive Outpost** for first-person exploration; the **Personnel Archive** for searchable soldier dossiers; and the **Training Barracks**, whose first marching module teaches alternating foot cadence, facing-call response, and formation alignment with translucent ghost guides. The [Field Manual](field-manual.html) explains the domain and evidence boundaries. These are browser-side teaching prototypes, not live raWWar, Gestures, VR, or Renderer/Visualize integrations.
 
 The initial exhibit uses clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
 
@@ -86,6 +86,7 @@ Start here:
 - [Implementation status and evidence](docs/IMPLEMENTATION_STATUS.md)
 - [CiAi repository declaration](docs/CI_AI_INTEGRATION.md)
 - [Gallery](docs/GALLERY.md)
+- [Training Barracks architecture](docs/TRAINING_BARRACKS.md)
 
 Documentation follows the Workshop's [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/master/DOCUMENTATION_STANDARD.md): source-backed claims, explicit evidence classes, honest diagrams, a reader-first journey, and no pretending that plans are implemented features.
 
@@ -95,7 +96,7 @@ Documentation follows the Workshop's [FSM_COS Documentation Standard](https://gi
 
 - Repository state at revival: empty; no source files or commits were available.
 - Domain and ownership contract: documented.
-- Browser experience: first-person outpost prototype and searchable fixture-driven archive implemented; browser review and CI verification remain outstanding.
+- Browser experience: first-person outpost, searchable fixture-driven archive, and local marching/facing training prototype implemented; browser review and CI verification remain outstanding.
 - Live raWWar data integration: not implemented.
 - StoryBuilder continuity: coordination contract documented; no new canon is asserted here.
 - CI / CiAi: repository-local validation, read-only Sith reporting, and CiAi manifest/progress declarations are configured; the reusable CiAi validator and ADP enrollment remain disabled. GitHub Actions jobs are currently failing before any runner steps execute.
