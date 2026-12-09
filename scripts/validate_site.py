@@ -134,7 +134,7 @@ def main():
         ERRORS.append("sourcebooks.html is missing")
     else:
         sourcebooks_text = sourcebooks.read_text(encoding="utf-8")
-        for marker in ("NOT YET SURPS-REGISTERED", "TABLETOP", "LOD 4", "THE SOLDIER"):
+        for marker in ("NOT YET SURPS-REGISTERED", "TABLETOP", "LOD 4", "FIRST VOLUME"):
             if marker not in sourcebooks_text:
                 ERRORS.append(f"SURPS sourcebook page is missing marker: {marker}")
         sourcebooks_parser = SiteParser()
@@ -147,6 +147,19 @@ def main():
             target = href.split("#", 1)[0]
             if target and not (ROOT / target).resolve().is_file():
                 ERRORS.append(f"broken sourcebook {tag} link: {href}")
+
+    soldier_page = ROOT / "soldier-sourcebook.html"
+    if not soldier_page.is_file():
+        ERRORS.append("soldier-sourcebook.html is missing")
+    else:
+        soldier_page_parser = SiteParser()
+        soldier_page_parser.feed(soldier_page.read_text(encoding="utf-8"))
+        for tag, href in soldier_page_parser.links:
+            if href.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
+                continue
+            target = href.split("#", 1)[0]
+            if target and not (ROOT / target).resolve().is_file():
+                ERRORS.append(f"broken soldier sourcebook {tag} link: {href}")
 
     sourcebook_plan = ROOT / "docs" / "SURPS_SOURCEBOOKS.md"
     soldier_book = ROOT / "docs" / "sourcebooks" / "THE_SOLDIER.md"
