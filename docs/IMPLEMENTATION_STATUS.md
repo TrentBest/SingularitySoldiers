@@ -22,6 +22,7 @@ Update this ledger whenever source, tests, or deployment state changes.
 | StoryBuilder coordination | Proposed workflow | [Story coordination](STORY_COORDINATION.md) |
 | First-person Archive Outpost | Implemented prototype; browser review pending | [Outpost](../outpost.html), [Gallery](GALLERY.md); no live simulation or Renderer/Visualize integration |
 | Searchable dossier archive | Implemented with synthetic fixtures; selection remains synchronized with search/filter results | [Gallery](GALLERY.md); browser review pending |
+| Training Barracks / marching module | Local browser prototype; package/VR integration not implemented | [Training architecture](TRAINING_BARRACKS.md), [Barracks](../barracks.html); browser review and interaction verification pending |
 | Automated site validation | Workflow configured; execution unverified | GitHub Actions job failed before runner steps were reported; inspect repository Actions availability/startup |
 | CiAi declarations | Implemented; validation pending | [Manifest](../.ciai/repository.json), [progress](../.ciai/progress.json), [integration boundary](CI_AI_INTEGRATION.md); ADP remains null/disabled |
 | GitHub Pages | Not deployed | Manual-only staging/deployment workflow prepared; no dispatch performed |
@@ -34,7 +35,7 @@ A workflow file existing is not proof that it passed. A successful site build is
 
 ## Immediate next steps
 
-1. Review the outpost in desktop and mobile browsers; verify movement, collision, terminal selection, keyboard focus, and reduced-motion behavior.
+1. Review the outpost and Barracks in desktop and mobile browsers; verify movement, collision, terminal selection, marching cadence, facing calls, keyboard focus, and reduced-motion behavior.
 2. Execute the Python validator and JavaScript syntax check in CI; resolve the Actions runner/startup failure.
 3. Refine the scene against StoryBuilder's cinematic contract and owner feedback.
 4. Complete the first proposed StoryBuilder campaign record with two perspectives and a continuity ledger.
@@ -58,3 +59,7 @@ A workflow file existing is not proof that it passed. A successful site build is
 - The Pages site is intended to be public. Do not change repository visibility merely to make Pages eligible; confirm the account plan and Pages settings first.
 
 The first-person outpost, touch controls, CiAi manifest, and unassessed progress declaration are committed to `development`; browser execution, responsive review, CiAi contract validation, CI execution, and Pages artifact inspection remain outstanding.
+
+### Training and Gestures evidence note
+
+The connected public repository TrentBest/TheSingularityWorkshop.Gestures was inspected on its master branch. Its current tree contains a README, license, policy assets, and policy workflow only; no implementation source or public API contract was present to integrate. The Barracks therefore demonstrates the intended training interaction locally and explicitly does not claim to call Gestures. Revisit package integration when Gestures exposes source, tests, and a documented contract.
