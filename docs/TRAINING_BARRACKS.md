@@ -1,6 +1,6 @@
 # Training Barracks Architecture
 
-**Status: implemented browser teaching prototype; Gestures and VR integration are not implemented.**
+**Status: local browser teaching prototype; Gestures and VR integration are not implemented. The upstream consumer contract is tracked in [Gestures issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44).**
 
 ## Purpose
 
