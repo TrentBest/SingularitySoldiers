@@ -59,7 +59,7 @@ A record shown here must eventually be traceable to an authoritative raWWar iden
 | **SingularitySoldiers** | Soldier-domain reference, archive presentation, learning material, and soldier-focused exploration |
 | [StoryBuilder](https://github.com/TrentBest/StoryBuilder) | World bible, historical continuity, characters, campaigns, scenes, and narrative provenance |
 | [FSM_API](https://github.com/TrentBest/FSM_API) | Finite-state-machine and state/context primitives where adopted by the owning runtime |
-| [Gestures](https://github.com/TrentBest) | Shared behavior foundations and controlled variation, where the actual package contract supports it |
+| [Gestures](https://github.com/TrentBest/TheSingularityWorkshop.Gestures) | Shared behavior foundations and controlled variation, where the actual package contract supports it |
 | [Physics](https://github.com/TrentBest) | Physical interaction and consequences |
 | [Renderer](https://github.com/TrentBest/TheSingularityWorkshop.Renderer) / [Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize) | Rendering and visual representation; neither becomes the owner of soldier simulation |
 | [StoryBuilder](https://github.com/TrentBest/StoryBuilder) + [CiAi](https://github.com/TrentBest/TheSingularityWorkshop.CiAi) | Narrative coordination and governed development automation, respectively |
