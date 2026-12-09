@@ -21,7 +21,7 @@ Update this ledger whenever source, tests, or deployment state changes.
 | Event provenance | Target contract | [Record provenance](RECORD_PROVENANCE.md) |
 | StoryBuilder coordination | Proposed workflow | [Story coordination](STORY_COORDINATION.md) |
 | First-person Archive Outpost | Implemented prototype; browser review pending | [Outpost](../outpost.html), [Gallery](GALLERY.md); no live simulation or Renderer/Visualize integration |
-| Searchable dossier archive | Implemented with synthetic fixtures | [Gallery](GALLERY.md); browser review pending |
+| Searchable dossier archive | Implemented with synthetic fixtures; selection remains synchronized with search/filter results | [Gallery](GALLERY.md); browser review pending |
 | Automated site validation | Workflow configured; execution unverified | GitHub Actions job failed before runner steps were reported; inspect repository Actions availability/startup |
 | CiAi declarations | Implemented; validation pending | [Manifest](../.ciai/repository.json), [progress](../.ciai/progress.json), [integration boundary](CI_AI_INTEGRATION.md); ADP remains null/disabled |
 | GitHub Pages | Not deployed | Manual-only staging/deployment workflow prepared; no dispatch performed |
