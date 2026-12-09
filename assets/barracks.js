@@ -21,10 +21,8 @@
     if(beat%4===1){$("call-title").textContent="Keep the cadence."; $("call-copy").textContent="Alternate feet on each pulse. Watch the ghost foot cue and maintain a steady interval.";}
     if(beat%8===1&&beat>1)issueFacingCall();
     if(beat%8===0&&pendingFacing){$("call-title").textContent="Call complete.";pendingFacing=null;$("facing-prompt").textContent="Await the next facing call.";setFeedback("Facing sequence complete. Return your attention to cadence.");}
-    if(beat>1&&beat%2===0&&performance.now()-lastStepAt>beatWindow){streak=0;updateMetrics();setFeedback("Missed "+expected+" foot. Rejoin the next beat; keep alternating.");}
     cueFoot();
   }
-  let lastStepAt=0;
   function step(foot){
     if(!active)return;
     const now=performance.now(),delta=Math.abs(now-lastBeatAt);
