@@ -36,6 +36,18 @@ jobs:
           node --check assets/archive.js
           node --check assets/outpost.js
           node --check assets/barracks.js
+      - name: Build and inspect Pages artifact without deploying
+        run: |
+          python scripts/build_site.py
+          python - <<'PY'
+          from pathlib import Path
+          site = Path("site")
+          required = ("index.html", "outpost.html", "barracks.html", "field-manual.html", "assets/site.css", "assets/outpost.css", "assets/barracks.css", "assets/archive.js", "assets/outpost.js", "assets/barracks.js", ".nojekyll")
+          missing = [name for name in required if not (site / name).is_file()]
+          if missing:
+              raise SystemExit("Pages artifact is incomplete: " + ", ".join(missing))
+          print(f"Pages artifact inspection passed: {len(required)} required files present.")
+          PY
       - name: Record evidence
         if: always()
         env:
@@ -46,9 +58,9 @@ jobs:
           {
             echo "## Archive verification"
             echo
-            echo "- Repository: \`$REPOSITORY\`"
-            echo "- Revision: \`$REVISION\`"
-            echo "- Validation status: \`$JOB_STATUS\`"
-            echo "- Scope: static HTML, local links/assets, fixture markers, reduced-motion CSS, documentation index, JavaScript syntax."
+            echo "- Repository: `$REPOSITORY`"
+            echo "- Revision: `$REVISION`"
+            echo "- Validation status: `$JOB_STATUS`"
+            echo "- Scope: static HTML, local links/assets, fixture markers, reduced-motion CSS, documentation index, JavaScript syntax, complete Pages artifact staging."
             echo "- Not covered: raWWar runtime behavior, live data integration, story canon, Pages deployment."
           } >> "$GITHUB_STEP_SUMMARY"
