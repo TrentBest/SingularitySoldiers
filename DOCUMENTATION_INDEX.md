@@ -6,10 +6,13 @@ SingularitySoldiers is a soldier-domain archive and learning companion for raWWa
 
 1. [Open the Soldier Archive](index.html) — static browser experience; displayed people are illustrative fixtures until live provenance is implemented.
 2. [Gallery](docs/GALLERY.md) — what each exhibit demonstrates and how to verify it.
-3. [Domain model](docs/DOMAIN.md) — the concepts a complete soldier record must represent.
+3. [Training Barracks](barracks.html) — practice marching cadence, facing calls, and formation alignment.
+4. [Training architecture](docs/TRAINING_BARRACKS.md) — module boundaries and the Gestures/VR integration path.
+5. [Domain model](docs/DOMAIN.md) — the concepts a complete soldier record must represent.
 
 ## Understand the system
 
+- [Training Barracks architecture](docs/TRAINING_BARRACKS.md) — training modules, gestures, and VR ownership boundaries.
 - [Architecture and ownership](docs/ARCHITECTURE.md) — which repository owns simulation, presentation, narrative, and shared capabilities.
 - [Record and event provenance](docs/RECORD_PROVENANCE.md) — identity, event lineage, and the difference between live data, fixtures, and canon.
 - [Story and campaign coordination](docs/STORY_COORDINATION.md) — StoryBuilder boundaries, historical scale, and continuity workflow.
