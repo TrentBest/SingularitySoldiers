@@ -129,12 +129,45 @@ def main():
             if marker not in manual_text:
                 ERRORS.append(f"field manual is missing marker: {marker}")
 
+    sourcebooks = ROOT / "sourcebooks.html"
+    if not sourcebooks.is_file():
+        ERRORS.append("sourcebooks.html is missing")
+    else:
+        sourcebooks_text = sourcebooks.read_text(encoding="utf-8")
+        for marker in ("NOT YET SURPS-REGISTERED", "TABLETOP", "LOD 4", "THE SOLDIER"):
+            if marker not in sourcebooks_text:
+                ERRORS.append(f"SURPS sourcebook page is missing marker: {marker}")
+        sourcebooks_parser = SiteParser()
+        sourcebooks_parser.feed(sourcebooks_text)
+        if not sourcebooks_parser.has_lang or not sourcebooks_parser.has_description:
+            ERRORS.append("SURPS sourcebook page requires language and description metadata")
+        for tag, href in sourcebooks_parser.links:
+            if href.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
+                continue
+            target = href.split("#", 1)[0]
+            if target and not (ROOT / target).resolve().is_file():
+                ERRORS.append(f"broken sourcebook {tag} link: {href}")
+
+    sourcebook_plan = ROOT / "docs" / "SURPS_SOURCEBOOKS.md"
+    soldier_book = ROOT / "docs" / "sourcebooks" / "THE_SOLDIER.md"
+    if not sourcebook_plan.is_file() or not soldier_book.is_file():
+        ERRORS.append("SURPS sourcebook plan or first manuscript is missing")
+    else:
+        plan_text = sourcebook_plan.read_text(encoding="utf-8")
+        book_text = soldier_book.read_text(encoding="utf-8")
+        for marker in ("Paper-and-pencil equivalence", "LOD 1", "LOD 4", "proposed"):
+            if marker not in plan_text:
+                ERRORS.append(f"SURPS sourcebook plan is missing marker: {marker}")
+        for marker in ("Capability and qualification", "Readiness is contextual", "Service, memory, and provenance", "Tabletop", "Digital"):
+            if marker not in book_text:
+                ERRORS.append(f"Soldier sourcebook draft is missing marker: {marker}")
+
     index = ROOT / "DOCUMENTATION_INDEX.md"
     if not index.is_file():
         ERRORS.append("DOCUMENTATION_INDEX.md is missing")
     else:
         docs = index.read_text(encoding="utf-8")
-        for required in ("docs/DOMAIN.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md", "docs/UML/README.md", "docs/UML/INVENTORY.md", "docs/UML/USE_CASES.md"):
+        for required in ("docs/DOMAIN.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md", "docs/SURPS_SOURCEBOOKS.md", "docs/sourcebooks/THE_SOLDIER.md", "docs/UML/README.md", "docs/UML/INVENTORY.md", "docs/UML/USE_CASES.md"):
             if required not in docs:
                 ERRORS.append(f"documentation index is missing {required}")
 
