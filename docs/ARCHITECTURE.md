@@ -12,8 +12,8 @@
                          │
                          ▼
 raWWar ───────────────► SingularitySoldiers
-simulation authority      archive · learning · presentation
-world state                soldier-domain explanations
+simulation authority      consumer adapters · archive · learning
+world state                integration examples · presentation
 soldier lifecycle          dossier / organization / history
 orders & outcomes          static first-person browser outpost and searchable dossier archive
        │                         │
