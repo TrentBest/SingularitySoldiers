@@ -1,14 +1,14 @@
-# SURPS Sourcebook Contribution Plan
+# SURPS Sourcebook Consumer Handoff
 
-**Status: proposed local contribution; not registered in the SURPS master catalogue.**
+**Status: exploratory notes only. This repository is not a SURPS sourcebook authoring or registration authority.**
 
 ## Purpose and ownership
 
 SURPS means **Singularity Universal Roleplaying System**. It is the shared roleplaying ontology for worlds, entities, attributes, capabilities, agency, behavior, interactions, consequences, and history. The same underlying system should support sourcebooks, tabletop play, interactive play, and immersive digital experiences.
 
-SURPS owns shared roleplaying semantics, book discovery/selection, and composition. SingularitySoldiers contributes soldier and warfare-domain knowledge. raWWar remains authoritative for operational simulation entities, orders, outcomes, and persistent consequences. StoryBuilder owns fictional history, campaigns, characters, and canon.
+SURPS owns shared roleplaying semantics, accepted rules, book discovery/selection, composition, canonical book content, and registration. Domain repositories own their implementations and may contribute material through SURPS's accepted process. SingularitySoldiers consumes accepted SURPS definitions and presents them in a soldier-focused application. raWWar remains authoritative for operational simulation entities, orders, outcomes, and persistent consequences. StoryBuilder owns fictional history, campaigns, characters, and canon.
 
-This is a repository-local proposal. The authoritative SURPS master catalogue and registration contract have not yet been located and verified here. Do not invent global book IDs, claim registration, or duplicate SURPS's registry.
+The canonical SURPS repository is [TheSingularityWorkshop.SingularityUniversalRoleplayingSystem](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem). Its sourcebook schema, registry, and contribution contract still need to be established. Tracking issue: [SURPS #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19). Do not invent global book IDs, claim registration, or duplicate SURPS's registry.
 
 ## Paper-and-pencil equivalence
 
@@ -39,7 +39,7 @@ LOD is depth/specialization, not priority.
 
 Piracy, resistance, insurgency, banditry, privateering, policing, and other contested uses of force belong in the warfare conversation when scope warrants them. Their legal and moral status must be described in context.
 
-## Candidate book portfolio
+## Candidate scope questions for SURPS (not a local publishing plan)
 
 All entries are **proposed**, not registered or accepted SURPS publications.
 
@@ -52,7 +52,7 @@ All entries are **proposed**, not registered or accepted SURPS publications.
 | Warfare Across Eras | Technology, institutions, doctrine, logistics across periods | SURPS-wide; StoryBuilder chronology | Proposed |
 | Irregular & Asymmetric Warfare | Piracy, resistance, insurgency, banditry, clandestine and asymmetric conflict | SURPS-wide; StoryBuilder context | Proposed |
 
-The first authored draft is [The Soldier: Identity, Service & Readiness](sourcebooks/THE_SOLDIER.md). It is rules-neutral until accepted SURPS core rules and domain contracts are available.
+A prior local manuscript at `docs/sourcebooks/THE_SOLDIER.md` is retained only as unregistered exploratory input for the SURPS owner to accept, reject, or relocate. It is not a SURPS book and is no longer part of the visitor-facing site.
 
 ## Authoring and acceptance gates
 
@@ -65,9 +65,10 @@ The first authored draft is [The Soldier: Identity, Service & Readiness](sourceb
 7. Record proposed, authored, reviewed, tested, and accepted as distinct states. A file existing is not acceptance.
 8. Keep book selection, ownership/entitlement, purchase, and rule activation separate. This repository does not own shop behavior or prices.
 
-## Immediate next work
+## Consumer-side next work
 
-- Review the first soldier-domain book against accepted SURPS core rules.
-- Locate the authoritative SURPS catalogue/registration schema and submit this contribution through that process.
-- Coordinate StoryBuilder for historical/campaign examples without inventing canon or raWWar event IDs.
-- Derive operational examples from raWWar source and tests when an authoritative soldier/event contract exists.
+- Obtain the canonical SURPS reader/discovery contract from issue #19.
+- Replace local authored book content with registered SURPS content or generated artifacts once the contract exists.
+- Keep only the application-side discovery, rendering, provenance, and navigation adapter here.
+- Consume StoryBuilder references for fictional/campaign context; do not author competing canon.
+- Consume raWWar identities/events only after a source-derived read contract exists.
