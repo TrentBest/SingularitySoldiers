@@ -42,7 +42,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           site = Path("site")
-          required = ("index.html", "outpost.html", "barracks.html", "field-manual.html", "sourcebooks.html", "docs/SURPS_SOURCEBOOKS.md", "docs/sourcebooks/THE_SOLDIER.md", "assets/site.css", "assets/outpost.css", "assets/barracks.css", "assets/archive.js", "assets/outpost.js", "assets/barracks.js", ".nojekyll")
+          required = ("index.html", "outpost.html", "barracks.html", "field-manual.html", "sourcebooks.html", "soldier-sourcebook.html", "docs/SURPS_SOURCEBOOKS.md", "docs/sourcebooks/THE_SOLDIER.md", "assets/site.css", "assets/outpost.css", "assets/barracks.css", "assets/archive.js", "assets/outpost.js", "assets/barracks.js", ".nojekyll")
           missing = [name for name in required if not (site / name).is_file()]
           if missing:
               raise SystemExit("Pages artifact is incomplete: " + ", ".join(missing))
