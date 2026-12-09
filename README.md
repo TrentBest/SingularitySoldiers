@@ -68,7 +68,7 @@ The exact package/API integrations are **planned until source and tests prove th
 
 ## 🟢 04 — See it in a minute
 
-The browser experience now has three connected surfaces: the **Archive Outpost** for first-person exploration; the **Personnel Archive** for searchable soldier dossiers; and the **Training Barracks**, whose first marching module teaches alternating foot cadence, facing-call response, and formation alignment with translucent ghost guides. Enter the [Training Barracks](barracks.html) directly, or use the [Field Manual](field-manual.html) for the domain and evidence boundaries. These are browser-side teaching prototypes, not live raWWar, Gestures, VR, or Renderer/Visualize integrations.
+The browser experience now has four connected surfaces: the **Archive Outpost** for first-person exploration; the **Personnel Archive** for searchable soldier dossiers; the **Training Barracks**, whose first marching module teaches alternating foot cadence, facing-call response, and formation alignment; and the **SURPS Sourcebook Library**, beginning with a soldier-domain volume. Enter the [Training Barracks](barracks.html), explore the [SURPS Sourcebooks](sourcebooks.html), read [The Soldier](soldier-sourcebook.html), or use the [Field Manual](field-manual.html) for domain and evidence boundaries. These are browser-side teaching prototypes, not live raWWar, Gestures, VR, or Renderer/Visualize integrations.
 
 The initial exhibit uses clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
 
@@ -85,6 +85,8 @@ Start here:
 - [Story and campaign coordination](docs/STORY_COORDINATION.md)
 - [Implementation status and evidence](docs/IMPLEMENTATION_STATUS.md)
 - [CiAi repository declaration](docs/CI_AI_INTEGRATION.md)
+- [SURPS sourcebook library](sourcebooks.html) and [The Soldier draft](soldier-sourcebook.html)
+- [SURPS sourcebook plan](docs/SURPS_SOURCEBOOKS.md)
 - [Gallery](docs/GALLERY.md)
 - [Training Barracks architecture](docs/TRAINING_BARRACKS.md)
 
