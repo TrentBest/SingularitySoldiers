@@ -68,7 +68,7 @@ The exact package/API integrations are **planned until source and tests prove th
 
 ## 🟢 04 — See it in a minute
 
-The browser experience now has three connected surfaces: the **Archive Outpost** for first-person exploration; the **Personnel Archive** for searchable soldier dossiers; and the **Training Barracks**, whose first marching module teaches alternating foot cadence, facing-call response, and formation alignment with translucent ghost guides. The [Field Manual](field-manual.html) explains the domain and evidence boundaries. These are browser-side teaching prototypes, not live raWWar, Gestures, VR, or Renderer/Visualize integrations.
+The browser experience now has three connected surfaces: the **Archive Outpost** for first-person exploration; the **Personnel Archive** for searchable soldier dossiers; and the **Training Barracks**, whose first marching module teaches alternating foot cadence, facing-call response, and formation alignment with translucent ghost guides. Enter the [Training Barracks](barracks.html) directly, or use the [Field Manual](field-manual.html) for the domain and evidence boundaries. These are browser-side teaching prototypes, not live raWWar, Gestures, VR, or Renderer/Visualize integrations.
 
 The initial exhibit uses clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
 
