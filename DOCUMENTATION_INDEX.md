@@ -12,7 +12,7 @@ SingularitySoldiers is a soldier-domain archive and learning companion for raWWa
 6. [SURPS sourcebook contribution plan](docs/SURPS_SOURCEBOOKS.md) — book portfolio, LOD hierarchy, paper/digital equivalence, and acceptance gates.
 7. [The Soldier: Identity, Service & Readiness](docs/sourcebooks/THE_SOLDIER.md) — first rules-neutral sourcebook draft.
 8. [Read The Soldier](soldier-sourcebook.html) — visitor-facing sourcebook presentation.
-8. [Domain model](docs/DOMAIN.md) — the concepts a complete soldier record must represent.
+9. [Domain model](docs/DOMAIN.md) — the concepts a complete soldier record must represent.
 
 ## Understand the system
 
