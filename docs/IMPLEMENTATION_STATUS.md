@@ -22,7 +22,7 @@ Update this ledger whenever source, tests, or deployment state changes.
 | StoryBuilder coordination | Proposed workflow | [Story coordination](STORY_COORDINATION.md) |
 | First-person Archive Outpost | Implemented prototype; browser review pending | [Outpost](../outpost.html), [Gallery](GALLERY.md); no live simulation or Renderer/Visualize integration |
 | Searchable dossier archive | Implemented with synthetic fixtures; selection remains synchronized with search/filter results | [Gallery](GALLERY.md); browser review pending |
-| Training Barracks / marching module | Local browser prototype; package/VR integration not implemented | [Training architecture](TRAINING_BARRACKS.md), [Barracks](../barracks.html); removed stale missed-step feedback path; browser review and interaction verification pending |
+| Training Barracks / marching module | Local browser lesson prototype; real Gestures/VR integration blocked on upstream contract | [Training architecture](TRAINING_BARRACKS.md), [Barracks](../barracks.html), [Gestures issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44); browser review and interaction verification pending |
 | SURPS consumption | Reader integration preview only; canonical SURPS sourcebook schema/registry/consumer contract not yet verified | [Consumer handoff](SURPS_SOURCEBOOKS.md), [Reader preview](../sourcebooks.html), [SURPS issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19); local manuscript is exploratory input, not a registered book |
 | Automated site validation | Workflow configured; execution unverified | GitHub Actions job failed before runner steps were reported; inspect repository Actions availability/startup |
 | CiAi declarations | Implemented; validation pending | [Manifest](../.ciai/repository.json), [progress](../.ciai/progress.json), [integration boundary](CI_AI_INTEGRATION.md); ADP remains null/disabled |
@@ -47,7 +47,10 @@ A workflow file existing is not proof that it passed. A successful site build is
 
 ## Coordination and operational follow-up
 
-- StoryBuilder narrative hand-off: [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39)
+- StoryBuilder narrative hand-off: [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39); latest comment clarifies SURPS book ownership and keeps this repo on consumer/presentation duty.
+- raWWar authoritative soldier/event read contract: [issue #18](https://github.com/TrentBest/raWWar/issues/18)
+- SURPS sourcebook schema/registry/reader contract: [issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19)
+- Gestures public consumer contract: [issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44)
 - Actions startup / branch-policy exception: [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1)
 - Pages workflow: manual-only; no deployment dispatch has occurred.
 
