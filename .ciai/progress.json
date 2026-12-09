@@ -2,12 +2,12 @@
   "schema": "ciai.progress.v1",
   "repository": "TrentBest/SingularitySoldiers",
   "title": "SingularitySoldiers development",
-  "updatedUtc": "2026-12-09T07:11:00Z",
+  "updatedUtc": "2026-12-09T07:42:00Z",
   "method": "weighted-workstreams-v1",
   "workstreams": [
     {
       "id": "soldier-domain",
-      "label": "Soldier domain model and authoritative raWWar contract",
+      "label": "Soldier consumer model and authoritative raWWar read contract",
       "weight": 20,
       "completionPercent": null,
       "assessmentStatus": "not-assessed",
@@ -54,8 +54,8 @@
       "evidence": []
     },
     {
-      "id": "surps-sourcebooks",
-      "label": "SURPS soldier and warfare sourcebook contributions",
+      "id": "surps-consumer-integration",
+      "label": "SURPS reader/discovery contract and consumer integration",
       "weight": 10,
       "completionPercent": null,
       "assessmentStatus": "not-assessed",
