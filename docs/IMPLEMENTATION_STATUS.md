@@ -22,7 +22,8 @@ Update this ledger whenever source, tests, or deployment state changes.
 | StoryBuilder coordination | Proposed workflow | [Story coordination](STORY_COORDINATION.md) |
 | First-person Archive Outpost | Implemented prototype; browser review pending | [Outpost](../outpost.html), [Gallery](GALLERY.md); no live simulation or Renderer/Visualize integration |
 | Searchable dossier archive | Implemented with synthetic fixtures; selection remains synchronized with search/filter results | [Gallery](GALLERY.md); browser review pending |
-| Training Barracks / marching module | Local browser prototype; package/VR integration not implemented | [Training architecture](TRAINING_BARRACKS.md), [Barracks](../barracks.html); browser review and interaction verification pending |
+| Training Barracks / marching module | Local browser prototype; package/VR integration not implemented | [Training architecture](TRAINING_BARRACKS.md), [Barracks](../barracks.html); corrected missed-step accounting; browser review and interaction verification pending |
+| SURPS sourcebook contribution | First rules-neutral soldier-domain manuscript and reader-facing library drafted; SURPS registration pending | [Sourcebook plan](SURPS_SOURCEBOOKS.md), [The Soldier](sourcebooks/THE_SOLDIER.md), [Library page](../sourcebooks.html); paper/digital equivalence and LOD hierarchy documented |
 | Automated site validation | Workflow configured; execution unverified | GitHub Actions job failed before runner steps were reported; inspect repository Actions availability/startup |
 | CiAi declarations | Implemented; validation pending | [Manifest](../.ciai/repository.json), [progress](../.ciai/progress.json), [integration boundary](CI_AI_INTEGRATION.md); ADP remains null/disabled |
 | GitHub Pages | Not deployed | Manual-only staging/deployment workflow prepared; no dispatch performed |
@@ -38,10 +39,11 @@ A workflow file existing is not proof that it passed. A successful site build is
 1. Resolve GitHub Actions runner/startup failure so the validator, JavaScript syntax checks, and Pages artifact inspection actually execute.
 2. Review the outpost and Barracks in desktop and mobile browsers; verify movement, collision, terminal selection, marching cadence, facing calls, keyboard focus, and reduced-motion behavior.
 3. Refine the scene against StoryBuilder's cinematic contract and owner feedback.
-4. Complete the first proposed StoryBuilder campaign record with two perspectives and a continuity ledger.
-5. Define a source-derived raWWar soldier/event contract before building a live adapter.
-6. Resolve the bootstrap branch exception and register the repo with CiAi ADP.
-7. Verify private-repository Pages eligibility and repository settings before any deployment.
+4. Review the proposed SURPS sourcebook against the accepted core rules and locate the canonical SURPS registry/registration contract.
+5. Complete the first proposed StoryBuilder campaign record with two perspectives and a continuity ledger.
+6. Define a source-derived raWWar soldier/event contract before building a live adapter.
+7. Resolve the bootstrap branch exception and register the repo with CiAi ADP.
+8. Verify private-repository Pages eligibility and repository settings before any deployment.
 
 ## Coordination and operational follow-up
 
@@ -56,10 +58,10 @@ A workflow file existing is not proof that it passed. A successful site build is
 - Latest observed Archive Verification run for the current Pages-staging changes: [run #101](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48245496742). GitHub reports failure; the job has no step records and the job-log endpoint returned 404, so the failing step is not established. The workflow now syntax-checks archive.js, outpost.js, and barracks.js.
 - Latest observed Sith Policy run: [run #99](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48245496775). It reports failure. The workflow is intentionally read-only and checks for exactly development + master; the observed inventory remains main + development. No branch mutation was attempted.
 - Pages workflow remains manual-only, with pinned actions. No deployment dispatch or deployment has occurred.
-- The Pages staging script previously omitted `barracks.html` despite the archive linking to it. It now stages `index.html`, `outpost.html`, `barracks.html`, `field-manual.html`, all shared assets, and `.nojekyll`. The verification workflow now checks the staged artifact's required files. This correction is source-checked but awaits a successful Actions run.
+- The Pages staging script previously omitted `barracks.html` despite the archive linking to it. It now stages `index.html`, `outpost.html`, `barracks.html`, `field-manual.html`, `sourcebooks.html`, `soldier-sourcebook.html`, the two SURPS sourcebook manuscripts, all shared assets, and `.nojekyll`. The verification workflow now checks the staged artifact's required files. This correction is source-checked but awaits a successful Actions run.
 - The Pages site is intended to be public. Do not change repository visibility merely to make Pages eligible; confirm the account plan and Pages settings first.
 
-The first-person outpost, searchable archive, and Barracks marching/facing prototype are committed to `development`; browser execution, responsive review, Gestures/VR integration, CiAi contract validation, CI execution, and Pages artifact inspection remain outstanding.
+The first-person outpost, searchable archive, Barracks marching/facing prototype, and first SURPS soldier-sourcebook draft/library are committed to `development`; browser execution, responsive review, Gestures/VR integration, CiAi contract validation, CI execution, and Pages artifact inspection remain outstanding.
 
 ### Training and Gestures evidence note
 
