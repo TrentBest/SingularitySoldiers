@@ -138,6 +138,43 @@ def main():
             if required not in docs:
                 ERRORS.append(f"documentation index is missing {required}")
 
+
+    barracks = ROOT / "barracks.html"
+    if not barracks.is_file():
+        ERRORS.append("barracks.html is missing")
+    else:
+        barracks_text = barracks.read_text(encoding="utf-8")
+        for marker in ('id="left-foot"', 'id="right-foot"', 'data-facing="about"', 'id="formation"', 'BEGIN DRILL', 'Gestures'):
+            if marker not in barracks_text:
+                ERRORS.append(f"training barracks is missing marker: {marker}")
+        barracks_parser = SiteParser()
+        barracks_parser.feed(barracks_text)
+        duplicates = sorted({item for item in barracks_parser.ids if barracks_parser.ids.count(item) > 1})
+        if duplicates:
+            ERRORS.append("duplicate barracks HTML ids: " + ", ".join(duplicates))
+        for tag, href in barracks_parser.links:
+            if href.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
+                continue
+            target = href.split("#", 1)[0]
+            if target and not (ROOT / target).resolve().is_file():
+                ERRORS.append(f"broken barracks {tag} link: {href}")
+        for src in barracks_parser.scripts:
+            if src.startswith(("https://", "http://")) or not (ROOT / src).is_file():
+                ERRORS.append(f"missing or external barracks script: {src}")
+    barracks_css = ROOT / "assets/barracks.css"
+    if not barracks_css.is_file():
+        ERRORS.append("assets/barracks.css is missing")
+    elif "prefers-reduced-motion" not in barracks_css.read_text(encoding="utf-8"):
+        ERRORS.append("barracks CSS must include prefers-reduced-motion treatment")
+    barracks_js = ROOT / "assets/barracks.js"
+    if not barracks_js.is_file():
+        ERRORS.append("assets/barracks.js is missing")
+    else:
+        source = barracks_js.read_text(encoding="utf-8")
+        for marker in ("function tick", "function step", "function respondFacing", "setInterval", "pendingFacing"):
+            if marker not in source:
+                ERRORS.append(f"marching drill controller is missing marker: {marker}")
+
     manifest_path = ROOT / ".ciai" / "repository.json"
     progress_path = ROOT / ".ciai" / "progress.json"
     try:
