@@ -35,8 +35,8 @@ A workflow file existing is not proof that it passed. A successful site build is
 
 ## Immediate next steps
 
-1. Review the outpost and Barracks in desktop and mobile browsers; verify movement, collision, terminal selection, marching cadence, facing calls, keyboard focus, and reduced-motion behavior.
-2. Execute the Python validator and JavaScript syntax check in CI; resolve the Actions runner/startup failure.
+1. Resolve GitHub Actions runner/startup failure so the validator, JavaScript syntax checks, and Pages artifact inspection actually execute.
+2. Review the outpost and Barracks in desktop and mobile browsers; verify movement, collision, terminal selection, marching cadence, facing calls, keyboard focus, and reduced-motion behavior.
 3. Refine the scene against StoryBuilder's cinematic contract and owner feedback.
 4. Complete the first proposed StoryBuilder campaign record with two perspectives and a continuity ledger.
 5. Define a source-derived raWWar soldier/event contract before building a live adapter.
@@ -53,9 +53,10 @@ A workflow file existing is not proof that it passed. A successful site build is
 
 - Active branch: `development`; default branch remains `main`; the observed branch set is `main` + `development`, not the required `development` + `master`.
 - Repository visibility remains private.
-- Latest observed Archive Verification run for the current Barracks/docs checkpoint: [run #96](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48228787137). GitHub reported failure; the connector returned no step records and the job-log endpoint returned 404, so the failing step is not established. The workflow now syntax-checks archive.js, outpost.js, and barracks.js.
-- Latest observed Sith Policy run for the current checkpoint: [run #94](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48228787011). It reports failure. The workflow is intentionally read-only and checks for exactly development + master; the observed inventory remains main + development. No branch mutation was attempted.
+- Latest observed Archive Verification run for the current Pages-staging changes: [run #101](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48245496742). GitHub reports failure; the job has no step records and the job-log endpoint returned 404, so the failing step is not established. The workflow now syntax-checks archive.js, outpost.js, and barracks.js.
+- Latest observed Sith Policy run: [run #99](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48245496775). It reports failure. The workflow is intentionally read-only and checks for exactly development + master; the observed inventory remains main + development. No branch mutation was attempted.
 - Pages workflow remains manual-only, with pinned actions. No deployment dispatch or deployment has occurred.
+- The Pages staging script previously omitted `barracks.html` despite the archive linking to it. It now stages `index.html`, `outpost.html`, `barracks.html`, `field-manual.html`, all shared assets, and `.nojekyll`. The verification workflow now checks the staged artifact's required files. This correction is source-checked but awaits a successful Actions run.
 - The Pages site is intended to be public. Do not change repository visibility merely to make Pages eligible; confirm the account plan and Pages settings first.
 
 The first-person outpost, searchable archive, and Barracks marching/facing prototype are committed to `development`; browser execution, responsive review, Gestures/VR integration, CiAi contract validation, CI execution, and Pages artifact inspection remain outstanding.
