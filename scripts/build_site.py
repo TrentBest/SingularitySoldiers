@@ -10,6 +10,7 @@ PUBLIC_PAGES = (
     "outpost.html",
     "barracks.html",
     "field-manual.html",
+    "sourcebooks.html",
 )
 
 def main():
