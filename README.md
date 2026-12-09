@@ -56,7 +56,7 @@ A record shown here must eventually be traceable to an authoritative raWWar iden
 | System | Owns |
 |---|---|
 | [raWWar](https://github.com/TrentBest/raWWar) | Soldier simulation, world state, orders as executed, combat outcomes, and persistent consequences |
-| **SingularitySoldiers** | Soldier-domain reference, archive presentation, learning material, and soldier-focused exploration |
+| **SingularitySoldiers** | Soldier-domain reference, archive presentation, learning material, and soldier-focused exploration |\n| **SURPS** | Shared roleplaying ontology, sourcebook framework, and composition across tabletop and digital experiences |
 | [StoryBuilder](https://github.com/TrentBest/StoryBuilder) | World bible, historical continuity, characters, campaigns, scenes, and narrative provenance |
 | [FSM_API](https://github.com/TrentBest/FSM_API) | Finite-state-machine and state/context primitives where adopted by the owning runtime |
 | [Gestures](https://github.com/TrentBest/TheSingularityWorkshop.Gestures) | Shared behavior foundations and controlled variation, where the actual package contract supports it |
