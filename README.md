@@ -9,7 +9,7 @@
 
 **The people behind the campaign. The systems behind the soldier. The stories that survive them.**
 
-SingularitySoldiers is the soldier-domain archive and learning companion for [raWWar](https://github.com/TrentBest/raWWar). It is where a visitor can understand how a soldier is organized, equipped, qualified, directed, supported, changed by experience, and remembered across a persistent war.
+SingularitySoldiers is a **consumer, integration example, and learning experience** for the soldier-facing capabilities of [raWWar](https://github.com/TrentBest/raWWar) and the wider Workshop. It demonstrates how to compose ecosystem functionality into an inspectable personnel archive, training experience, and narrative-facing companion. It does not own the underlying simulation, behavior, physics, roleplaying rules, or canon.
 
 This repository is being revived from an empty GitHub repository. There is no committed Unity implementation here to preserve or claim as working software. The first milestone establishes the domain, evidence rules, and an interactive browser experience. Soldier simulation remains owned by raWWar.
 
@@ -17,7 +17,7 @@ This repository is being revived from an empty GitHub repository. There is no co
 
 SingularitySoldiers is not a second combat simulator, an isolated character creator, or a collection of disconnected lore pages.
 
-It is a **domain companion**: a place to inspect soldier records and the systems that give those records meaning, then follow those people through the histories and campaigns in which they participate.
+It is an **application-level consumer**: a place to see how authoritative soldier records, shared behavior, roleplaying definitions, and narrative references can be brought together for people to explore. Domain implementations remain in their owning repositories.
 
 The archive should ultimately be useful to three audiences:
 
@@ -56,7 +56,7 @@ A record shown here must eventually be traceable to an authoritative raWWar iden
 | System | Owns |
 |---|---|
 | [raWWar](https://github.com/TrentBest/raWWar) | Soldier simulation, world state, orders as executed, combat outcomes, and persistent consequences |
-| **SingularitySoldiers** | Soldier-domain reference, archive presentation, learning material, and soldier-focused exploration |\n| **SURPS** | Shared roleplaying ontology, sourcebook framework, and composition across tabletop and digital experiences |
+| **SingularitySoldiers** | Consumer adapters, integration examples, archive/training presentation, and developer learning material; no authoritative domain implementation |\n| [SURPS](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem) | Shared roleplaying ontology, rules, sourcebook schema/registry, and authoritative book content |
 | [StoryBuilder](https://github.com/TrentBest/StoryBuilder) | World bible, historical continuity, characters, campaigns, scenes, and narrative provenance |
 | [FSM_API](https://github.com/TrentBest/FSM_API) | Finite-state-machine and state/context primitives where adopted by the owning runtime |
 | [Gestures](https://github.com/TrentBest/TheSingularityWorkshop.Gestures) | Shared behavior foundations and controlled variation, where the actual package contract supports it |
@@ -68,7 +68,7 @@ The exact package/API integrations are **planned until source and tests prove th
 
 ## 🟢 04 — See it in a minute
 
-The browser experience now has four connected surfaces: the **Archive Outpost** for first-person exploration; the **Personnel Archive** for searchable soldier dossiers; the **Training Barracks**, whose first marching module teaches alternating foot cadence, facing-call response, and formation alignment; and the **SURPS Sourcebook Library**, beginning with a soldier-domain volume. Enter the [Training Barracks](barracks.html), explore the [SURPS Sourcebooks](sourcebooks.html), read [The Soldier](soldier-sourcebook.html), or use the [Field Manual](field-manual.html) for domain and evidence boundaries. These are browser-side teaching prototypes, not live raWWar, Gestures, VR, or Renderer/Visualize integrations.
+The browser experience currently demonstrates the **Archive Outpost**, **Personnel Archive**, and **Training Barracks** as local consumer-side teaching prototypes. The [SURPS Reader](sourcebooks.html) is an integration preview for the authoritative SURPS repository—not a local sourcebook publisher. The [Field Manual](field-manual.html) explains domain ownership and evidence boundaries. None of the browser exhibits is a live raWWar, Gestures, VR, or Renderer/Visualize integration.
 
 The initial exhibit uses clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
 
@@ -85,8 +85,9 @@ Start here:
 - [Story and campaign coordination](docs/STORY_COORDINATION.md)
 - [Implementation status and evidence](docs/IMPLEMENTATION_STATUS.md)
 - [CiAi repository declaration](docs/CI_AI_INTEGRATION.md)
-- [SURPS sourcebook library](sourcebooks.html) and [The Soldier draft](soldier-sourcebook.html)
-- [SURPS sourcebook plan](docs/SURPS_SOURCEBOOKS.md)
+- [SURPS reader integration preview](sourcebooks.html)
+- [SURPS ownership and consumer handoff](docs/SURPS_SOURCEBOOKS.md)
+- [SURPS sourcebook contract issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19)
 - [Gallery](docs/GALLERY.md)
 - [Training Barracks architecture](docs/TRAINING_BARRACKS.md)
 
