@@ -32,7 +32,10 @@ jobs:
         with:
           node-version: "22"
       - name: Check JavaScript syntax
-        run: node --check assets/archive.js
+        run: |
+          node --check assets/archive.js
+          node --check assets/outpost.js
+          node --check assets/barracks.js
       - name: Record evidence
         if: always()
         env:
