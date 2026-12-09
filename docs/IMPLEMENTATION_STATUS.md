@@ -53,12 +53,12 @@ A workflow file existing is not proof that it passed. A successful site build is
 
 - Active branch: `development`; default branch remains `main`; the observed branch set is `main` + `development`, not the required `development` + `master`.
 - Repository visibility remains private.
-- Latest observed Archive Verification run before the latest CiAi declaration/validator changes: [run #48190071883](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48189632518). GitHub reported the job failed, but the connector returned no step records or job logs. This does not establish that the validator itself failed.
-- Latest observed Sith Policy run before the latest CiAi declaration/validator changes: [run #48190071972](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48189632531). Its runner/step outcome still needs diagnosis.
+- Latest observed Archive Verification run for the Barracks/docs checkpoint: [run #91](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48228628694). GitHub reported failure; the connector returned no step records and the job-log endpoint returned 404, so the failing step is not established.
+- Latest observed Sith Policy run for the Barracks/docs checkpoint: [run #89](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48228628705). It reports failure. The workflow is intentionally read-only and checks for exactly development + master; the observed inventory remains main + development. No branch mutation was attempted.
 - Pages workflow remains manual-only, with pinned actions. No deployment dispatch or deployment has occurred.
 - The Pages site is intended to be public. Do not change repository visibility merely to make Pages eligible; confirm the account plan and Pages settings first.
 
-The first-person outpost, touch controls, CiAi manifest, and unassessed progress declaration are committed to `development`; browser execution, responsive review, CiAi contract validation, CI execution, and Pages artifact inspection remain outstanding.
+The first-person outpost, searchable archive, and Barracks marching/facing prototype are committed to `development`; browser execution, responsive review, Gestures/VR integration, CiAi contract validation, CI execution, and Pages artifact inspection remain outstanding.
 
 ### Training and Gestures evidence note
 
