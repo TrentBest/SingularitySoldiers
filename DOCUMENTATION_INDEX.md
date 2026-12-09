@@ -1,6 +1,6 @@
 # SingularitySoldiers Documentation
 
-SingularitySoldiers is a soldier-domain archive and learning companion for raWWar. Read the domain and ownership boundary before treating any sample record as simulation data.
+SingularitySoldiers is a consumer/integration example and learning companion for raWWar and the wider Workshop. Read the ownership boundary before treating any sample record as authoritative data.
 
 ## Start with the experience
 
