@@ -11,7 +11,7 @@
 
 SingularitySoldiers is a **consumer, integration example, and learning experience** for the soldier-facing capabilities of [raWWar](https://github.com/TrentBest/raWWar) and the wider Workshop. It demonstrates how to compose ecosystem functionality into an inspectable personnel archive, training experience, and narrative-facing companion. It does not own the underlying simulation, behavior, physics, roleplaying rules, or canon.
 
-This repository is being revived from an empty GitHub repository. There is no committed Unity implementation here to preserve or claim as working software. The first milestone establishes the domain, evidence rules, and an interactive browser experience. Soldier simulation remains owned by raWWar.
+This repository is being revived from an empty GitHub repository. There is no committed Unity implementation here to preserve or claim as working software. The first milestone establishes the consumer boundary, evidence rules, and an interactive browser experience. Live soldier data remains blocked on an authoritative read contract in raWWar ([issue #18](https://github.com/TrentBest/raWWar/issues/18)).
 
 ## ✳️ 00 — Identity
 
