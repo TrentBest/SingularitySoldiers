@@ -32,9 +32,9 @@ Arrows show intended information/presentation flow, not a verified API or curren
 
 raWWar owns authoritative soldier entities and runtime behavior: identity as used by the simulation, state transitions, orders, equipment/resource state, combat outcomes, and persistent consequences. The inspected raWWar GitHub tree is a Unity project starter with a sample scene and an FSM_API plugin; no soldier implementation was found in that tree. This is an integration gap, not permission for this repository to invent a competing runtime.
 
-### SingularitySoldiers — domain companion
+### SingularitySoldiers — consumer and integration example
 
-This repository owns the public-facing soldier-domain model, explanatory material, archive experience, fixture data for presentation tests, and mapping from visitor questions to authoritative sources. It may define a read model after raWWar exposes an authoritative contract. It must not write back operational state.
+This repository owns application-side composition: read-only adapters, presentation projections, archive/training experiences, fixture data for consumer tests, and developer explanations showing how to use ecosystem capabilities together. It does not own soldier simulation, behavior primitives, physics, SURPS rules/books, or narrative canon. It may define a consumer read model only after the authoritative raWWar and dependency contracts exist. It must not write back operational state or recreate an upstream domain because an integration is missing.
 
 ### StoryBuilder — narrative continuity
 
@@ -42,6 +42,7 @@ StoryBuilder owns the fictional world bible, history, characters, campaigns, sce
 
 ### Shared technology
 
+- SURPS: shared roleplaying ontology, accepted rules, sourcebook registry/content, and composition. SingularitySoldiers consumes it; it does not author a parallel rules layer.
 - FSM_API: finite-state-machine and state/context primitives, if adopted by raWWar.
 - Gestures: reusable behavior foundations; not a reason to move soldier ownership.
 - Physics: physical interaction and consequences.
@@ -54,8 +55,8 @@ StoryBuilder owns the fictional world bible, history, characters, campaigns, sce
 ## Target data flow
 
 1. raWWar exposes an authoritative soldier/event snapshot with stable IDs and observation time.
-2. A read-only adapter validates schema/version and provenance.
-3. SingularitySoldiers builds a presentation projection; it does not mutate source records.
+2. Read-only consumer adapters validate schema/version and provenance for each owning system.
+3. SingularitySoldiers composes presentation projections from those contracts; it does not mutate source records or implement their underlying domain behavior.
 4. StoryBuilder links authored scenes to verified event IDs and separately marks interpretation/canon status.
 5. The archive renders source identity, last-updated time, and evidence class.
 6. If source data is unavailable or stale, the UI says so instead of substituting a fixture.
