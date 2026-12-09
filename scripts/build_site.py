@@ -27,6 +27,10 @@ def main():
     for name in PUBLIC_PAGES:
         shutil.copy2(ROOT / name, SITE / name)
     shutil.copytree(assets, SITE / "assets")
+    docs = SITE / "docs"
+    (docs / "sourcebooks").mkdir(parents=True)
+    shutil.copy2(ROOT / "docs" / "SURPS_SOURCEBOOKS.md", docs / "SURPS_SOURCEBOOKS.md")
+    shutil.copy2(ROOT / "docs" / "sourcebooks" / "THE_SOLDIER.md", docs / "sourcebooks" / "THE_SOLDIER.md")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
 
     staged = sorted(path.name for path in SITE.iterdir())
