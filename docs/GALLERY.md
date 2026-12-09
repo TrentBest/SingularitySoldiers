@@ -53,3 +53,16 @@ For validation, run `python scripts/validate_site.py`. All people and service ev
 ## Field manual
 
 The visitor-facing [Field Manual](../field-manual.html) summarizes the domain, ownership boundaries, evidence classes, and StoryBuilder continuity rules in a Pages-compatible HTML document. The full maintainer documentation remains in the repository's Markdown reference set.
+
+
+## Exhibit 06 — Training Barracks: Marching and facing
+
+**Status: local browser training prototype; package and VR integration not implemented.**
+
+Open [barracks.html](../barracks.html). The trainee begins a visual cadence drill, alternates left and right foot inputs using the on-screen controls or F/J keys, and responds to facing calls with LEFT, RIGHT, FRONT, or ABOUT. The formation bay shows translucent squad ghosts, the player's marked position, ghost-foot cues, and a facing arrow. Cadence can be adjusted from 60 to 120 BPM. The module reports step accuracy and streaks.
+
+**It proves:** the browser prototype contains a local drill controller, visual metronome, alternating-foot input, scripted facing calls, and formation guidance in source.
+
+**It does not prove:** integration with the Workshop Gestures package, raWWar soldier behavior, a physical locomotion model, VR tracking/haptics, or formal drill certification. The instructor sequence and scoring are illustrative teaching logic.
+
+The [Training Barracks architecture](TRAINING_BARRACKS.md) defines the intended ownership boundary: SingularitySoldiers owns the training lesson and presentation; Gestures should own reusable gesture/behavior primitives only where its real source contract supports them; raWWar owns authoritative soldier movement and simulation outcomes.
