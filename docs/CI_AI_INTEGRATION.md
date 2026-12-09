@@ -4,7 +4,7 @@
 
 ## Repository-local gate
 
-SingularitySoldiers is currently a static archive and documentation repository, not a NuGet library or .NET runtime. Its first gate should validate the artifacts it actually ships: HTML structure and unique IDs; local asset/document links; accessibility labels and reduced-motion support; JavaScript syntax and fixture schema; documentation links/evidence labels; and a Pages artifact build without publishing it.
+SingularitySoldiers is a static archive and documentation repository, not a NuGet library or .NET runtime. Its first gate validates the artifacts it actually ships: HTML structure and unique IDs; local asset/document links; accessibility labels and reduced-motion support; JavaScript syntax and fixture schema; documentation links/evidence labels; and a complete Pages artifact build without publishing it.
 
 A passing static-site check is not proof of raWWar integration, simulation behavior, narrative canon, or production deployment.
 
@@ -12,7 +12,7 @@ A passing static-site check is not proof of raWWar integration, simulation behav
 
 The Workshop's CiAi repository contains its own .NET contract-verification workflow and an advisory Sith Policy workflow. The package-specific build/pack gate is not directly applicable to this static site. Do not copy a NuGet pipeline or manufacture a package merely to claim CiAi adoption.
 
-The repository now has a read-only Sith Policy workflow based on CiAi's advisory branch inventory approach. It does not mutate refs or publish generated files. The initial branch inventory is `main` + `development`, so it correctly reports a deviation from the permanent `development` + `master` policy. The connector used for this revival does not expose branch rename/delete or default-branch administration.
+The repository has a read-only Sith Policy workflow based on CiAi's advisory branch inventory approach. It does not mutate refs or publish generated files. The observed branch inventory is `development` + `main`, so it correctly reports a deviation from the permanent `development` + `master` policy. No branch mutation is automated.
 
 The intended next integration path is:
 1. retain a small repository-local validation workflow;
@@ -23,13 +23,15 @@ The intended next integration path is:
 
 ## Branch policy
 
-The Workshop's stated long-term policy is exactly `development` and `master`. This repository was created with an empty default `main` branch. Its initial bootstrap commit is on `main`, and `development` was created from that commit. The available GitHub connector can create branches but does not expose branch rename/delete or default-branch administration. Do not claim compliance or delete/rename refs through an unsupported path.
+The Workshop's stated long-term policy is exactly `development` and `master`. This repository was created with an empty default `main` branch. Its initial bootstrap commit is on `main`, and `development` was created from that commit. The available GitHub connector does not expose branch rename/delete or default-branch administration. Do not claim compliance or delete/rename refs through an unsupported path.
 
 A read-only policy report should expose the observed branch inventory. Resolve the initial `main` bootstrap branch through an explicit repository-administration step before claiming permanent Sith compliance. No branch deletion is automated.
 
 ## Deployment gate
 
-The Pages workflow is intentionally manual-only. It validates and stages only the archive, assets, and documentation into a `site/` artifact; it is not triggered by push or pull request. It may build and deploy only when a maintainer deliberately dispatches it from the intended revision after reviewing the artifact. The workflow is not triggered by push or pull request. This bootstrap does not change repository Pages settings and does not dispatch the deployment workflow.
+The Pages workflow is intentionally manual-only. It validates and stages the complete visitor-facing experience into a `site/` artifact: the personnel archive, first-person outpost, Training Barracks, Field Manual, and their shared assets. It does not stage maintainer Markdown documentation, workflow files, scripts, or repository metadata. It is not triggered by push or pull request.
+
+The workflow may build and deploy only when a maintainer deliberately dispatches it from the intended revision after reviewing the artifact. This bootstrap does not change repository Pages settings and does not dispatch the deployment workflow.
 
 ## Future ADP contract
 
@@ -53,5 +55,3 @@ Before the first deployment:
 - only then dispatch the manual workflow from the reviewed revision.
 
 No repository visibility or Pages settings have been changed in this revival.
-
-The Pages staging script publishes only `index.html`, `field-manual.html`, and the required assets. It does not publish maintainer-only Markdown documentation, workflow files, scripts, or repository metadata.
