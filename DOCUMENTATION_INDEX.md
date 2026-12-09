@@ -8,10 +8,11 @@ SingularitySoldiers is a soldier-domain archive and learning companion for raWWa
 2. [Gallery](docs/GALLERY.md) — what each exhibit demonstrates and how to verify it.
 3. [Training Barracks](barracks.html) — practice marching cadence, facing calls, and formation alignment.
 4. [Training architecture](docs/TRAINING_BARRACKS.md) — module boundaries and the Gestures/VR integration path.
-5. [SURPS sourcebook library](../sourcebooks.html) — soldier and warfare books for tabletop and digital play.
+5. [SURPS sourcebook library](sourcebooks.html) — soldier and warfare books for tabletop and digital play.
 6. [SURPS sourcebook contribution plan](docs/SURPS_SOURCEBOOKS.md) — book portfolio, LOD hierarchy, paper/digital equivalence, and acceptance gates.
 7. [The Soldier: Identity, Service & Readiness](docs/sourcebooks/THE_SOLDIER.md) — first rules-neutral sourcebook draft.
-5. [Domain model](docs/DOMAIN.md) — the concepts a complete soldier record must represent.
+8. [Read The Soldier](soldier-sourcebook.html) — visitor-facing sourcebook presentation.
+8. [Domain model](docs/DOMAIN.md) — the concepts a complete soldier record must represent.
 
 ## Understand the system
 
