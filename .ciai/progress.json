@@ -16,7 +16,7 @@
     {
       "id": "archive-experience",
       "label": "First-person outpost and dossier archive",
-      "weight": 20,
+      "weight": 15,
       "completionPercent": null,
       "assessmentStatus": "not-assessed",
       "evidence": []
@@ -24,7 +24,7 @@
     {
       "id": "provenance-integration",
       "label": "Source provenance and read-only live data integration",
-      "weight": 20,
+      "weight": 15,
       "completionPercent": null,
       "assessmentStatus": "not-assessed",
       "evidence": []
@@ -48,6 +48,14 @@
     {
       "id": "documentation",
       "label": "Documentation, diagrams, and reproducible evidence",
+      "weight": 10,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "surps-sourcebooks",
+      "label": "SURPS soldier and warfare sourcebook contributions",
       "weight": 10,
       "completionPercent": null,
       "assessmentStatus": "not-assessed",
