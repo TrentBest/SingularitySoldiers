@@ -257,7 +257,7 @@ def main():
          ("Soldiers Across Time", "Kublai Khan", "Southern Song campaign", "100,000", "largest army ever", "HISTORICAL EXHIBIT", "ILLUSTRATIVE ERA SILHOUETTES", 'class="era-figure ancient"', 'class="era-figure contemporary"'),
          ("const beats", "function show", "progress", "medieval", "early-modern", "contemporary")),
         ("imperial-host.html", "imperial-host.css", "imperial-host.js",
-         ("THE IMPERIAL HOST", "1274–1276", "not a surveyed camp plan", "HISTORICAL EXHIBIT"),
+         ("KUBLAI'S YUAN HOST", "1274–1276", "not a surveyed camp plan", "HISTORICAL EXHIBIT"),
          ("function drawCamp", "function move", "function inspect", "requestAnimationFrame")),
     ):
         page = ROOT / page_name
