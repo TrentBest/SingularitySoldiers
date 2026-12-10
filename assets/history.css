@@ -25,3 +25,7 @@
 @media(max-width:760px){.soldier-figures{left:1%;right:1%;bottom:27%;height:46%;gap:0}.era-figure{width:15%;height:72%}.silhouette-note{font-size:6px;left:1%}}
 
 .cinema-actions .replay{display:inline-block;margin:0;background:#86dce51a;border:1px solid var(--cyan);padding:14px 18px;color:#e6fbfd;font:9px var(--mono);letter-spacing:.1em;text-decoration:none;cursor:pointer}
+
+.era{display:flex;flex-direction:column;min-height:290px}
+.era .source-link{display:inline-block;margin-top:auto;padding-top:18px;color:var(--cyan);font:8px var(--mono);letter-spacing:.08em;text-decoration:none}
+.era .source-link:hover{text-decoration:underline}
