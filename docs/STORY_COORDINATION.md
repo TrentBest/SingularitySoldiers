@@ -61,3 +61,10 @@ The new [Soldiers Across Time](../history.html) visitor path and [Imperial Host]
 StoryBuilder may contribute an optional narrative framing device for the transition into the archive, provided that it is clearly labeled as fictional framing and does not modify StoryBuilder canon. The existing proposed future campaign slice remains a separate StoryBuilder-owned narrative task. The request is recorded in [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39). The history pages use their own research brief, source links, uncertainty labels, and reconstruction disclaimers.
 
 The current Pages source contains local cinematic/timeline and first-person camp prototypes. Browser QA, scholarly source review, successful CI execution, and deployment have not yet been demonstrated.
+
+
+## Cinematic contract alignment and destination registration
+
+The historical entry now uses five beats aligned to StoryBuilder's shared contract: Arrival, Purpose, Composition, Proof, and Handoff. It is a silent, approximately 27.5-second sequence, with Skip / Explore now, manual next-beat, replay, and reduced-motion behavior. Six illustrative era silhouettes are used to convey the passage of time; they are not uniform references. The first-person Yuan field exhibit declares WASD/arrows, click-to-inspect, Escape-to-pause, and mobile touch controls. Desktop/mobile QA remains pending.
+
+The field exhibit's source and evidence boundaries are documented in [Historical Experience](HISTORICAL_EXPERIENCE.md). The contract's machine-readable destination registration is not yet complete because StoryBuilder has not assigned a stable destinationId. SingularitySoldiers will not invent one; see [Pages Experience Declaration](PAGES_EXPERIENCE.md) and [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39).
