@@ -37,7 +37,7 @@
       "sequence": 3,
       "role": "Composition",
       "title": "Medieval Eurasia",
-      "claimClass": "historical-context"
+      "claimClass": "illustrative"
     },
     {
       "sequence": 4,
@@ -59,24 +59,19 @@
       "evidence": "history.html; assets/history.js; assets/history.css"
     },
     {
-      "claim": "The opening controller has local Node syntax and mocked interaction smoke-test evidence.",
-      "classification": "source-checked",
-      "evidence": "Temporary local Node harness; not a browser test or GitHub Actions run."
+      "claim": "Atwood's reference entry reports that Qubilai levied 100,000 men in 1274 for the Song conquest.",
+      "classification": "verified",
+      "evidence": "Christopher P. Atwood, Encyclopedia of Mongolia and the Mongol Empire (2004), Qubilai/Song conquest entries; docs/HISTORICAL_EXPERIENCE.md"
     },
     {
-      "claim": "Kublai's Southern Song campaign is represented through a schematic riverine camp and three inspectable landmarks.",
+      "claim": "The visible camp layout, vessel, and distant formation massing are schematic artistic reconstructions, not a surveyed camp or a headcount.",
       "classification": "illustrative",
-      "evidence": "imperial-host.html; assets/imperial-host.js"
+      "evidence": "imperial-host.html; assets/imperial-host.js; docs/HISTORICAL_EXPERIENCE.md"
     },
     {
-      "claim": "Atwood reports a 100,000-man levy in 1274.",
-      "classification": "historical-context",
-      "evidence": "Christopher P. Atwood, Encyclopedia of Mongolia and the Mongol Empire (2004), Qubilai/Song conquest entries; see docs/HISTORICAL_EXPERIENCE.md"
-    },
-    {
-      "claim": "The 100,000 figure is not an empire-wide military census or proof of the largest army ever assembled.",
-      "classification": "historical-qualification",
-      "evidence": "docs/HISTORICAL_EXPERIENCE.md"
+      "claim": "No live raWWar, SURPS, StoryBuilder, Renderer, Visualize, GUI, Physics, Gestures, or CreatorNetwork integration is claimed.",
+      "classification": "implemented",
+      "evidence": "docs/ARCHITECTURE.md; docs/CONSUMER_COMPOSITION.md; docs/PAGES_EXPERIENCE.md"
     }
   ],
   "interactionMode": {
