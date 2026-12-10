@@ -40,7 +40,7 @@ The opening keeps **Skip / Explore now**, a manual next-beat control, pause/resu
 
 ## Evidence and historical integrity
 
-The field reconstruction uses Kublai Khan's Southern Song campaign (1274–1276) as its first research window. Christopher P. Atwood reports a 100,000-man levy in 1274; the exhibit identifies this as a source-attributed campaign figure, not an empire-wide census or a proof of the largest army ever assembled. The page distinguishes historical context from schematic visual reconstruction.
+The field reconstruction uses the opening phase of Kublai Khan's Southern Song conquest (1274–1276; completed in 1279) as its first research window. Christopher P. Atwood reports a 100,000-man levy in 1274; the exhibit identifies this as a source-attributed campaign figure, not an empire-wide census or a proof of the largest army ever assembled. The page distinguishes historical context from schematic visual reconstruction.
 
 The historical source list and uncertainty policy live in [Historical Experience](HISTORICAL_EXPERIENCE.md). StoryBuilder owns fictional canon, scene grammar, and narrative continuity; SingularitySoldiers owns real-world historical research and must not use fictional canon as historical evidence.
 
