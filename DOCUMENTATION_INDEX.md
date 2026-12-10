@@ -23,6 +23,7 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 - [SURPS sourcebook contract](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19) — authoritative schema, registration, ownership, and consumer questions.
 - [Architecture and ownership](docs/ARCHITECTURE.md) — which repository owns simulation, presentation, narrative, and shared capabilities.
 - [Record and event provenance](docs/RECORD_PROVENANCE.md) — identity, event lineage, and the difference between live data, fixtures, and canon.
+- [Machine-readable Pages declaration draft](experience.declaration.json) — explicit null destinationId/sourceRevision until StoryBuilder registration.
 - [Pages experience declaration](docs/PAGES_EXPERIENCE.md) — mapping to StoryBuilder's cinematic contract and current registration blockers.
 - [Historical experience and evidence policy](docs/HISTORICAL_EXPERIENCE.md) — sources, scope, uncertainty, and reconstruction boundaries.
 - [Story and campaign coordination](docs/STORY_COORDINATION.md) — StoryBuilder boundaries, historical scale, and continuity workflow.
