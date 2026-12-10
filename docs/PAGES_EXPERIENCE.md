@@ -32,11 +32,11 @@ The opening offers **Skip / Explore now**, a manual next-beat control, and repla
 | ownership | SingularitySoldiers owns visitor presentation, historical research display, source notes, local training/consumer examples, and adapter boundaries. Upstream packages retain their domains. |
 | beats | Five-beat sequence above; captions are in history.html and assets/history.js. |
 | proof | Source-checked local Pages prototypes, synthetic archive fixtures, historical references, and explicit reconstruction caveats. No live package integration is claimed. |
-| interactionMode | first-person for the Imperial Host exhibit; the archive itself is browse/scroll. |
+| interactionMode | first-person for Kublai's Yuan Host exhibit; the archive itself is browse/scroll. |
 | controls | Cinematic: next, skip, replay. Field exhibit: WASD/arrows, click highlighted landmarks, Escape to pause, on-screen touch controls. |
 | audio | Silent; no media dependency. |
 | accessibility | Skip/replay, reduced-motion fallback, keyboard controls, visible control hints, mobile touch controls, no required audio. Desktop/mobile browser QA remains pending. |
-| handoffs | Personnel archive, Systems Atlas, Consumer Guide, historical source notes, and the Imperial Host field reconstruction. |
+| handoffs | Personnel archive, Systems Atlas, Consumer Guide, historical source notes, and Kublai's Yuan Host field reconstruction. |
 
 ## Evidence and historical integrity
 
