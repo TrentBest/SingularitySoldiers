@@ -210,7 +210,7 @@ def main():
         ERRORS.append("DOCUMENTATION_INDEX.md is missing")
     else:
         docs = index.read_text(encoding="utf-8")
-        for required in ("docs/DOMAIN.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md", "docs/SURPS_SOURCEBOOKS.md", "docs/CONSUMER_COMPOSITION.md", "docs/PAGES_EXPERIENCE.md", "integration.html", "consumer-guide.html", "docs/UML/README.md", "docs/UML/INVENTORY.md", "docs/UML/USE_CASES.md"):
+        for required in ("docs/DOMAIN.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md", "docs/SURPS_SOURCEBOOKS.md", "docs/CONSUMER_COMPOSITION.md", "docs/PAGES_EXPERIENCE.md", "experience.declaration.json", "integration.html", "consumer-guide.html", "docs/UML/README.md", "docs/UML/INVENTORY.md", "docs/UML/USE_CASES.md"):
             if required not in docs:
                 ERRORS.append(f"documentation index is missing {required}")
 
@@ -315,6 +315,26 @@ def main():
         for marker in ("destinationid", "arrival", "purpose", "composition", "proof", "handoff", "reduced-motion", "skip / explore now", "storybuilder"):
             if marker not in declaration:
                 ERRORS.append(f"Pages experience declaration is missing marker: {marker}")
+
+    experience_json = ROOT / "experience.declaration.json"
+    if not experience_json.is_file():
+        ERRORS.append("experience.declaration.json is missing")
+    else:
+        try:
+            declaration = json.loads(experience_json.read_text(encoding="utf-8"))
+            valid_claim_classes = {"implemented", "verified", "illustrative", "planned", "fictional framing"}
+            if declaration.get("registrationStatus") == "pending" and (declaration.get("destinationId") is not None or declaration.get("sourceRevision") is not None):
+                ERRORS.append("unregistered Pages declaration must not invent destinationId or sourceRevision")
+            if not declaration.get("repository") or not declaration.get("purpose") or not isinstance(declaration.get("beats"), list):
+                ERRORS.append("Pages declaration is missing repository, purpose, or beats")
+            for beat in declaration.get("beats", []):
+                if beat.get("claimClass") not in valid_claim_classes:
+                    ERRORS.append(f"Pages declaration beat has invalid claim class: {beat.get('claimClass')}")
+            for claim in declaration.get("proof", []):
+                if claim.get("classification") not in valid_claim_classes:
+                    ERRORS.append(f"Pages declaration proof has invalid classification: {claim.get('classification')}")
+        except (OSError, json.JSONDecodeError) as error:
+            ERRORS.append(f"experience.declaration.json is missing or invalid JSON: {error}")
 
     manifest_path = ROOT / ".ciai" / "repository.json"
     progress_path = ROOT / ".ciai" / "progress.json"
