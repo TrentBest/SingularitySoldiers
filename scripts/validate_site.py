@@ -148,6 +148,34 @@ def main():
             if target and not (ROOT / target).resolve().is_file():
                 ERRORS.append(f"broken sourcebook {tag} link: {href}")
 
+    integration = ROOT / "integration.html"
+    if not integration.is_file():
+        ERRORS.append("integration.html is missing")
+    else:
+        integration_text = integration.read_text(encoding="utf-8")
+        for marker in ("ARCHITECTURE MAP — NOT A LIVE INTEGRATION CLAIM", "raWWar", "SURPS", "StoryBuilder", "CONSUMER ARCHITECTURE"):
+            if marker not in integration_text:
+                ERRORS.append(f"Systems Atlas is missing marker: {marker}")
+        integration_parser = SiteParser()
+        integration_parser.feed(integration_text)
+        if not integration_parser.has_lang or not integration_parser.has_description:
+            ERRORS.append("Systems Atlas requires language and description metadata")
+        for tag, href in integration_parser.links:
+            if href.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
+                continue
+            target = href.split("#", 1)[0]
+            if target and not (ROOT / target).resolve().is_file():
+                ERRORS.append(f"broken Systems Atlas {tag} link: {href}")
+
+    composition = ROOT / "docs" / "CONSUMER_COMPOSITION.md"
+    if not composition.is_file():
+        ERRORS.append("consumer composition guide is missing")
+    else:
+        composition_text = composition.read_text(encoding="utf-8")
+        for marker in ("read-only adapters", "Discover.", "Validate.", "Adapt.", "Compose.", "Present.", "Fail visibly."):
+            if marker.lower() not in composition_text.lower():
+                ERRORS.append(f"consumer composition guide is missing marker: {marker}")
+
     # Local manuscript notes are not staged or presented as registered SURPS books.
     sourcebook_plan = ROOT / "docs" / "SURPS_SOURCEBOOKS.md"
     if not sourcebook_plan.is_file():
@@ -253,6 +281,7 @@ def report():
     print(" - reduced-motion support")
     print(" - field manual content")
     print(" - SURPS consumer ownership and reader contract boundary")
+    print(" - Systems Atlas ownership map and consumer composition guide")
     print(" - documentation index coverage")
     print(" - CiAi manifest and weighted progress declarations")
     return 0
