@@ -87,6 +87,7 @@
     "cinematic": [
       "automatic five-beat silent sequence when reduced motion is not requested",
       "manual next-beat",
+      "pause / resume timed progression",
       "skip / explore now",
       "replay"
     ],
