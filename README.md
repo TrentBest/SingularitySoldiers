@@ -83,6 +83,7 @@ Start here:
 - [Domain model](docs/DOMAIN.md)
 - [Architecture and ownership](docs/ARCHITECTURE.md)
 - [Record and event provenance](docs/RECORD_PROVENANCE.md)
+- [Machine-readable Pages declaration draft](experience.declaration.json)
 - [Pages experience declaration](docs/PAGES_EXPERIENCE.md)
 - [Historical experience and evidence policy](docs/HISTORICAL_EXPERIENCE.md)
 - [Story and campaign coordination](docs/STORY_COORDINATION.md)
