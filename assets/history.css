@@ -40,3 +40,10 @@
 .era-archive .era:nth-child(odd):after{right:-41px}
 .era-archive .era:nth-child(even):after{left:-41px}
 @media(max-width:800px){.era-archive{padding:25px 6vw 70px}.era-archive:before{left:8px;top:25px;bottom:70px}.era-archive .era{width:calc(100% - 30px);align-self:flex-end!important}.era-archive .era:after{left:-27px!important;right:auto!important}}
+
+.era-figure.steppe .mount{position:absolute;left:-18%;bottom:0;width:118%;height:29%;background:#09131d;border-radius:48% 38% 18% 18%;transform:skew(-8deg)}
+.era-figure.steppe .mount:before{content:"";position:absolute;right:-8%;top:-25%;width:29%;height:60%;background:#09131d;border-radius:55% 35% 25% 20%;transform:rotate(18deg)}
+.era-figure.steppe .body{bottom:20%;height:52%}
+.era-figure.early-modern .head:after{content:"";position:absolute;left:-14%;top:-17%;width:130%;height:27%;background:#b49a70;border-radius:50% 50% 0 0}
+.era-figure.early-modern .shield{position:absolute;z-index:3;left:0;top:40%;width:42%;height:38%;border:3px solid #b49a70;background:#182c37;border-radius:48% 48% 35% 35%}
+.era-figure.early-modern .weapon{top:0;right:2%;width:2px;height:100%;background:#d4bd8c;transform:rotate(4deg)}
