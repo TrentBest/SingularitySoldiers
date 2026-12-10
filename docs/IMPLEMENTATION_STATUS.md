@@ -1,6 +1,6 @@
 # Implementation Status and Evidence
 
-Update this ledger whenever source, tests, or deployment state changes.
+Update this ledger whenever source, tests, or deployment state changes. Last evidence refresh: 2026-12-10T01:26:09Z.
 
 ## Repository revival baseline
 
@@ -58,8 +58,8 @@ A workflow file existing is not proof that it passed. A successful site build is
 
 - Active branch: `development`; default branch remains `main`; the observed branch set is `main` + `development`, not the required `development` + `master`.
 - Repository visibility remains private.
-- Latest inspected Archive Verification run: [run #146](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48255002693). GitHub reports failure; the job has no step records and the job-log endpoint returns BlobNotFound. This does not establish a validator/build failure: execution of Python validation, Node syntax checks, and artifact staging remains unproven. The workflow now checks archive.js, outpost.js, and barracks.js.
-- Latest inspected Sith Policy run: [run #144](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48255002690). It reports failure with no step records; no policy step execution is demonstrated. The workflow is intentionally read-only and checks for exactly development + master; the observed inventory remains main + development. No branch mutation was attempted.
+- Latest inspected Archive Verification run: [run #147](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48255283331), on `94f5acf04304a150de01198b310a70fea4219718`. GitHub reports failure; the job has no step records (`steps: null`). The job-log endpoint previously returned BlobNotFound. This does not establish a validator/build failure. This does not establish a validator/build failure: execution of Python validation, Node syntax checks, and artifact staging remains unproven. The workflow now checks archive.js, outpost.js, and barracks.js.
+- Latest inspected Sith Policy run: [run #145](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48255283248), on `94f5acf04304a150de01198b310a70fea4219718`. It reports failure with no step records (`steps: null`); no policy step execution is demonstrated. The workflow is intentionally read-only and checks for exactly development + master; the observed inventory remains main + development. No branch mutation was attempted.
 - Pages workflow remains manual-only, with pinned actions. No deployment dispatch or deployment has occurred.
 - The Pages staging script previously omitted `barracks.html` despite the archive linking to it. It now stages the visitor-facing archive, outpost, barracks, field manual, SURPS reader preview, shared assets, and `.nojekyll`. The SURPS reader preview is a consumer integration surface; local exploratory manuscript material is not staged as a published book. The canonical sourcebook contract is tracked in [SURPS issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19). The verification workflow checks the staged artifact's required files. This correction is source-checked but awaits a successful Actions run.
 - The Pages site is intended to be public. Do not change repository visibility merely to make Pages eligible; confirm the account plan and Pages settings first.
