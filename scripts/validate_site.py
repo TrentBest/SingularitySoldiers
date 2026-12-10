@@ -251,6 +251,62 @@ def main():
             if marker not in source:
                 ERRORS.append(f"marching drill controller is missing marker: {marker}")
 
+    # Historical visitor exhibits: validate metadata, local dependencies, and evidence boundaries.
+    for page_name, css_name, js_name, html_markers, js_markers in (
+        ("history.html", "history.css", "history.js",
+         ("Soldiers Across Time", "Khwarazmian campaign", "largest army ever", "HISTORICAL EXHIBIT"),
+         ("const beats", "function show", "progress")),
+        ("imperial-host.html", "imperial-host.css", "imperial-host.js",
+         ("THE IMPERIAL HOST", "1219–1221", "not a surveyed camp plan", "HISTORICAL EXHIBIT"),
+         ("function drawCamp", "function move", "function inspect", "requestAnimationFrame")),
+    ):
+        page = ROOT / page_name
+        if not page.is_file():
+            ERRORS.append(f"{page_name} is missing")
+            continue
+        page_text = page.read_text(encoding="utf-8")
+        for marker in html_markers:
+            if marker.lower() not in page_text.lower():
+                ERRORS.append(f"{page_name} is missing marker: {marker}")
+        page_parser = SiteParser()
+        page_parser.feed(page_text)
+        if not page_parser.has_lang or not page_parser.has_description:
+            ERRORS.append(f"{page_name} requires language and description metadata")
+        duplicates = sorted({item for item in page_parser.ids if page_parser.ids.count(item) > 1})
+        if duplicates:
+            ERRORS.append(f"duplicate {page_name} HTML ids: " + ", ".join(duplicates))
+        for tag, href in page_parser.links:
+            if href.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
+                continue
+            target = href.split("#", 1)[0]
+            if target and not (ROOT / target).resolve().is_file():
+                ERRORS.append(f"broken {page_name} {tag} link: {href}")
+        for src in page_parser.scripts:
+            if src.startswith(("https://", "http://")) or not (ROOT / src).is_file():
+                ERRORS.append(f"missing or external {page_name} script: {src}")
+        css = ROOT / "assets" / css_name
+        js = ROOT / "assets" / js_name
+        if not css.is_file():
+            ERRORS.append(f"assets/{css_name} is missing")
+        elif "prefers-reduced-motion" not in css.read_text(encoding="utf-8"):
+            ERRORS.append(f"assets/{css_name} must include reduced-motion treatment")
+        if not js.is_file():
+            ERRORS.append(f"assets/{js_name} is missing")
+        else:
+            source = js.read_text(encoding="utf-8")
+            for marker in js_markers:
+                if marker not in source:
+                    ERRORS.append(f"assets/{js_name} is missing controller marker: {marker}")
+
+    historical_brief = ROOT / "docs" / "HISTORICAL_EXPERIENCE.md"
+    if not historical_brief.is_file():
+        ERRORS.append("docs/HISTORICAL_EXPERIENCE.md is missing")
+    else:
+        brief = historical_brief.read_text(encoding="utf-8").lower()
+        for marker in ("kublai khan", "khwarazmian campaign", "largest army", "uncertainty", "artistic reconstruction"):
+            if marker not in brief:
+                ERRORS.append(f"historical evidence brief is missing marker: {marker}")
+
     manifest_path = ROOT / ".ciai" / "repository.json"
     progress_path = ROOT / ".ciai" / "progress.json"
     try:
