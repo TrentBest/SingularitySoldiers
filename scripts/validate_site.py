@@ -167,6 +167,25 @@ def main():
             if target and not (ROOT / target).resolve().is_file():
                 ERRORS.append(f"broken Systems Atlas {tag} link: {href}")
 
+    consumer_guide_page = ROOT / "consumer-guide.html"
+    if not consumer_guide_page.is_file():
+        ERRORS.append("consumer-guide.html is missing")
+    else:
+        consumer_text = consumer_guide_page.read_text(encoding="utf-8")
+        for marker in ("REFERENCE PATTERN", "DISCOVER", "VALIDATE", "ADAPT", "COMPOSE", "PRESENT", "FAIL VISIBLY"):
+            if marker.lower() not in consumer_text.lower():
+                ERRORS.append(f"Consumer Guide is missing marker: {marker}")
+        consumer_parser = SiteParser()
+        consumer_parser.feed(consumer_text)
+        if not consumer_parser.has_lang or not consumer_parser.has_description:
+            ERRORS.append("Consumer Guide requires language and description metadata")
+        for tag, href in consumer_parser.links:
+            if href.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
+                continue
+            target = href.split("#", 1)[0]
+            if target and not (ROOT / target).resolve().is_file():
+                ERRORS.append(f"broken Consumer Guide {tag} link: {href}")
+
     composition = ROOT / "docs" / "CONSUMER_COMPOSITION.md"
     if not composition.is_file():
         ERRORS.append("consumer composition guide is missing")
