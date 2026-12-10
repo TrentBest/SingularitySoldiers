@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="A source-honest systems atlas showing how SingularitySoldiers consumes and composes capabilities owned across The Singularity Workshop.">
+  <title>Systems Atlas | SingularitySoldiers</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">SS</span><span><strong>SINGULARITY</strong><small>SYSTEMS ATLAS</small></span></a>
+    <nav class="topnav" aria-label="Primary navigation"><a href="outpost.html">Outpost</a><a href="index.html">Personnel</a><a href="barracks.html">Training</a><a href="sourcebooks.html">SURPS Reader</a><a href="field-manual.html">Field Manual</a></nav>
+    <div class="top-status"><span class="status-dot"></span> CONSUMER ARCHITECTURE</div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE SINGULARITY WORKSHOP / SYSTEMS ATLAS</p>
+        <h1>Many systems.<br><em>One experience.</em></h1>
+        <p class="hero-lede">A game or application becomes greater than the sum of its parts when each system contributes what it owns. SingularitySoldiers demonstrates the consumer side: discover authoritative capabilities, preserve their provenance, compose them, and make them understandable to a player.</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="outpost.html">Enter the outpost <span aria-hidden="true">↗</span></a>
+          <a class="quiet-action" href="docs/CONSUMER_COMPOSITION.md">Read the composition guide <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta"><span>ONE OWNER PER DOMAIN</span><span>CONSUME · COMPOSE · PRESENT</span></div>
+      </div>
+      <div class="hero-art" aria-label="Conceptual orbital map of Workshop systems"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="orbit-core"><span class="core-cross">✳</span><span class="core-label">SHARED<br>CAPABILITY<br>COMPOSED</span></div><div class="orbit-node node-a"><span>TRUTH</span><b>01</b></div><div class="orbit-node node-b"><span>MEANING</span><b>02</b></div><div class="orbit-node node-c"><span>EXPERIENCE</span><b>03</b></div><div class="art-caption">DOMAIN OWNERSHIP UPSTREAM<br><span>APPLICATION COMPOSITION DOWNSTREAM</span></div></div>
+    </section>
+    <section class="notice" role="note"><span class="notice-icon">i</span><div><strong>ARCHITECTURE MAP — NOT A LIVE INTEGRATION CLAIM</strong><p>The current repository contains browser-side teaching prototypes and synthetic fixtures. No live raWWar, SURPS, StoryBuilder, Gestures, Physics, Renderer, Visualize, or CreatorNetwork feed is connected here. The map below describes ownership and the intended composition path; contract gates are explicit.</p></div><span class="notice-code">EVIDENCE / SOURCE-CHECKED</span></section>
+    <section class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">01 / THE OWNERS</p><h2>Each system brings<br><em>its own truth.</em></h2></div><p class="section-intro">A consumer should not copy an upstream domain to fill a gap. It should ask the owner for a stable contract, adapt that contract, and present it with source identity intact.</p></div>
+      <div class="systems-grid">
+        <article class="system-card"><span class="system-number">OPERATIONAL AUTHORITY</span><div class="system-glyph">⌖</div><h3>raWWar</h3><p>Owns the war simulation: soldiers, world state, executed orders, outcomes, and persistent consequences. This is the source of operational truth.</p><span class="system-question">CONTRACT PENDING · ISSUE #18</span></article>
+        <article class="system-card"><span class="system-number">RUNTIME FOUNDATIONS</span><div class="system-glyph">⟲</div><h3>FSM_API · Gestures · Physics</h3><p>State/context primitives, reusable behavior foundations, and physical interaction belong to their owning packages and the runtime that adopts them—not to this archive.</p><span class="system-question">UPSTREAM CONTRACTS REQUIRED</span></article>
+        <article class="system-card"><span class="system-number">SHARED RULES & ONTOLOGY</span><div class="system-glyph">◎</div><h3>SURPS</h3><p>Owns shared roleplaying ontology, accepted rules, sourcebook identity, registration, and canonical book content. Games consume those definitions.</p><span class="system-question">READER CONTRACT · ISSUE #19</span></article>
+        <article class="system-card"><span class="system-number">FICTIONAL CONTINUITY</span><div class="system-glyph">⌁</div><h3>StoryBuilder</h3><p>Owns the world bible, chronology, characters, campaigns, scenes, canon status, and narrative provenance. It can reference operational events without replacing them.</p><span class="system-question">COLLABORATION · ISSUE #39</span></article>
+        <article class="system-card"><span class="system-number">VISUAL & INTERACTION</span><div class="system-glyph">◈</div><h3>Renderer · Visualize · GUI</h3><p>Rendering, visual examples, and interface composition stay in their respective domains. A consumer selects the appropriate presentation path without taking ownership of the renderer.</p><span class="system-question">NO BACKEND CONNECTED HERE</span></article>
+        <article class="system-card"><span class="system-number">MEDIA & EXPERIENCE</span><div class="system-glyph">♫</div><h3>CreatorNetwork</h3><p>Can supply authored audio and media to an experience through an explicit delivery contract. This prototype remains silent; no audio feed is claimed.</p><span class="system-question">OPTIONAL · CONTRACT PENDING</span></article>
+      </div>
+    </section>
+    <section class="section-block organization-section">
+      <div class="section-heading"><div><p class="eyebrow">02 / THE COMPOSITION PATH</p><h2>From domain truth<br>to <em>player understanding.</em></h2></div><p class="section-intro">The consumer coordinates boundaries; it does not implement the source systems. Each stage can be tested independently and traced back to its owner.</p></div>
+      <div class="org-visual">
+        <div class="org-level"><span class="org-index">01</span><div><b>AUTHORITATIVE SOURCES</b><small>raWWar events · SURPS definitions · StoryBuilder records · package contracts</small></div><span class="org-count">OWNERS</span></div><div class="org-connector"></div>
+        <div class="org-level"><span class="org-index">02</span><div><b>DISCOVER & VALIDATE</b><small>Resolve stable identity, version, compatibility, freshness, and provenance</small></div><span class="org-count">ADAPTERS</span></div><div class="org-connector"></div>
+        <div class="org-level"><span class="org-index">03</span><div><b>COMPOSE CONTEXT</b><small>Connect a soldier to assignments, capabilities, source events, rules, and narrative references</small></div><span class="org-count">READ MODEL</span></div><div class="org-connector"></div>
+        <div class="org-level"><span class="org-index">04</span><div><b>PRESENT THE EXPERIENCE</b><small>Archive, training lesson, in-world terminal, reader, or visual explanation</small></div><span class="org-count">APPLICATION</span></div>
+        <p class="org-footnote">This is the intended consumer architecture. The current implementation demonstrates only the presentation shell and isolated fixture-driven lessons; live source discovery and validation are not yet implemented.</p>
+      </div>
+    </section>
+    <section class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">03 / WHAT THIS REPOSITORY OWNS</p><h2>Be an excellent <em>consumer.</em></h2></div><p class="section-intro">SingularitySoldiers owns the application-side glue and the teaching experience: adapters, provenance checks, presentation projections, consumer tests, and explanations that help developers repeat the pattern in their own games.</p></div>
+      <div class="systems-grid">
+        <article class="system-card"><span class="system-number">CONSUMER / 01</span><h3>Read-only adapters</h3><p>Translate documented upstream contracts into application-friendly projections without mutating source records or inventing missing fields.</p></article>
+        <article class="system-card"><span class="system-number">CONSUMER / 02</span><h3>Evidence and lineage</h3><p>Show who owns each fact, when it was observed, which version supplied it, and whether it is live, illustrative, proposed, or canonical fiction.</p></article>
+        <article class="system-card"><span class="system-number">CONSUMER / 03</span><h3>Composed lessons</h3><p>Demonstrate how capabilities work together in a useful player-facing task, while keeping package ownership and failure states visible.</p></article>
+      </div>
+    </section>
+    <section class="closing-panel"><div><p class="eyebrow">THE COMPOSITION RULE</p><h2>Do not rebuild<br>the <em>ecosystem.</em></h2></div><p>Consume the contract. Preserve the source. Compose the experience. If an upstream contract is missing, expose the gap instead of inventing a substitute.</p><a href="docs/CONSUMER_COMPOSITION.md" class="text-link">Open the developer composition guide ↗</a></section>
+  </main>
+  <footer class="footer"><span>THE SINGULARITY WORKSHOP</span><span>SINGULARITYSOLDIERS / SYSTEMS ATLAS</span><span>CONSUMER ARCHITECTURE · CONTRACTS PENDING</span></footer>
+</body>
+</html>
