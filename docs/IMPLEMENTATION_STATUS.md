@@ -20,6 +20,8 @@ Update this ledger whenever source, tests, or deployment state changes. Last evi
 | Live soldier data | Not implemented | Requires authoritative raWWar read contract and adapter |
 | Event provenance | Target contract | [Record provenance](RECORD_PROVENANCE.md) |
 | StoryBuilder coordination | Proposed workflow | [Story coordination](STORY_COORDINATION.md) |
+| Soldiers Across Time / historical archive | Local cinematic/timeline prototype; historical source review and browser QA pending | [History exhibit](../history.html), [research brief](HISTORICAL_EXPERIENCE.md); real-world historical research kept separate from StoryBuilder canon |
+| Mongol Imperial Host first-person reconstruction | Local canvas FPS prototype; schematic camp and landmark projections; historical detail review and browser QA pending | [Imperial Host](../imperial-host.html), [research brief](HISTORICAL_EXPERIENCE.md); provisional Khwarazmian campaign window, no “largest ever” claim |
 | First-person Archive Outpost | Implemented prototype; browser review pending | [Outpost](../outpost.html), [Gallery](GALLERY.md); no live simulation or Renderer/Visualize integration |
 | Searchable dossier archive | Implemented with synthetic fixtures; selection remains synchronized with search/filter results | [Gallery](GALLERY.md); browser review pending |
 | Training Barracks / marching module | Local browser lesson prototype; real Gestures/VR integration blocked on upstream contract | [Training architecture](TRAINING_BARRACKS.md), [Barracks](../barracks.html), [Gestures issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44); browser review and interaction verification pending |
@@ -38,13 +40,14 @@ A workflow file existing is not proof that it passed. A successful site build is
 ## Immediate next steps
 
 1. Resolve GitHub Actions runner/startup failure so the validator, JavaScript syntax checks, and Pages artifact inspection actually execute.
-2. Review the outpost and Barracks in desktop and mobile browsers; verify movement, collision, terminal selection, marching cadence, facing calls, keyboard focus, and reduced-motion behavior.
-3. Refine the scene against StoryBuilder's cinematic contract and owner feedback.
-4. Obtain the canonical SURPS sourcebook discovery/reader contract; keep sourcebook authorship and registration in SURPS, not this consumer repository.
-5. Complete the first proposed StoryBuilder campaign record with two perspectives and a continuity ledger.
-6. Define a source-derived raWWar soldier/event contract before building a live adapter.
-7. Resolve the bootstrap branch exception and register the repo with CiAi ADP.
-8. Verify private-repository Pages eligibility and repository settings before any deployment.
+2. Review Soldiers Across Time and the Imperial Host in desktop/mobile browsers; validate historical claims, movement, collision, touch controls, landmark interaction, and reduced-motion behavior.
+3. Review the outpost and Barracks in desktop and mobile browsers; verify movement, collision, terminal selection, marching cadence, facing calls, keyboard focus, and reduced-motion behavior.
+4. Refine the scene against StoryBuilder's cinematic contract and owner feedback.
+5. Obtain the canonical SURPS sourcebook discovery/reader contract; keep sourcebook authorship and registration in SURPS, not this consumer repository.
+6. Complete the first proposed StoryBuilder campaign record with two perspectives and a continuity ledger.
+7. Define a source-derived raWWar soldier/event contract before building a live adapter.
+8. Resolve the bootstrap branch exception and register the repo with CiAi ADP.
+9. Verify private-repository Pages eligibility and repository settings before any deployment.
 
 ## Coordination and operational follow-up
 
@@ -65,10 +68,17 @@ A workflow file existing is not proof that it passed. A successful site build is
 - The Pages staging script previously omitted `barracks.html` despite the archive linking to it. It now stages the visitor-facing archive, outpost, barracks, field manual, SURPS reader preview, shared assets, and `.nojekyll`. The SURPS reader preview is a consumer integration surface; local exploratory manuscript material is not staged as a published book. The canonical sourcebook contract is tracked in [SURPS issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19). The verification workflow checks the staged artifact's required files. This correction is source-checked but awaits a successful Actions run.
 - The Pages site is intended to be public. Do not change repository visibility merely to make Pages eligible; confirm the account plan and Pages settings first.
 
-The first-person outpost, searchable archive, Barracks marching/facing prototype, and SURPS consumer-reader preview are committed to `development`; browser execution, responsive review, Gestures/VR integration, CiAi contract validation, CI execution, and Pages artifact inspection remain outstanding.
+The Soldiers Across Time historical archive, Imperial Host FPS reconstruction, first-person outpost, searchable archive, Barracks marching/facing prototype, and SURPS consumer-reader preview are committed to `development`; browser execution, responsive review, Gestures/VR integration, CiAi contract validation, CI execution, and Pages artifact inspection remain outstanding.
 
 See [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1) for subsequent Actions startup observations; a documentation-only commit can itself trigger another run.
 
 ### Training and Gestures evidence note
 
 The connected public repository TrentBest/TheSingularityWorkshop.Gestures was inspected on its master branch. Its current tree contains a README, license, policy assets, and policy workflow only; no implementation source or public API contract was present to integrate. The Barracks therefore demonstrates the intended training interaction locally and explicitly does not claim to call Gestures. Revisit package integration when Gestures exposes source, tests, and a documented contract.
+
+
+### Historical experience checkpoint
+
+The [Soldiers Across Time](../history.html) page and [Imperial Host](../imperial-host.html) first-person exhibit are source-committed. The provisional first reconstruction is the Khwarazmian campaign (1219–1221) under Genghis Khan. The UI and research brief explicitly distinguish a campaign force from an empire-wide military establishment and do not call it the largest army ever assembled. The user's remembered name may be Kublai Khan; his later Yuan military establishment is a distinct potential research exhibit, not a substitute for the earlier campaign.
+
+The scene is a schematic browser reconstruction with three inspectable landmarks. It does not yet claim surveyed historical camp geography, precise headcount, live raWWar data, or StoryBuilder canon. Source review and desktop/mobile browser QA remain outstanding. StoryBuilder issue #39 now includes a request for optional fictional framing while preserving real-world historical research as a separate responsibility.
