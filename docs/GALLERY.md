@@ -88,11 +88,11 @@ Open [history.html](../history.html). The approximately 27.5-second opening uses
 
 **It does not prove:** comprehensive historical coverage, scholarly peer review, or a final visual reconstruction of any one historical soldier.
 
-## Exhibit 09 — The Imperial Host
+## Exhibit 09 — Kublai's Yuan Host
 
 **Status: first-person browser reconstruction prototype; historical detail review and browser QA pending.**
 
-Open [imperial-host.html](../imperial-host.html). Visitors can walk a schematic camp, inspect command/coordination, river fleet/shipwright, mixed command, and supply/siege landmarks, and read visible evidence labels. The first research window is Kublai Khan's Southern Song campaign (1274–1276). Christopher P. Atwood reports a 100,000-man force levied in 1274; this is a source-attributed campaign figure, not an empire-wide census or proof of the largest army ever assembled. The exhibit highlights mixed contingents, river fleets, shipbuilding, siege logistics, and supply. See the historical experience brief for citations and scope.
+Open [imperial-host.html](../imperial-host.html). The featured scene is Kublai Khan's Yuan host during the Southern Song campaign. Visitors can walk a schematic camp, inspect command/coordination, river fleet/shipwright, mixed command, and supply/siege landmarks, and read visible evidence labels. The first research window is Kublai Khan's Southern Song campaign (1274–1276). Christopher P. Atwood reports a 100,000-man force levied in 1274; this is a source-attributed campaign figure, not an empire-wide census or proof of the largest army ever assembled. The exhibit highlights mixed contingents, river fleets, shipbuilding, siege logistics, and supply. See the historical experience brief for citations and scope.
 
 **It proves:** a local canvas-based first-person scene, bounded movement, touch controls, landmark projections, and explicit reconstruction caveats are present in source.
 
