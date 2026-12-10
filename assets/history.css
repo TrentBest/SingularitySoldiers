@@ -47,3 +47,5 @@
 .era-figure.early-modern .head:after{content:"";position:absolute;left:-14%;top:-17%;width:130%;height:27%;background:#b49a70;border-radius:50% 50% 0 0}
 .era-figure.early-modern .shield{position:absolute;z-index:3;left:0;top:40%;width:42%;height:38%;border:3px solid #b49a70;background:#182c37;border-radius:48% 48% 35% 35%}
 .era-figure.early-modern .weapon{top:0;right:2%;width:2px;height:100%;background:#d4bd8c;transform:rotate(4deg)}
+
+.figure-stage[data-era="early-modern-industrial"] .era-figure.early-modern,.figure-stage[data-era="early-modern-industrial"] .era-figure.industrial{opacity:1;transform:scale(1.12)}
