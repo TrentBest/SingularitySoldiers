@@ -19,7 +19,7 @@ The opening is a five-beat, approximately 27.5-second, silent sequence (five 5.5
 
 Five beats are a target for this destination, not a generic template imposed on other repositories. Six distinct era silhouettes appear together; the active figure changes with the sequence. They are illustrative silhouettes, not uniform or equipment references.
 
-The opening offers **Skip / Explore now**, a manual next-beat control, and replay after completion. It advances automatically only when the visitor has not requested reduced motion. There is no audible playback or forced full-screen/pointer lock.
+The opening keeps **Skip / Explore now**, a manual next-beat control, and a replay control available throughout. It advances automatically only when the visitor has not requested reduced motion. There is no audible playback or forced full-screen/pointer lock.
 
 ## Destination declaration mapping
 
