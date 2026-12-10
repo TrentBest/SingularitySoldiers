@@ -12,6 +12,7 @@ PUBLIC_PAGES = (
     "field-manual.html",
     "sourcebooks.html",
     "integration.html",
+    "consumer-guide.html",
 )
 
 def main():
