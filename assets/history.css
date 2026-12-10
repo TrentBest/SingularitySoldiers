@@ -29,3 +29,14 @@
 .era{display:flex;flex-direction:column;min-height:290px}
 .era .source-link{display:inline-block;margin-top:auto;padding-top:18px;color:var(--cyan);font:8px var(--mono);letter-spacing:.08em;text-decoration:none}
 .era .source-link:hover{text-decoration:underline}
+
+/* Chronological archive procession: alternating exhibits on one continuous timeline. */
+.era-archive{position:relative;display:flex;flex-direction:column;gap:18px;padding:35px 9vw 110px}
+.era-archive:before{content:"";position:absolute;top:35px;bottom:110px;left:50%;width:1px;background:linear-gradient(180deg,transparent,var(--line) 5%,var(--cyan) 50%,var(--line) 95%,transparent)}
+.era-archive .era{position:relative;width:calc(50% - 34px);min-height:270px}
+.era-archive .era:nth-child(odd){align-self:flex-start}
+.era-archive .era:nth-child(even){align-self:flex-end}
+.era-archive .era:after{content:"";position:absolute;top:28px;width:10px;height:10px;border:1px solid var(--cyan);background:var(--bg);border-radius:50%;box-shadow:0 0 14px #86dce566}
+.era-archive .era:nth-child(odd):after{right:-41px}
+.era-archive .era:nth-child(even):after{left:-41px}
+@media(max-width:800px){.era-archive{padding:25px 6vw 70px}.era-archive:before{left:8px;top:25px;bottom:70px}.era-archive .era{width:calc(100% - 30px);align-self:flex-end!important}.era-archive .era:after{left:-27px!important;right:auto!important}}
