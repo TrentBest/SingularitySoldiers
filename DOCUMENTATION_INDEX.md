@@ -5,7 +5,7 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 ## Start with the experience
 
 1. [Soldiers Across Time](history.html) — opening cinematic and source-aware historical archive.
-2. [The Imperial Host](imperial-host.html) — first-person, historically qualified Mongol campaign encampment reconstruction.
+2. [The Imperial Host](imperial-host.html) — first-person Kublai Yuan riverine campaign reconstruction (1274–1276).
 3. [Open the Soldier Archive](index.html) — static browser experience; displayed people are illustrative fixtures until live provenance is implemented.
 4. [Gallery](docs/GALLERY.md) — what each exhibit demonstrates and how to verify it.
 5. [Training Barracks](barracks.html) — practice marching cadence, facing calls, and formation alignment.
