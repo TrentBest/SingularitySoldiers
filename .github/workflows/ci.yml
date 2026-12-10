@@ -36,13 +36,15 @@ jobs:
           node --check assets/archive.js
           node --check assets/outpost.js
           node --check assets/barracks.js
+          node --check assets/history.js
+          node --check assets/imperial-host.js
       - name: Build and inspect Pages artifact without deploying
         run: |
           python scripts/build_site.py
           python - <<'PY'
           from pathlib import Path
           site = Path("site")
-          required = ("index.html", "outpost.html", "barracks.html", "field-manual.html", "sourcebooks.html", "integration.html", "consumer-guide.html", "assets/site.css", "assets/outpost.css", "assets/barracks.css", "assets/archive.js", "assets/outpost.js", "assets/barracks.js", ".nojekyll")
+          required = ("index.html", "outpost.html", "barracks.html", "field-manual.html", "sourcebooks.html", "integration.html", "consumer-guide.html", "history.html", "imperial-host.html", "assets/site.css", "assets/outpost.css", "assets/barracks.css", "assets/archive.js", "assets/outpost.js", "assets/barracks.js", "assets/history.css", "assets/history.js", "assets/imperial-host.css", "assets/imperial-host.js", ".nojekyll")
           missing = [name for name in required if not (site / name).is_file()]
           if missing:
               raise SystemExit("Pages artifact is incomplete: " + ", ".join(missing))
