@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Developer guide to consuming Workshop contracts, preserving provenance, and composing application experiences in SingularitySoldiers.">
+  <title>Consumer Composition Guide | SingularitySoldiers</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">SS</span><span><strong>SINGULARITY</strong><small>CONSUMER GUIDE</small></span></a>
+    <nav class="topnav" aria-label="Primary navigation"><a href="integration.html">Systems Atlas</a><a href="outpost.html">Outpost</a><a href="index.html">Personnel</a><a href="field-manual.html">Field Manual</a></nav>
+    <div class="top-status"><span class="status-dot"></span> DEVELOPER REFERENCE</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> CONSUMER ENGINEERING / FIELD GUIDE</p>
+        <h1>Consume the contract.<br><em>Compose the experience.</em></h1>
+        <p class="hero-lede">The best application is not the one that reimplements every capability. It is the one that connects the right owners, preserves their truth, and makes the combined result useful to a player.</p>
+        <div class="hero-actions"><a class="primary-action" href="integration.html">Explore the Systems Atlas <span aria-hidden="true">↗</span></a><a class="quiet-action" href="outpost.html">Enter the outpost <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="orbit-core"><span class="core-cross">⌘</span><span class="core-label">SOURCE<br>TO<br>EXPERIENCE</span></div><div class="art-caption">READ ONLY · TRACEABLE · COMPOSABLE</div></div>
+    </section>
+    <section class="notice" role="note"><span class="notice-icon">i</span><div><strong>REFERENCE PATTERN — CONTRACTS MUST COME FROM THEIR OWNERS</strong><p>This guide describes the intended consumer pattern. It does not invent package APIs, payload types, version numbers, or live integrations. Current prototypes use synthetic fixtures.</p></div><span class="notice-code">NO GUESSED CONTRACTS</span></section>
+    <section class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">01 / THE ADAPTER LOOP</p><h2>Six steps from source<br>to <em>understanding.</em></h2></div><p class="section-intro">Keep the pipeline explicit. Each stage has a narrow responsibility, and every fact remains traceable to the repository that owns it.</p></div>
+      <div class="systems-grid">
+        <article class="system-card"><span class="system-number">01 / DISCOVER</span><h3>Find the authority</h3><p>Use the documented registry, endpoint, package, or stable reference. Never guess an API, type, URL, ID, or package version.</p></article>
+        <article class="system-card"><span class="system-number">02 / VALIDATE</span><h3>Check the contract</h3><p>Verify source identity, schema/version, compatibility, freshness, status, and provenance. Reject unsupported versions explicitly.</p></article>
+        <article class="system-card"><span class="system-number">03 / ADAPT</span><h3>Build a read model</h3><p>Translate source-owned records into a narrow application projection. Keep original IDs, revisions, and timestamps alongside projected facts.</p></article>
+        <article class="system-card"><span class="system-number">04 / COMPOSE</span><h3>Join by stable references</h3><p>Connect soldier identity, service events, roleplaying definitions, and narrative references without merging their ownership or status.</p></article>
+        <article class="system-card"><span class="system-number">05 / PRESENT</span><h3>Teach through the app</h3><p>Choose the appropriate surface: dossier, training lesson, reader, in-world terminal, or visual explanation.</p></article>
+        <article class="system-card"><span class="system-number">06 / FAIL VISIBLY</span><h3>Preserve trust</h3><p>Show unavailable, stale, malformed, incompatible, disputed, or missing data as an explicit state. Never fill gaps with invented facts.</p></article>
+      </div>
+    </section>
+    <section class="section-block organization-section">
+      <div class="section-heading"><div><p class="eyebrow">02 / COMPOSED DOSSIER</p><h2>One person.<br><em>Many authoritative views.</em></h2></div><p class="section-intro">A future dossier is a composed read-only view, not a new soldier database.</p></div>
+      <div class="org-visual">
+        <div class="org-level"><span class="org-index">A</span><div><b>raWWar</b><small>Identity, assignments, operational events, and persistent consequences</small></div><span class="org-count">OPERATIONAL TRUTH</span></div><div class="org-connector"></div>
+        <div class="org-level"><span class="org-index">B</span><div><b>SURPS</b><small>Registered rules, ontology, and sourcebook references</small></div><span class="org-count">SHARED MEANING</span></div><div class="org-connector"></div>
+        <div class="org-level"><span class="org-index">C</span><div><b>StoryBuilder</b><small>Characters, scenes, chronology, perspectives, and canon status</small></div><span class="org-count">FICTIONAL CONTINUITY</span></div><div class="org-connector"></div>
+        <div class="org-level"><span class="org-index">D</span><div><b>Application projection</b><small>Links source identities and status; does not rewrite source facts</small></div><span class="org-count">CONSUMER</span></div>
+        <p class="org-footnote">If one source is absent, identify that missing contribution. The remaining view stays traceable; it does not invent a substitute.</p>
+      </div>
+    </section>
+    <section class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">03 / IMPLEMENTATION GATES</p><h2>Integrate when<br><em>evidence exists.</em></h2></div><p class="section-intro">A repository link is not an API. A prototype is not a package integration. Each adapter starts only after its owning system exposes a testable contract.</p></div>
+      <div class="systems-grid">
+        <article class="system-card"><span class="system-number">raWWar / ISSUE #18</span><h3>Operational records</h3><p>Stable identities, read path, event ordering, correction semantics, sample payloads, and tests.</p></article>
+        <article class="system-card"><span class="system-number">SURPS / ISSUE #19</span><h3>Book discovery</h3><p>Canonical schema, registry, registration, IDs, versions, provenance, and minimal consumer example.</p></article>
+        <article class="system-card"><span class="system-number">GESTURES / ISSUE #44</span><h3>Reusable behavior</h3><p>Public types, lifecycle, cancellation, context, composition, compatibility, and external-consumer tests.</p></article>
+        <article class="system-card"><span class="system-number">STORYBUILDER / ISSUE #39</span><h3>Campaign continuity</h3><p>A proposed window, small cast, two perspectives, and a ledger separating foundation, proposal, and open questions.</p></article>
+        <article class="system-card"><span class="system-number">RENDERER / VISUALIZE / GUI</span><h3>Presentation contracts</h3><p>Documented entry points and testable examples before claiming backend or package integration.</p></article>
+        <article class="system-card"><span class="system-number">CREATORNETWORK</span><h3>Media delivery</h3><p>Explicit asset delivery and rights boundary. This prototype remains silent until that path exists.</p></article>
+      </div>
+    </section>
+    <section class="closing-panel"><div><p class="eyebrow">THE RULE</p><h2>Preserve the source.<br><em>Never fake the gap.</em></h2></div><p>One owner per domain. Read-only composition. Explicit provenance. Tests for success and failure. A memorable player experience built on real capabilities.</p><a href="docs/CONSUMER_COMPOSITION.md" class="text-link">Full maintainer reference in repository ↗</a></section>
+  </main>
+  <footer class="footer"><span>THE SINGULARITY WORKSHOP</span><span>SINGULARITYSOLDIERS / CONSUMER GUIDE</span><span>CONTRACT-DRIVEN INTEGRATION</span></footer>
+</body>
+</html>
