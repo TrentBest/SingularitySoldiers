@@ -92,7 +92,7 @@ Open [history.html](../history.html). The opening sequence introduces military s
 
 **Status: first-person browser reconstruction prototype; historical detail review and browser QA pending.**
 
-Open [imperial-host.html](../imperial-host.html). Visitors can walk a schematic camp, inspect command/coordination, remount/mobility, and supply/craft landmarks, and read visible evidence labels. The first research window is the Khwarazmian campaign (1219–1221) under Genghis Khan. The exhibit does not claim that this was the largest army ever assembled; historical totals are disputed and estimates are attributed in the historical experience brief.
+Open [imperial-host.html](../imperial-host.html). Visitors can walk a schematic camp, inspect command/coordination, remount/mobility, and supply/craft landmarks, and read visible evidence labels. The first research window is Kublai Khan's Southern Song campaign (1274–1276). Christopher P. Atwood reports a 100,000-man force levied in 1274; this is a source-attributed campaign figure, not an empire-wide census or proof of the largest army ever assembled. The exhibit highlights mixed contingents, river fleets, shipbuilding, siege logistics, and supply. See the historical experience brief for citations and scope.
 
 **It proves:** a local canvas-based first-person scene, bounded movement, touch controls, landmark projections, and explicit reconstruction caveats are present in source.
 
