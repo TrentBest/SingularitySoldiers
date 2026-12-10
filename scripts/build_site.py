@@ -13,6 +13,8 @@ PUBLIC_PAGES = (
     "sourcebooks.html",
     "integration.html",
     "consumer-guide.html",
+    "history.html",
+    "imperial-host.html",
 )
 
 def main():
