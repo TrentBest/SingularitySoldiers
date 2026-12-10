@@ -1,0 +1,129 @@
+{
+  "declarationStatus": "draft",
+  "registrationStatus": "pending",
+  "schemaStatus": "proposed; awaiting StoryBuilder acceptance",
+  "destinationId": null,
+  "repository": "TrentBest/SingularitySoldiers",
+  "sourceRevision": null,
+  "purpose": "A soldier-domain consumer and integration archive that introduces historical soldier eras, teaches evidence boundaries, and offers a first-person Kublai Yuan campaign reconstruction.",
+  "ownership": {
+    "owns": [
+      "soldier-domain visitor presentation",
+      "historical research presentation and source notes",
+      "local training and consumer examples",
+      "read-only adapter boundaries and provenance explanations"
+    ],
+    "doesNotOwn": [
+      "raWWar operational soldier simulation and outcomes",
+      "SURPS rules, ontology, and sourcebook authorship/registration",
+      "StoryBuilder fictional canon, chronology, characters, and narrative provenance",
+      "Physics, Renderer, Visualize, GUI, Gestures, and CreatorNetwork implementations"
+    ]
+  },
+  "beats": [
+    {
+      "sequence": 1,
+      "role": "Arrival",
+      "title": "The Ancient World",
+      "claimClass": "illustrative"
+    },
+    {
+      "sequence": 2,
+      "role": "Purpose",
+      "title": "Classical Armies",
+      "claimClass": "illustrative"
+    },
+    {
+      "sequence": 3,
+      "role": "Composition",
+      "title": "Medieval Eurasia",
+      "claimClass": "historical-context"
+    },
+    {
+      "sequence": 4,
+      "role": "Proof",
+      "title": "Powder to Industry",
+      "claimClass": "illustrative"
+    },
+    {
+      "sequence": 5,
+      "role": "Handoff",
+      "title": "The Contemporary Soldier",
+      "claimClass": "illustrative"
+    }
+  ],
+  "proof": [
+    {
+      "claim": "The visitor-facing cinematic and local historical exhibit exist in source.",
+      "classification": "implemented",
+      "evidence": "history.html; assets/history.js; assets/history.css"
+    },
+    {
+      "claim": "The opening controller has local Node syntax and mocked interaction smoke-test evidence.",
+      "classification": "source-checked",
+      "evidence": "Temporary local Node harness; not a browser test or GitHub Actions run."
+    },
+    {
+      "claim": "Kublai's Southern Song campaign is represented through a schematic riverine camp and three inspectable landmarks.",
+      "classification": "illustrative",
+      "evidence": "imperial-host.html; assets/imperial-host.js"
+    },
+    {
+      "claim": "Atwood reports a 100,000-man levy in 1274.",
+      "classification": "historical-context",
+      "evidence": "Christopher P. Atwood, Encyclopedia of Mongolia and the Mongol Empire (2004), Qubilai/Song conquest entries; see docs/HISTORICAL_EXPERIENCE.md"
+    },
+    {
+      "claim": "The 100,000 figure is not an empire-wide military census or proof of the largest army ever assembled.",
+      "classification": "historical-qualification",
+      "evidence": "docs/HISTORICAL_EXPERIENCE.md"
+    }
+  ],
+  "interactionMode": {
+    "archive": "browse-scroll",
+    "fieldExhibit": "first-person"
+  },
+  "controls": {
+    "cinematic": [
+      "automatic five-beat silent sequence when reduced motion is not requested",
+      "manual next-beat",
+      "skip / explore now",
+      "replay"
+    ],
+    "fieldExhibit": [
+      "WASD to move",
+      "arrow keys to move/turn",
+      "click a highlighted landmark to inspect",
+      "Escape to pause or close an open information panel",
+      "on-screen touch controls"
+    ]
+  },
+  "audio": {
+    "enabled": false,
+    "silentFallback": true,
+    "note": "No CreatorNetwork media delivery or playback integration is claimed."
+  },
+  "accessibility": {
+    "skip": true,
+    "replay": true,
+    "reducedMotionNoAutoplay": true,
+    "keyboardControls": true,
+    "touchControls": true,
+    "captionsRequired": false,
+    "notes": "No narration or audible content is present. Desktop/mobile browser QA remains pending."
+  },
+  "handoffs": [
+    "history.html#eras",
+    "imperial-host.html",
+    "index.html",
+    "integration.html",
+    "consumer-guide.html"
+  ],
+  "registrationBlockers": [
+    "StoryBuilder has not assigned or confirmed a stable destinationId.",
+    "sourceRevision must be frozen to the exact accepted source SHA after review.",
+    "Desktop/mobile browser QA and historical source review remain outstanding.",
+    "GitHub Actions has not assigned a hosted runner, so repository CI and Pages artifact inspection remain unverified.",
+    "No Pages deployment has been authorized or performed."
+  ]
+}
