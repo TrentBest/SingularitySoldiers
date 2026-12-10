@@ -254,8 +254,8 @@ def main():
     # Historical visitor exhibits: validate metadata, local dependencies, and evidence boundaries.
     for page_name, css_name, js_name, html_markers, js_markers in (
         ("history.html", "history.css", "history.js",
-         ("Soldiers Across Time", "Kublai Khan", "Southern Song campaign", "100,000", "largest army ever", "HISTORICAL EXHIBIT"),
-         ("const beats", "function show", "progress")),
+         ("Soldiers Across Time", "Kublai Khan", "Southern Song campaign", "100,000", "largest army ever", "HISTORICAL EXHIBIT", "ILLUSTRATIVE ERA SILHOUETTES", 'class="era-figure ancient"', 'class="era-figure contemporary"'),
+         ("const beats", "function show", "progress", "medieval", "early-modern", "contemporary")),
         ("imperial-host.html", "imperial-host.css", "imperial-host.js",
          ("THE IMPERIAL HOST", "1274–1276", "not a surveyed camp plan", "HISTORICAL EXHIBIT"),
          ("function drawCamp", "function move", "function inspect", "requestAnimationFrame")),
