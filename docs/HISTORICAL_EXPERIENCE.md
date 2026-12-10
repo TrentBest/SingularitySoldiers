@@ -6,15 +6,17 @@
 
 1. **Opening cinematic — Soldiers Across Time.** A short, skippable visual passage introduces the changing realities of military service across eras: organization, equipment, mobility, communication, logistics, medicine, and the individual soldier.
 2. **Historical archive.** Visitors browse era-based exhibits. Every record distinguishes primary/secondary-source evidence, scholarly interpretation, uncertainty, and artistic reconstruction. Avoid presenting a single costume or weapon as universal for an entire civilization or century.
-3. **Immersive historical environment.** Visitors enter a first-person reconstruction of a Mongol imperial military encampment. The environment teaches scale through space, command relationships, remounts, supply, craft, camp organization, and the movement of people and material—not an unsupported superlative or a wall of cloned combatants.
+3. **Immersive historical environment.** Visitors enter a first-person reconstruction of a Yuan campaign encampment during Kublai Khan's Southern Song campaign. The environment teaches scale through command, mixed contingents, river transport, shipbuilding, siege logistics, supply, and the movement of people and material—not an unsupported superlative or a wall of cloned combatants.
 
-## Mongol reference: do not collapse different periods
+## Kublai Khan and the Yuan campaign: do not collapse different periods
 
-The user's remembered name may be **Kublai Khan** (Qubilai), but there is no sound basis for calling his army the single largest army ever assembled without defining and comparing the metric. Kublai's Yuan forces belong to a later, multi-ethnic imperial military establishment; they should not be represented as the same force as Genghis Khan's early thirteenth-century campaigns.
+The remembered name is likely **Kublai Khan** (Qubilai). His Yuan military establishment was a large, multi-ethnic imperial system, distinct from Genghis Khan's earlier campaigns. There is no sound basis for calling Kublai's army the single largest army ever assembled without defining and comparing the metric. Empire-wide military households, garrison establishments, a mobilized campaign force, and troops present at one battle are different quantities.
 
-For a focused and more tightly bounded first reconstruction, use the **Khwarazmian campaign (1219–1221) under Genghis Khan** as a provisional research window, not as the "largest army ever." Published estimates vary. A U.S. Army historical study gives a range of roughly 120,000–150,000 for the assembled force; the estimate must be attributed and shown as an estimate, not a census. Other scholarship emphasizes the difficulty of establishing Mongol army totals and the tendency of chroniclers to exaggerate them.
+The first immersive exhibit uses the **Southern Song campaign (1274–1276) under Kublai Khan**. Christopher P. Atwood's *Encyclopedia of Mongolia and the Mongol Empire* reports that Qubilai levied a force of **100,000 men in 1274** for the conquest of the Song. This is a source-attributed campaign figure, not a census of the whole Yuan military establishment and not proof of a world-record army. It must be labeled with its source and scope wherever shown.
 
-A later Yuan-era expansion under Kublai may be a separate exhibit after research into the Yuan military establishment, its component populations, military households, and the difference between registered forces, garrison totals, campaign forces, and a field army.
+This campaign offers a richer reconstruction than a generic steppe encampment: the Yuan effort combined land forces and naval resources, relied on shipbuilding expertise from Korean and Jurchen specialists, and involved Mongol, Uighur, Chinese, Korean, and other participants. The 2024 UCLA dissertation by Yiming Ha provides a modern institutional study of Yuan military mobilization, hereditary military households, garrisons, and adaptation to sedentary China. Do not treat household registration or nominal decimal-unit sizes as equivalent to field strength.
+
+Genghis Khan's Khwarazmian campaign (1219–1221) remains a separate potential exhibit. It must not be blended into Kublai's later Yuan campaign.
 
 ## Historical presentation rules
 
@@ -24,7 +26,7 @@ A later Yuan-era expansion under Kublai may be a separate exhibit after research
 - Attribute numerical estimates and show the source's date and methodology where available.
 - Mark reconstructions, composite scenes, speculative details, and missing evidence in the interface.
 - Represent a diverse imperial force; do not reduce all participants to ethnic Mongol cavalry.
-- Treat horses/remounts, supply, intelligence, siege expertise, allied/subject contingents, and campaign logistics as core parts of the military system.
+- Treat horses/remounts, river fleets, shipbuilding, supply, intelligence, siege expertise, allied/subject contingents, and campaign logistics as core parts of the military system.
 - Avoid game-like claims of exact formations, uniforms, dialogue, or individual biographies unless supported by evidence.
 
 ## Research starting points
@@ -32,6 +34,8 @@ A later Yuan-era expansion under Kublai may be a separate exhibit after research
 - Carl Sverdrup, “Numbers in Mongol Warfare,” *Journal of Medieval Military History* (2010): https://www.cambridge.org/core/books/abs/journal-of-medieval-military-history/numbers-in-mongol-warfare/64725050A1EFB44FEE4FD9FB5F4D76AB
 - Encyclopaedia Iranica, “Mongols”: https://www.iranicaonline.org/articles/mongols-2/
 - U.S. Army University Press, “Genghis Khan and 13th-Century AirLand Battle”: https://www.armyupress.army.mil/Journals/Military-Review/Directors-Select-Articles/Genghis-Khan/
+- Christopher P. Atwood, *Encyclopedia of Mongolia and the Mongol Empire* (2004), especially the Qubilai and Song conquest entries; the reference reports the 1274 levy of 100,000 men: https://turkistanilibrary.com/sites/default/files/encyclopedia_of_mongolia_and_the_mongol.pdf
+- Yiming Ha, *Taming the Army: Military Mobilization, Empire-building, and the Mongol Transformation of China, 1264–1644 CE* (UCLA PhD dissertation, 2024): https://escholarship.org/content/qt4p79j55k/qt4p79j55k_noSplash_586799fc4f8f1fcd67cfb95513e4296d.pdf
 - Peter Jackson, *The Mongols and the Islamic World: From Conquest to Conversion* (2017), for the western campaigns and source criticism.
 
 These are starting references, not a substitute for checking the full text and specific claims before publishing an exhibit.
