@@ -1,6 +1,6 @@
 # SingularitySoldiers Pages Experience Declaration
 
-**Status: implemented prototype / StoryBuilder destination registration pending.**  
+**Status: implemented prototype / StoryBuilder destination registration pending.** The companion [machine-readable declaration draft](../experience.declaration.json) keeps destinationId and sourceRevision explicitly null until registration.  
 **Shared contract:** [StoryBuilder Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md)
 
 ## Purpose
