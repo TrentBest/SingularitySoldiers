@@ -1,6 +1,6 @@
 # Implementation Status and Evidence
 
-Update this ledger whenever source, tests, or deployment state changes. Last evidence refresh: 2026-12-10T02:46:20Z.
+Update this ledger whenever source, tests, or deployment state changes. Last evidence refresh: 2026-12-10T02:47:39Z.
 
 ## Repository revival baseline
 
@@ -60,17 +60,22 @@ A workflow file existing is not proof that it passed. A successful site build is
 
 ## Latest observed repository state at this checkpoint
 
-- Active branch: `development`; default branch remains `main`; the observed branch set is `main` + `development`, not the required `development` + `master`.
+- Active branch: development; default branch remains main; observed branch set remains main + development, not the desired development + master. No branch mutation was attempted.
 - Repository visibility remains private.
-- Latest inspected Archive Verification run: [run 48459155768](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48459155768), on `638fcb2fca34c30e7bd3a54f294da3b108be0003`. GitHub reports failure; the raw job record has `runner_id: 0`, an empty runner name, and `steps: []`. It failed before any checkout or validation step was assigned. The workflow's Python validator, Node syntax checks (archive, outpost, barracks, history, and imperial-host), and Pages artifact staging therefore remain unexecuted in GitHub Actions.
-- Latest inspected Sith Policy run: [run 48459155801](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48459155801), on `638fcb2fca34c30e7bd3a54f294da3b108be0003`. Its raw job record likewise has `runner_id: 0`, an empty runner name, and `steps: []`; no policy step executed. The workflow remains read-only and checks for exactly development + master; the observed inventory remains main + development. No branch mutation was attempted.
-- Pages workflow remains manual-only, with pinned actions. No deployment dispatch or deployment has occurred.
-- The Pages staging script previously omitted `barracks.html` despite the archive linking to it. It now stages the visitor-facing archive, outpost, barracks, field manual, SURPS reader preview, shared assets, and `.nojekyll`. The SURPS reader preview is a consumer integration surface; local exploratory manuscript material is not staged as a published book. The canonical sourcebook contract is tracked in [SURPS issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19). The verification workflow checks the staged artifact's required files. This correction is source-checked but awaits a successful Actions run.
-- The Pages site is intended to be public. Do not change repository visibility merely to make Pages eligible; confirm the account plan and Pages settings first.
+- Latest functional source checkpoint before this ledger refresh: 1557115d4d53e2ae73fbe29d6b71a4fc9a9c5e25 on development.
+- Latest inspected Archive Verification run: [run 48459338510](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48459338510), on the source checkpoint above. Raw job 148855431773 reports runner_id 0, an empty runner name, ubuntu-24.04 label, and steps: []. GitHub did not assign a hosted runner; no checkout, Python validator, Node syntax checks, or artifact staging ran.
+- Latest inspected Sith Policy run: [run 48459338547](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48459338547), on the same source checkpoint. Raw job 148855432225 also reports runner_id 0, an empty runner name, ubuntu-24.04 label, and steps: []. No policy step executed. The workflow remains read-only and checks the required development + master branch set.
+- The public GitHub Status page reported Actions operational when checked; no Dec 10 incident was listed. The available GitHub connector does not expose repository Actions settings/billing/runner administration endpoints, so the account/repository-specific runner-assignment cause remains unknown.
+- Archive Verification now checks archive.js, outpost.js, barracks.js, history.js, and imperial-host.js, validates the new historical pages and Pages declaration, and stages history.html plus imperial-host.html with their assets. This is source-checked, not GitHub Actions-verified.
+- Local Node syntax checks and mocked startup/interaction smoke tests for the new cinematic and first-person controllers passed in a temporary local harness. This does not replace full browser QA, full repository validator execution, or Pages artifact inspection.
+- Pages workflow remains manual-only. No deployment dispatch or deployment has occurred.
+- The Pages staging script includes the personnel archive, outpost, barracks, field manual, SURPS reader preview, Systems Atlas, Consumer Guide, Soldiers Across Time, and Kublai's Yuan Host. The canonical SURPS sourcebook contract remains tracked in [SURPS issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19).
+- StoryBuilder issue #39 has the cinematic contract mapping and request for a stable destinationId; no StoryBuilder response has been observed. The historical experience declaration explicitly leaves destinationId unassigned rather than inventing one.
+- Repository remains private. Do not change visibility merely to make Pages eligible; confirm account plan and Pages settings first.
 
-The Soldiers Across Time historical archive, Imperial Host FPS reconstruction, first-person outpost, searchable archive, Barracks marching/facing prototype, and SURPS consumer-reader preview are committed to `development`; browser execution, responsive review, Gestures/VR integration, CiAi contract validation, CI execution, and Pages artifact inspection remain outstanding.
+The Soldiers Across Time five-beat cinematic, historical archive, Kublai Yuan Host FPS reconstruction, first-person outpost, searchable archive, Barracks marching/facing prototype, Systems Atlas, Consumer Guide, and SURPS consumer-reader preview are committed to development. Browser execution and responsive review remain outstanding. No release, deployment, visibility, or branch changes were made.
 
-See [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1) for subsequent Actions startup observations; a documentation-only commit can itself trigger another run.
+See [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1) for runner-assignment diagnostics. A documentation-only commit can itself trigger another run; do not keep changing this ledger to chase every run.
 
 ### Training and Gestures evidence note
 
@@ -79,6 +84,8 @@ The connected public repository TrentBest/TheSingularityWorkshop.Gestures was in
 
 ### Historical experience checkpoint
 
-The [Soldiers Across Time](../history.html) page and [Imperial Host](../imperial-host.html) first-person exhibit are source-committed. The first reconstruction is now Kublai Khan's Southern Song campaign (1274–1276). Christopher P. Atwood reports a 100,000-man levy in 1274; the UI and research brief explicitly label this as a source-attributed campaign figure, not an empire-wide military census or proof of the largest army ever assembled. The scene now emphasizes mixed contingents, river fleets, shipbuilding, siege logistics, and supply. Genghis Khan's earlier Khwarazmian campaign remains a separate possible exhibit.
+The [Soldiers Across Time](../history.html) page is a silent five-beat, approximately 27.5-second opening aligned to StoryBuilder's Arrival/Purpose/Composition/Proof/Handoff grammar. Six illustrative era silhouettes represent the ancient Near East, classical Mediterranean, medieval Eurasia, early modern, industrial, and contemporary periods. Skip / Explore now, manual next-beat, replay, and a reduced-motion no-autoplay path are implemented.
 
-The scene is a schematic browser reconstruction with three inspectable landmarks. It does not yet claim surveyed historical camp geography, a precise headcount, live raWWar data, or StoryBuilder canon. The opening is aligned to StoryBuilder's five-beat grammar with skip/replay and reduced-motion handling; the stable StoryBuilder destinationId remains unassigned. Source review and desktop/mobile browser QA remain outstanding. StoryBuilder issue #39 contains the framing and destination-registration request.
+The [Kublai's Yuan Host](../imperial-host.html) first-person exhibit uses Kublai Khan's Southern Song campaign (1274–1276). Christopher P. Atwood reports a 100,000-man levy in 1274; the interface and research brief label this as a source-attributed campaign figure, not an empire-wide military census or proof of the largest army ever assembled. The scene emphasizes mixed contingents, river fleets, shipbuilding, siege logistics, supply, and distant illustrative formation massing. It is a schematic reconstruction with three inspectable landmarks, not a surveyed camp plan or headcount. It does not claim live raWWar data or StoryBuilder canon.
+
+Local Node syntax checks and mocked controller startup/inspection smoke tests passed in a temporary harness. Full browser QA, desktop/mobile review, historical source review, GitHub Actions execution, and Pages artifact inspection remain outstanding. StoryBuilder issue #39 contains the cinematic contract mapping and request for a stable destinationId; no response has been observed.
