@@ -257,8 +257,8 @@ def main():
          ("Soldiers Across Time", "Kublai Khan", "Southern Song campaign", "100,000", "largest army ever", "HISTORICAL EXHIBIT", "ILLUSTRATIVE ERA SILHOUETTES", "SKIP / EXPLORE NOW", "PAUSE", 'id="replay"', 'id="pause"', 'class="era-figure ancient"', 'class="era-figure contemporary"', "Assyrian siege infantry", "Roman legionary", "Yuan campaign participant", "Armored cavalryman", "Infantry at mobilization", "Contemporary field kit"),
          ("const beats", "function show", "function play", "function stop", "function startTimer", "function togglePause", "progress", "medieval", "early-modern", "contemporary")),
         ("imperial-host.html", "imperial-host.css", "imperial-host.js",
-         ("KUBLAI'S YUAN HOST", "1274–1276", "not a surveyed camp plan", "HISTORICAL EXHIBIT"),
-         ("function drawCamp", "function move", "function inspect", "requestAnimationFrame")),
+         ("KUBLAI'S YUAN HOST", "1274–1276", "not a surveyed camp plan", "HISTORICAL EXHIBIT", "FIELD NOTES / DIRECT ACCESS", 'data-site="command"', 'data-site="fleet"', 'data-site="supply"'),
+         ("function drawCamp", "function move", "function inspectSite", "sourceUrl", "data-site", "requestAnimationFrame")),
     ):
         page = ROOT / page_name
         if not page.is_file():
@@ -297,6 +297,13 @@ def main():
             for marker in js_markers:
                 if marker not in source:
                     ERRORS.append(f"assets/{js_name} is missing controller marker: {marker}")
+
+    field_css = ROOT / "assets" / "imperial-host.css"
+    if field_css.is_file():
+        field_style = field_css.read_text(encoding="utf-8")
+        for marker in (".field-notes", ":focus-visible", "max-height:72vh"):
+            if marker not in field_style:
+                ERRORS.append(f"Imperial Host accessibility styling is missing: {marker}")
 
     historical_brief = ROOT / "docs" / "HISTORICAL_EXPERIENCE.md"
     if not historical_brief.is_file():
