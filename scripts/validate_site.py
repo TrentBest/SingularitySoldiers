@@ -210,7 +210,7 @@ def main():
         ERRORS.append("DOCUMENTATION_INDEX.md is missing")
     else:
         docs = index.read_text(encoding="utf-8")
-        for required in ("docs/DOMAIN.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md", "docs/SURPS_SOURCEBOOKS.md", "docs/CONSUMER_COMPOSITION.md", "integration.html", "consumer-guide.html", "docs/UML/README.md", "docs/UML/INVENTORY.md", "docs/UML/USE_CASES.md"):
+        for required in ("docs/DOMAIN.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md", "docs/SURPS_SOURCEBOOKS.md", "docs/CONSUMER_COMPOSITION.md", "docs/PAGES_EXPERIENCE.md", "integration.html", "consumer-guide.html", "docs/UML/README.md", "docs/UML/INVENTORY.md", "docs/UML/USE_CASES.md"):
             if required not in docs:
                 ERRORS.append(f"documentation index is missing {required}")
 
@@ -307,6 +307,15 @@ def main():
             if marker not in brief:
                 ERRORS.append(f"historical evidence brief is missing marker: {marker}")
 
+    pages_experience = ROOT / "docs" / "PAGES_EXPERIENCE.md"
+    if not pages_experience.is_file():
+        ERRORS.append("docs/PAGES_EXPERIENCE.md is missing")
+    else:
+        declaration = pages_experience.read_text(encoding="utf-8").lower()
+        for marker in ("destinationid", "arrival", "purpose", "composition", "proof", "handoff", "reduced-motion", "skip / explore now", "storybuilder"):
+            if marker not in declaration:
+                ERRORS.append(f"Pages experience declaration is missing marker: {marker}")
+
     manifest_path = ROOT / ".ciai" / "repository.json"
     progress_path = ROOT / ".ciai" / "progress.json"
     try:
@@ -357,6 +366,7 @@ def report():
     print(" - field manual content")
     print(" - SURPS consumer ownership and reader contract boundary")
     print(" - Systems Atlas ownership map and consumer composition guide")
+    print(" - StoryBuilder Pages experience contract mapping and registration boundaries")
     print(" - documentation index coverage")
     print(" - CiAi manifest and weighted progress declarations")
     return 0
