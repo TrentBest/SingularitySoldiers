@@ -44,6 +44,16 @@ The exhibit separates qualifications (evidence-backed capability), authorization
 
 The timeline distinguishes operational events from later interpretation and narrative perspective. Corrections and disputes retain provenance rather than silently rewriting history.
 
+## Exhibit 07 — Systems Atlas and Consumer Guide
+
+**Status: source-checked architecture and visitor-facing developer guide.**
+
+The [Systems Atlas](../integration.html) maps domain ownership across raWWar, FSM_API, Gestures, Physics, SURPS, StoryBuilder, Renderer, Visualize, GUI, and CreatorNetwork. The [Consumer Guide](../consumer-guide.html) explains the six-stage application pattern: discover, validate, adapt, compose, present, and fail visibly.
+
+**It proves:** the repository now teaches its consumer/integration role and makes upstream ownership and missing-contract gates inspectable.
+
+**It does not prove:** any live package/API integration, external data feed, or backend connection. All listed relationships remain explicitly source-gated.
+
 ## Reproduce
 
 Open [outpost.html](../outpost.html) in a modern browser for the first-person prototype, or [index.html](../index.html) for the personnel archive. Both use local HTML, CSS, and JavaScript only. The outpost supports keyboard movement and turning; mouse interaction opens the terminal currently under the reticle.
