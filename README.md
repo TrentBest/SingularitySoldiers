@@ -89,6 +89,7 @@ Start here:
 - [SURPS reader integration preview](sourcebooks.html)
 - [Workshop Systems Atlas](integration.html) — domain ownership and the consumer composition path.
 - [Consumer composition guide](docs/CONSUMER_COMPOSITION.md) — developer-facing integration boundaries and evidence gates.
+- [Published Consumer Guide](consumer-guide.html) — a visitor-facing explanation of the adapter and composition pattern.
 - [SURPS ownership and consumer handoff](docs/SURPS_SOURCEBOOKS.md)
 - [SURPS sourcebook contract issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19)
 - [Gallery](docs/GALLERY.md)
