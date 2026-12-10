@@ -69,7 +69,7 @@ The exact package/API integrations are **planned until source and tests prove th
 
 ## 🟢 04 — See it in a minute
 
-The browser experience currently demonstrates the **Archive Outpost**, **Personnel Archive**, and **Training Barracks** as local consumer-side teaching prototypes. The [SURPS Reader](sourcebooks.html) is an integration preview for the authoritative SURPS repository—not a local sourcebook publisher. The [Field Manual](field-manual.html) explains domain ownership and evidence boundaries. None of the browser exhibits is a live raWWar, Gestures, VR, or Renderer/Visualize integration.
+The visitor journey now begins with [Soldiers Across Time](history.html), a skippable historical cinematic and era archive, followed by a first-person [Mongol imperial host reconstruction](imperial-host.html) for the provisional Khwarazmian campaign window. It also demonstrates the **Archive Outpost**, **Personnel Archive**, and **Training Barracks** as local consumer-side teaching prototypes. The [SURPS Reader](sourcebooks.html) is an integration preview for the authoritative SURPS repository—not a local sourcebook publisher. The [Field Manual](field-manual.html) explains domain ownership and evidence boundaries. None of the browser exhibits is a live raWWar, Gestures, VR, or Renderer/Visualize integration.
 
 The initial exhibit uses clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
 
@@ -83,6 +83,7 @@ Start here:
 - [Domain model](docs/DOMAIN.md)
 - [Architecture and ownership](docs/ARCHITECTURE.md)
 - [Record and event provenance](docs/RECORD_PROVENANCE.md)
+- [Historical experience and evidence policy](docs/HISTORICAL_EXPERIENCE.md)
 - [Story and campaign coordination](docs/STORY_COORDINATION.md)
 - [Implementation status and evidence](docs/IMPLEMENTATION_STATUS.md)
 - [CiAi repository declaration](docs/CI_AI_INTEGRATION.md)
