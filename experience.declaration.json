@@ -5,7 +5,7 @@
   "destinationId": null,
   "repository": "TrentBest/SingularitySoldiers",
   "sourceRevision": null,
-  "purpose": "A soldier-domain consumer and integration archive that introduces historical soldier eras, teaches evidence boundaries, and offers a first-person Kublai Yuan campaign reconstruction.",
+  "purpose": "A soldier-domain consumer and integration archive that introduces historical soldier eras, teaches evidence boundaries, and offers a first-person opening phase of Kublai Yuan Southern Song conquest (1274–1276; completed in 1279).",
   "ownership": {
     "owns": [
       "soldier-domain visitor presentation",
@@ -64,7 +64,7 @@
       "evidence": "history.html case-study cards; docs/HISTORICAL_EXPERIENCE.md"
     },
     {
-      "claim": "Atwood's reference entry reports that Qubilai levied 100,000 men in 1274 for the Song conquest.",
+      "claim": "Atwood's reference entry reports that Qubilai levied 100,000 men in 1274 for the Southern Song conquest, which was completed in 1279.",
       "classification": "verified",
       "evidence": "Christopher P. Atwood, Encyclopedia of Mongolia and the Mongol Empire (2004), Qubilai/Song conquest entries; docs/HISTORICAL_EXPERIENCE.md"
     },
