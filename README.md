@@ -87,6 +87,8 @@ Start here:
 - [Implementation status and evidence](docs/IMPLEMENTATION_STATUS.md)
 - [CiAi repository declaration](docs/CI_AI_INTEGRATION.md)
 - [SURPS reader integration preview](sourcebooks.html)
+- [Workshop Systems Atlas](integration.html) — domain ownership and the consumer composition path.
+- [Consumer composition guide](docs/CONSUMER_COMPOSITION.md) — developer-facing integration boundaries and evidence gates.
 - [SURPS ownership and consumer handoff](docs/SURPS_SOURCEBOOKS.md)
 - [SURPS sourcebook contract issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19)
 - [Gallery](docs/GALLERY.md)
