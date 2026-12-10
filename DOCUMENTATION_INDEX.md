@@ -4,16 +4,18 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 
 ## Start with the experience
 
-1. [Open the Soldier Archive](index.html) — static browser experience; displayed people are illustrative fixtures until live provenance is implemented.
-2. [Gallery](docs/GALLERY.md) — what each exhibit demonstrates and how to verify it.
-3. [Training Barracks](barracks.html) — practice marching cadence, facing calls, and formation alignment.
-4. [Training architecture](docs/TRAINING_BARRACKS.md) — module boundaries and the Gestures/VR integration path.
-5. [Systems Atlas](integration.html) — how Workshop domains compose into a consumer experience.
-6. [Consumer Guide](consumer-guide.html) — the visitor-facing read-only adapter and provenance pattern.
-7. [Consumer composition guide](docs/CONSUMER_COMPOSITION.md) — full maintainer reference.
-8. [SURPS Reader integration preview](sourcebooks.html) — how this application will consume authoritative SURPS material.
-9. [SURPS ownership and consumer handoff](docs/SURPS_SOURCEBOOKS.md) — repository boundaries and the open sourcebook contract.
-10. [Domain model](docs/DOMAIN.md) — the concepts a complete soldier record must represent.
+1. [Soldiers Across Time](history.html) — opening cinematic and source-aware historical archive.
+2. [The Imperial Host](imperial-host.html) — first-person, historically qualified Mongol campaign encampment reconstruction.
+3. [Open the Soldier Archive](index.html) — static browser experience; displayed people are illustrative fixtures until live provenance is implemented.
+4. [Gallery](docs/GALLERY.md) — what each exhibit demonstrates and how to verify it.
+5. [Training Barracks](barracks.html) — practice marching cadence, facing calls, and formation alignment.
+6. [Training architecture](docs/TRAINING_BARRACKS.md) — module boundaries and the Gestures/VR integration path.
+7. [Systems Atlas](integration.html) — how Workshop domains compose into a consumer experience.
+8. [Consumer Guide](consumer-guide.html) — the visitor-facing read-only adapter and provenance pattern.
+9. [Consumer composition guide](docs/CONSUMER_COMPOSITION.md) — full maintainer reference.
+10. [SURPS Reader integration preview](sourcebooks.html) — how this application will consume authoritative SURPS material.
+11. [SURPS ownership and consumer handoff](docs/SURPS_SOURCEBOOKS.md) — repository boundaries and the open sourcebook contract.
+12. [Domain model](docs/DOMAIN.md) — the concepts a complete soldier record must represent.
 
 ## Understand the system
 
@@ -21,6 +23,7 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 - [SURPS sourcebook contract](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19) — authoritative schema, registration, ownership, and consumer questions.
 - [Architecture and ownership](docs/ARCHITECTURE.md) — which repository owns simulation, presentation, narrative, and shared capabilities.
 - [Record and event provenance](docs/RECORD_PROVENANCE.md) — identity, event lineage, and the difference between live data, fixtures, and canon.
+- [Historical experience and evidence policy](docs/HISTORICAL_EXPERIENCE.md) — sources, scope, uncertainty, and reconstruction boundaries.
 - [Story and campaign coordination](docs/STORY_COORDINATION.md) — StoryBuilder boundaries, historical scale, and continuity workflow.
 - [CiAi integration](docs/CI_AI_INTEGRATION.md) — repository checks, policy reporting, and the deployment gate.
 - [Implementation status](docs/IMPLEMENTATION_STATUS.md) — verified, source-checked, planned, and blocked work.
