@@ -33,7 +33,7 @@ The opening keeps **Skip / Explore now**, a manual next-beat control, pause/resu
 | beats | Five-beat sequence above; captions are in history.html and assets/history.js. |
 | proof | Source-checked local Pages prototypes, synthetic archive fixtures, historical references, and explicit reconstruction caveats. No live package integration is claimed. |
 | interactionMode | first-person for Kublai's Yuan Host exhibit; the archive itself is browse/scroll. |
-| controls | Cinematic: next, skip, replay. Field exhibit: WASD/arrows, click highlighted landmarks, Escape to pause, on-screen touch controls. |
+| controls | Cinematic: next, skip, replay. Field exhibit: WASD/arrows, click highlighted landmarks, or use the persistent keyboard-focusable Field Notes buttons for direct inspection; Escape to pause, on-screen touch controls. Each field note opens its supporting research source in a separate tab. |
 | audio | Silent; no media dependency. |
 | accessibility | Skip/replay, reduced-motion fallback, keyboard controls, visible control hints, mobile touch controls, no required audio. Desktop/mobile browser QA remains pending. |
 | handoffs | Personnel archive, Systems Atlas, Consumer Guide, historical source notes, and Kublai's Yuan Host field reconstruction. |
@@ -48,7 +48,7 @@ The historical source list and uncertainty policy live in [Historical Experience
 
 - StoryBuilder has not yet supplied a stable destinationId or accepted the registration record.
 - The exact source revision must be frozen and registered only after the prototype is reviewed.
-- Desktop/mobile browser QA, reduced-motion interaction review, and historical source review remain outstanding.
+- Desktop/mobile browser QA, reduced-motion interaction review, and historical source review remain outstanding. The field exhibit now provides direct-access landmark buttons and source-specific links in each inspection panel; keyboard and screen-reader behavior still require browser acceptance.
 - CI has not yet assigned a hosted runner; the failure is before workflow steps and is not a failed validator result.
 - No Pages deployment has been authorized or performed.
 
