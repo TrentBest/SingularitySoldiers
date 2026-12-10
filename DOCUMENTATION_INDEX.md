@@ -9,10 +9,11 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 3. [Training Barracks](barracks.html) — practice marching cadence, facing calls, and formation alignment.
 4. [Training architecture](docs/TRAINING_BARRACKS.md) — module boundaries and the Gestures/VR integration path.
 5. [Systems Atlas](integration.html) — how Workshop domains compose into a consumer experience.
-6. [Consumer composition guide](docs/CONSUMER_COMPOSITION.md) — the read-only adapter and provenance pattern.
-7. [SURPS Reader integration preview](sourcebooks.html) — how this application will consume authoritative SURPS material.
-8. [SURPS ownership and consumer handoff](docs/SURPS_SOURCEBOOKS.md) — repository boundaries and the open sourcebook contract.
-9. [Domain model](docs/DOMAIN.md) — the concepts a complete soldier record must represent.
+6. [Consumer Guide](consumer-guide.html) — the visitor-facing read-only adapter and provenance pattern.
+7. [Consumer composition guide](docs/CONSUMER_COMPOSITION.md) — full maintainer reference.
+8. [SURPS Reader integration preview](sourcebooks.html) — how this application will consume authoritative SURPS material.
+9. [SURPS ownership and consumer handoff](docs/SURPS_SOURCEBOOKS.md) — repository boundaries and the open sourcebook contract.
+10. [Domain model](docs/DOMAIN.md) — the concepts a complete soldier record must represent.
 
 ## Understand the system
 
