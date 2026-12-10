@@ -69,7 +69,7 @@ The exact package/API integrations are **planned until source and tests prove th
 
 ## 🟢 04 — See it in a minute
 
-The visitor journey now begins with [Soldiers Across Time](history.html), a skippable historical cinematic and era archive, followed by a first-person [Kublai Yuan host reconstruction](imperial-host.html) for the Southern Song campaign (1274–1276). It also demonstrates the **Archive Outpost**, **Personnel Archive**, and **Training Barracks** as local consumer-side teaching prototypes. The [SURPS Reader](sourcebooks.html) is an integration preview for the authoritative SURPS repository—not a local sourcebook publisher. The [Field Manual](field-manual.html) explains domain ownership and evidence boundaries. None of the browser exhibits is a live raWWar, Gestures, VR, or Renderer/Visualize integration.
+The visitor journey now begins with [Soldiers Across Time](history.html), a skippable historical cinematic and era archive, followed by a first-person [Kublai Yuan host reconstruction](imperial-host.html) for the opening phase of the Southern Song conquest (1274–1276; completed in 1279). It also demonstrates the **Archive Outpost**, **Personnel Archive**, and **Training Barracks** as local consumer-side teaching prototypes. The [SURPS Reader](sourcebooks.html) is an integration preview for the authoritative SURPS repository—not a local sourcebook publisher. The [Field Manual](field-manual.html) explains domain ownership and evidence boundaries. None of the browser exhibits is a live raWWar, Gestures, VR, or Renderer/Visualize integration.
 
 The initial exhibit uses clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
 
