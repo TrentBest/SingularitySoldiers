@@ -258,7 +258,7 @@ def main():
          ("const beats", "function show", "function play", "function stop", "function startTimer", "function togglePause", "progress", "medieval", "early-modern", "contemporary")),
         ("imperial-host.html", "imperial-host.css", "imperial-host.js",
          ("KUBLAI'S YUAN HOST", "1274–1276", "not a surveyed camp plan", "HISTORICAL EXHIBIT", "FIELD NOTES / DIRECT ACCESS", 'data-site="command"', 'data-site="fleet"', 'data-site="supply"'),
-         ("function drawCamp", "function move", "function inspectSite", "sourceUrl", "data-site", "requestAnimationFrame")),
+         ("function drawCamp", "function move", "function inspectSite", "activeSiteId", "sourceUrl", "data-site", "requestAnimationFrame")),
     ):
         page = ROOT / page_name
         if not page.is_file():
