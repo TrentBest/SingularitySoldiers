@@ -59,6 +59,11 @@
       "evidence": "history.html; assets/history.js; assets/history.css"
     },
     {
+      "claim": "The archive presents six source-linked representative soldier case studies with explicit period/context and non-universal uniform caveats.",
+      "classification": "implemented",
+      "evidence": "history.html case-study cards; docs/HISTORICAL_EXPERIENCE.md"
+    },
+    {
       "claim": "Atwood's reference entry reports that Qubilai levied 100,000 men in 1274 for the Song conquest.",
       "classification": "verified",
       "evidence": "Christopher P. Atwood, Encyclopedia of Mongolia and the Mongol Empire (2004), Qubilai/Song conquest entries; docs/HISTORICAL_EXPERIENCE.md"
