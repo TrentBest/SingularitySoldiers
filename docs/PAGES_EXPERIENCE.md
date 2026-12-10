@@ -1,0 +1,55 @@
+# SingularitySoldiers Pages Experience Declaration
+
+**Status: implemented prototype / StoryBuilder destination registration pending.**  
+**Shared contract:** [StoryBuilder Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md)
+
+## Purpose
+
+Introduce SingularitySoldiers as a soldier-domain consumer/integration archive, then let visitors explore historically grounded soldier eras and a first-person Yuan campaign reconstruction. This destination demonstrates the consumer's own presentation and teaching responsibilities; it does not claim live raWWar, SURPS, StoryBuilder, Renderer, Visualize, GUI, Physics, Gestures, or CreatorNetwork integrations.
+
+## Shared cinematic grammar
+
+The opening is a five-beat, approximately 27.5-second, silent sequence (five 5.5-second intervals when motion is permitted):
+
+1. **Arrival:** ancient military organization and the human record.
+2. **Purpose:** classical forces, institutions, training, engineering, and supply.
+3. **Composition:** medieval Eurasian mobility and multi-ethnic imperial systems; introduces the Kublai Yuan exhibit.
+4. **Proof:** gunpowder through industrial mobilization; explains how organization and scale change.
+5. **Handoff:** contemporary service, evidence, and an invitation to explore the archive and field reconstruction.
+
+Five beats are a target for this destination, not a generic template imposed on other repositories. Six distinct era silhouettes appear together; the active figure changes with the sequence. They are illustrative silhouettes, not uniform or equipment references.
+
+The opening offers **Skip / Explore now**, a manual next-beat control, and replay after completion. It advances automatically only when the visitor has not requested reduced motion. There is no audible playback or forced full-screen/pointer lock.
+
+## Destination declaration mapping
+
+| Shared contract field | SingularitySoldiers implementation |
+|---|---|
+| destinationId | **Pending StoryBuilder assignment.** No stable ID is invented locally. |
+| repository | TrentBest/SingularitySoldiers |
+| sourceRevision | To be bound to the exact accepted source SHA when StoryBuilder registers the destination; the current prototype changes on development. |
+| purpose | Soldier-domain consumer/integration archive and historical teaching experience. |
+| ownership | SingularitySoldiers owns visitor presentation, historical research display, source notes, local training/consumer examples, and adapter boundaries. Upstream packages retain their domains. |
+| beats | Five-beat sequence above; captions are in history.html and assets/history.js. |
+| proof | Source-checked local Pages prototypes, synthetic archive fixtures, historical references, and explicit reconstruction caveats. No live package integration is claimed. |
+| interactionMode | first-person for the Imperial Host exhibit; the archive itself is browse/scroll. |
+| controls | Cinematic: next, skip, replay. Field exhibit: WASD/arrows, click highlighted landmarks, Escape to pause, on-screen touch controls. |
+| audio | Silent; no media dependency. |
+| accessibility | Skip/replay, reduced-motion fallback, keyboard controls, visible control hints, mobile touch controls, no required audio. Desktop/mobile browser QA remains pending. |
+| handoffs | Personnel archive, Systems Atlas, Consumer Guide, historical source notes, and the Imperial Host field reconstruction. |
+
+## Evidence and historical integrity
+
+The field reconstruction uses Kublai Khan's Southern Song campaign (1274–1276) as its first research window. Christopher P. Atwood reports a 100,000-man levy in 1274; the exhibit identifies this as a source-attributed campaign figure, not an empire-wide census or a proof of the largest army ever assembled. The page distinguishes historical context from schematic visual reconstruction.
+
+The historical source list and uncertainty policy live in [Historical Experience](HISTORICAL_EXPERIENCE.md). StoryBuilder owns fictional canon, scene grammar, and narrative continuity; SingularitySoldiers owns real-world historical research and must not use fictional canon as historical evidence.
+
+## Registration blockers
+
+- StoryBuilder has not yet supplied a stable destinationId or accepted the registration record.
+- The exact source revision must be frozen and registered only after the prototype is reviewed.
+- Desktop/mobile browser QA, reduced-motion interaction review, and historical source review remain outstanding.
+- CI has not yet assigned a hosted runner; the failure is before workflow steps and is not a failed validator result.
+- No Pages deployment has been authorized or performed.
+
+See [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39) for coordination. The source is on development; no release, deployment, branch, or visibility changes are part of this work.
