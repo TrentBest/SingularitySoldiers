@@ -82,7 +82,7 @@ The [Training Barracks architecture](TRAINING_BARRACKS.md) defines the intended 
 
 **Status: local visitor-facing cinematic/timeline prototype; historical source review pending.**
 
-Open [history.html](../history.html). The six-beat opening sequence moves through the ancient Near East, classical Mediterranean, medieval Eurasia, early modern, industrial, and contemporary eras. Distinct illustrative silhouettes change with each beat; they are deliberately not presented as uniform references. Broad era cards follow, then a research-aware transition into the Kublai Yuan campaign exhibit. The page is explicit that the eras are entry points, not universal depictions of entire civilizations.
+Open [history.html](../history.html). The approximately 27.5-second opening uses five beats aligned to StoryBuilder's Arrival, Purpose, Composition, Proof, and Handoff grammar. Six distinct silhouettes represent the ancient Near East, classical Mediterranean, medieval Eurasia, early modern, industrial, and contemporary eras; they are deliberately not presented as uniform references. Broad era cards follow, then a research-aware transition into the Kublai Yuan campaign exhibit. The page is explicit that the eras are entry points, not universal depictions of entire civilizations.
 
 **It proves:** a skippable, local cinematic sequence, historical archive navigation, and source links are implemented in source.
 
