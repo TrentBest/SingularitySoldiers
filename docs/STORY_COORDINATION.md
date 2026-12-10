@@ -52,3 +52,12 @@ The outpost's visitor sequence is: arrival; purpose; composition and ownership; 
 ## Coordination thread
 
 The initial hand-off is tracked in [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39). It asks StoryBuilder to develop one proposed historical window and a small multi-perspective campaign slice without asserting new canon or inventing raWWar event IDs.
+
+
+## Historical archive and the real-world / fictional boundary
+
+The new [Soldiers Across Time](../history.html) visitor path and [Imperial Host](../imperial-host.html) first-person exhibit cover real-world military history. Those claims are researched and sourced by SingularitySoldiers; StoryBuilder is not treated as the authority for real historical facts. The provisional immersive window is the Khwarazmian campaign (1219–1221) under Genghis Khan, with the force-size question explicitly qualified. It is not described as the largest army ever assembled, and it is not conflated with Kublai Khan's later Yuan military establishment.
+
+StoryBuilder may contribute an optional narrative framing device for the transition into the archive, provided that it is clearly labeled as fictional framing and does not modify StoryBuilder canon. The existing proposed future campaign slice remains a separate StoryBuilder-owned narrative task. The request is recorded in [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39). The history pages use their own research brief, source links, uncertainty labels, and reconstruction disclaimers.
+
+The current Pages source contains local cinematic/timeline and first-person camp prototypes. Browser QA, scholarly source review, successful CI execution, and deployment have not yet been demonstrated.
