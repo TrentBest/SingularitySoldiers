@@ -40,6 +40,17 @@ Genghis Khan's Khwarazmian campaign (1219–1221) remains a separate potential e
 
 These are starting references, not a substitute for checking the full text and specific claims before publishing an exhibit.
 
+Additional sources for the six representative soldier case studies:
+
+- The Metropolitan Museum of Art, Neo-Assyrian battle relief, ca. 704–681 BCE: https://www.metmuseum.org/art/collection/search/324434
+- BYU Studies, “The Roman Army in the First Century”: https://development.byustudies.byu.edu/article/the-roman-army-in-the-first-century
+- Smithsonian National Museum of Asian Art, “Yuan Dynasty”: https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/explore-by-dynasty/yuan-dynasty/
+- The Metropolitan Museum of Art, “Turban Helmet” (Turkish, in the style of Turkman armor): https://www.metmuseum.org/art/collection/search/22012
+- National Army Museum, “The Uniform and Equipment of 1914”: https://ww1.nam.ac.uk/937/news/uniform-equipment-1914/
+- National Army Museum, “Outbreak: Equipment 1914 & 2014”: https://ww1.nam.ac.uk/videos/outbreak-equipment-1914-2014/
+
+These are representative, source-linked case studies—not a complete history of soldiering or universal uniform references. The Yuan example deliberately avoids depicting a single standardized soldier for a multi-ethnic campaign force.
+
 ## Domain ownership
 
 SingularitySoldiers owns the historical presentation, source notes, soldier-focused archive, visitor navigation, and local first-person exhibit. It does not own raWWar operational events, SURPS sourcebooks/rules, or StoryBuilder fictional canon. Real-world historical research must remain separate from the Workshop's fictional chronology. StoryBuilder may supply an optional narrative framing device, but it cannot be treated as the authority for real historical claims.
