@@ -19,7 +19,7 @@ Update this ledger whenever source, tests, or deployment state changes. Last evi
 | Soldier schema/API | Blocked on upstream contract | [raWWar issue #18](https://github.com/TrentBest/raWWar/issues/18); derive consumer adapter from source and tests, never guess |
 | Live soldier data | Not implemented | Requires authoritative raWWar read contract and adapter |
 | Event provenance | Target contract | [Record provenance](RECORD_PROVENANCE.md) |
-| StoryBuilder coordination | Proposed workflow | [Story coordination](STORY_COORDINATION.md) |
+| StoryBuilder coordination | Proposed workflow; cinematic contract mapped; stable destination registration pending | [Story coordination](STORY_COORDINATION.md), [Pages experience declaration](PAGES_EXPERIENCE.md); StoryBuilder has not assigned a destinationId |
 | Soldiers Across Time / historical archive | Local six-era cinematic/timeline prototype with distinct illustrative silhouettes; historical source review and browser QA pending | [History exhibit](../history.html), [research brief](HISTORICAL_EXPERIENCE.md); real-world historical research kept separate from StoryBuilder canon |
 | Kublai Yuan Host first-person reconstruction | Local canvas FPS prototype; schematic camp and landmark projections; historical detail review and browser QA pending | [Imperial Host](../imperial-host.html), [research brief](HISTORICAL_EXPERIENCE.md); Kublai Khan's Southern Song campaign (1274–1276); Atwood's reported 100,000-man 1274 levy is explicitly scoped as a campaign figure, not an empire-wide census or “largest ever” claim |
 | First-person Archive Outpost | Implemented prototype; browser review pending | [Outpost](../outpost.html), [Gallery](GALLERY.md); no live simulation or Renderer/Visualize integration |
