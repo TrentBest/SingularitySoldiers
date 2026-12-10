@@ -82,7 +82,7 @@ The [Training Barracks architecture](TRAINING_BARRACKS.md) defines the intended 
 
 **Status: local visitor-facing cinematic/timeline prototype; historical source review pending.**
 
-Open [history.html](../history.html). The opening sequence introduces military service across eras, followed by broad era cards and a research-aware transition into the Mongol field exhibit. The page is explicit that the eras are entry points, not universal depictions of entire civilizations.
+Open [history.html](../history.html). The opening sequence introduces military service across eras, followed by broad era cards and a research-aware transition into the Kublai Yuan campaign exhibit. The page is explicit that the eras are entry points, not universal depictions of entire civilizations.
 
 **It proves:** a skippable, local cinematic sequence, historical archive navigation, and source links are implemented in source.
 
@@ -92,10 +92,10 @@ Open [history.html](../history.html). The opening sequence introduces military s
 
 **Status: first-person browser reconstruction prototype; historical detail review and browser QA pending.**
 
-Open [imperial-host.html](../imperial-host.html). Visitors can walk a schematic camp, inspect command/coordination, remount/mobility, and supply/craft landmarks, and read visible evidence labels. The first research window is Kublai Khan's Southern Song campaign (1274–1276). Christopher P. Atwood reports a 100,000-man force levied in 1274; this is a source-attributed campaign figure, not an empire-wide census or proof of the largest army ever assembled. The exhibit highlights mixed contingents, river fleets, shipbuilding, siege logistics, and supply. See the historical experience brief for citations and scope.
+Open [imperial-host.html](../imperial-host.html). Visitors can walk a schematic camp, inspect command/coordination, river fleet/shipwright, mixed command, and supply/siege landmarks, and read visible evidence labels. The first research window is Kublai Khan's Southern Song campaign (1274–1276). Christopher P. Atwood reports a 100,000-man force levied in 1274; this is a source-attributed campaign figure, not an empire-wide census or proof of the largest army ever assembled. The exhibit highlights mixed contingents, river fleets, shipbuilding, siege logistics, and supply. See the historical experience brief for citations and scope.
 
 **It proves:** a local canvas-based first-person scene, bounded movement, touch controls, landmark projections, and explicit reconstruction caveats are present in source.
 
-**It does not prove:** a historically surveyed camp layout, a precise force count, live raWWar integration, or an authoritative depiction of every contingent in the Mongol imperial military.
+**It does not prove:** a historically surveyed camp layout, a precise force count, live raWWar integration, or an authoritative depiction of the full composition of the Yuan military establishment.
 
 The [historical experience brief](HISTORICAL_EXPERIENCE.md) defines the source and uncertainty policy. StoryBuilder may supply optional fictional framing, but it does not own real-world historical facts.
