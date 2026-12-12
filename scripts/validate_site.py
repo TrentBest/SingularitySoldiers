@@ -53,6 +53,11 @@ def main():
     if not parser.fixture_warning:
         ERRORS.append("visible illustrative/not-live data warning is missing")
 
+    primary_destinations = {href.split("#", 1)[0] for tag, href in parser.links if tag == "a"}
+    for destination in ("history.html", "imperial-host.html"):
+        if destination not in primary_destinations:
+            ERRORS.append(f"archive entrance is missing its primary visitor destination: {destination}")
+
     for tag, href in parser.links:
         if href.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
             continue
