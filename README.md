@@ -73,7 +73,7 @@ The visitor journey now begins with [Soldiers Across Time](history.html), a skip
 
 The initial exhibit uses clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
 
-The source, outpost controller, field manual, validation script, and manual-only Pages workflow now live in this repository. The new outpost is a prototype awaiting browser review and exact-head CI execution. **Pages deployment has not been run.** The manual workflow is prepared; first verify private-repository Pages eligibility, repository Pages settings, and GitHub Actions runner availability, then deploy the reviewed revision.
+The historical cinematic, Yuan Host field reconstruction, first-person outpost, archive, Barracks lesson, field manual, validation script, and manual-only Pages workflow now live in this repository. The three Yuan Host landmarks can be opened directly through keyboard-focusable Field Notes; closing a note restores focus to its originating control. These are source-level behaviors awaiting browser and assistive-technology review. Exact-head CI remains blocked before workflow steps execute. **Pages deployment has not been run.** The manual workflow is prepared; first verify private-repository Pages eligibility, repository Pages settings, and GitHub Actions runner availability, then deploy only a reviewed revision.
 
 ## 🟪 05 — Documentation and evidence
 
@@ -106,7 +106,7 @@ Documentation follows the Workshop's [FSM_COS Documentation Standard](https://gi
 
 - Repository state at revival: empty; no source files or commits were available.
 - Domain and ownership contract: documented.
-- Browser experience: first-person outpost, searchable fixture-driven archive, and local marching/facing training prototype implemented; browser review and CI verification remain outstanding.
+- Browser experience: Soldiers Across Time cinematic, Kublai Yuan Host field reconstruction, first-person outpost, searchable fixture-driven archive, and local marching/facing training prototype implemented; browser review and CI verification remain outstanding.
 - Live raWWar data integration: not implemented.
 - StoryBuilder continuity: coordination contract documented; no new canon is asserted here.
 - CI / CiAi: repository-local validation, read-only Sith reporting, and CiAi manifest/progress declarations are configured; the reusable CiAi validator and ADP enrollment remain disabled. GitHub Actions jobs are currently failing before any runner steps execute.
