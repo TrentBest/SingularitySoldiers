@@ -340,6 +340,14 @@ def main():
             for claim in declaration.get("proof", []):
                 if claim.get("classification") not in valid_claim_classes:
                     ERRORS.append(f"Pages declaration proof has invalid classification: {claim.get('classification')}")
+            field_controls = declaration.get("controls", {}).get("fieldExhibit", [])
+            if not any("Field Notes buttons" in item and "direct inspection" in item for item in field_controls):
+                ERRORS.append("Pages declaration omits the direct-access Field Notes controls")
+            if not any("restores keyboard focus" in item for item in field_controls):
+                ERRORS.append("Pages declaration omits Field Notes focus restoration")
+            accessibility = declaration.get("accessibility", {})
+            if accessibility.get("fieldNotesDirectAccess") is not True or accessibility.get("fieldNotesFocusRestoration") is not True:
+                ERRORS.append("Pages declaration accessibility flags do not match the Field Notes implementation")
         except (OSError, json.JSONDecodeError) as error:
             ERRORS.append(f"experience.declaration.json is missing or invalid JSON: {error}")
 
