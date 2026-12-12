@@ -54,9 +54,19 @@ The [Systems Atlas](../integration.html) maps domain ownership across raWWar, FS
 
 **It does not prove:** any live package/API integration, external data feed, or backend connection. All listed relationships remain explicitly source-gated.
 
+## Exhibit 09 — Kublai’s Yuan Host: riverine campaign reconstruction
+
+**Status: local first-person historical reconstruction; source review and browser/accessibility QA pending.**
+
+Open [imperial-host.html](../imperial-host.html) directly from the archive entrance or from [Soldiers Across Time](../history.html). The scene focuses on the opening phase of Kublai Khan’s Southern Song conquest (1274–1276; completed in 1279), with inspectable command, river-fleet, and supply/siege landmarks. WASD/arrow movement and touch controls support exploration; persistent Field Notes buttons provide direct keyboard access without requiring first-person navigation. Closing a note restores focus to its originating control.
+
+**It proves:** a local schematic first-person exhibit, three inspectable teaching landmarks, source-linked Field Notes, and keyboard focus restoration are present in source.
+
+**It does not prove:** a surveyed historical camp layout, a measured force count, live raWWar events, StoryBuilder canon, or any live Renderer/Visualize integration. The visible camp, vessels, and distant formations are illustrative reconstructions. Historical claims and the source-attributed 1274 levy are scoped in [the historical research brief](HISTORICAL_EXPERIENCE.md).
+
 ## Reproduce
 
-Open [outpost.html](../outpost.html) in a modern browser for the first-person prototype, or [index.html](../index.html) for the personnel archive. Both use local HTML, CSS, and JavaScript only. The outpost supports keyboard movement and turning; mouse interaction opens the terminal currently under the reticle.
+Open [history.html](../history.html) for the historical arrival, [imperial-host.html](../imperial-host.html) for the Yuan Host field reconstruction, [outpost.html](../outpost.html) for the archive outpost, or [index.html](../index.html) for the personnel archive. These exhibits use local HTML, CSS, and JavaScript only. The outpost supports keyboard movement and turning; mouse interaction opens the terminal currently under the reticle.
 
 For validation, run `python scripts/validate_site.py`. All people and service events in the initial exhibit are fictional fixtures.
 
