@@ -33,7 +33,7 @@ The opening keeps **Skip / Explore now**, a manual next-beat control, pause/resu
 | beats | Five-beat sequence above; captions are in history.html and assets/history.js. |
 | proof | Source-checked local Pages prototypes, synthetic archive fixtures, historical references, and explicit reconstruction caveats. No live package integration is claimed. |
 | interactionMode | first-person for Kublai's Yuan Host exhibit; the archive itself is browse/scroll. |
-| controls | Cinematic: next, skip, replay. Field exhibit: WASD/arrows, click highlighted landmarks, or use the persistent keyboard-focusable Field Notes buttons for direct inspection; Escape closes a note and restores focus to its originating button, or pauses when no note is open; on-screen touch controls. Each field note opens its supporting research source in a separate tab. |
+| controls | Cinematic: next, skip, replay. Field exhibit: WASD/arrows, click highlighted landmarks, or use the persistent keyboard-focusable Field Notes buttons for direct inspection; Escape closes a note and restores focus to its originating Field Notes button or canvas landmark target, or pauses when no note is open; on-screen touch controls. Each field note opens its supporting research source in a separate tab. |
 | audio | Silent; no media dependency. |
 | accessibility | Skip/replay, reduced-motion fallback, keyboard controls, visible control hints, mobile touch controls, no required audio. Desktop/mobile browser QA remains pending. |
 | handoffs | Personnel archive, Systems Atlas, Consumer Guide, historical source notes, and Kublai's Yuan Host field reconstruction. |
