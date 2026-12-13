@@ -42,7 +42,7 @@ A workflow file existing is not proof that it passed. A successful site build is
 1. Complete desktop/mobile browser QA, screen-reader review, historical source review, and dossier relationship/provenance/event-correction review against the exact validated revision.
 2. Review Soldiers Across Time and the Imperial Host in desktop/mobile browsers; validate historical claims, movement, collision, touch controls, landmark interaction, and reduced-motion behavior.
 3. Review the outpost and Barracks in desktop and mobile browsers; verify movement, collision, terminal selection, marching cadence, facing calls, keyboard focus, and reduced-motion behavior.
-4. Refine the scene against StoryBuilder's cinematic contract and owner feedback.
+4. Replace the pseudo-3D Yuan Host with the provider-backed spatial 3D consumer experience tracked in [issue #2](https://github.com/TrentBest/SingularitySoldiers/issues/2), coordinating the scene-submission seam with Visualize and the destination contract with StoryBuilder.
 5. Obtain the canonical SURPS sourcebook discovery/reader contract; keep sourcebook authorship and registration in SURPS, not this consumer repository.
 6. Complete the first proposed StoryBuilder campaign record with two perspectives and a continuity ledger.
 7. Define a source-derived raWWar soldier/event contract before building a live adapter.
@@ -57,6 +57,7 @@ A workflow file existing is not proof that it passed. A successful site build is
 - Gestures public consumer contract: [issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44)
 - Actions startup / branch-policy exception: [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1)
 - Pages workflow: manual-only; the owner authorized deployment after readiness gates, but no deployment dispatch has occurred.
+- Spatial 3D Yuan Host consumer milestone: [issue #2](https://github.com/TrentBest/SingularitySoldiers/issues/2); current pseudo-3D prototype remains the honest fallback until a provider-owned scene-submission contract is available.
 
 ## Latest observed repository state at this checkpoint
 

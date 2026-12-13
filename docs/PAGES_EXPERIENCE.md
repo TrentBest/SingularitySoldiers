@@ -40,7 +40,7 @@ The opening keeps **Skip / Explore now**, a manual next-beat control, pause/resu
 
 ## Spatial baseline and implementation boundary
 
-StoryBuilder's proposed target is a navigable spatial 3D environment, with FPS movement where it adds learning value. The current Yuan Host is an interim **2D ray-cast canvas / pseudo-3D first-person prototype**. It is not a spatial 3D scene, and it does not implement or integrate Renderer or Visualize. This repository will not duplicate those rendering domains: a future 3D upgrade must consume source-backed contracts and runtime paths owned by the appropriate provider/host repositories. Until then, the Pages experience is explicitly a prototype and does not claim to meet the 3D baseline.
+StoryBuilder's proposed target is a navigable spatial 3D environment, with FPS movement where it adds learning value. The current Yuan Host is an interim **2D ray-cast canvas / pseudo-3D first-person prototype**. It is not a spatial 3D scene, and it does not implement or integrate Renderer or Visualize. This repository will not duplicate those rendering domains: a future 3D upgrade must consume source-backed contracts and runtime paths owned by the appropriate provider/host repositories. Until then, the Pages experience is explicitly a prototype and does not claim to meet the 3D baseline. The provider-backed spatial 3D consumer milestone is tracked in [SingularitySoldiers issue #2](https://github.com/TrentBest/SingularitySoldiers/issues/2); its first dependency is a source-backed Visualize scene-submission/host seam, not a copied renderer.
 
 ## Evidence and historical integrity
 
