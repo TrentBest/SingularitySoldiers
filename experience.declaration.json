@@ -98,7 +98,7 @@
       "Escape to pause or close an open information panel",
       "on-screen touch controls",
       "persistent keyboard-focusable Field Notes buttons for direct inspection of command, fleet, and supply landmarks",
-      "Escape closes an open field note and restores keyboard focus to its originating Field Notes button"
+      "Escape closes an open field note and restores keyboard focus to its originating Field Notes button or canvas landmark target"
     ]
   },
   "audio": {
@@ -113,7 +113,7 @@
     "keyboardControls": true,
     "touchControls": true,
     "captionsRequired": false,
-    "notes": "Field Notes buttons provide a keyboard-accessible route to all three landmark explanations without first-person navigation; closing a note restores focus to its trigger. These are source-level behaviors; desktop/mobile browser and screen-reader QA remain pending.",
+    "notes": "Field Notes buttons provide a keyboard-accessible route to all three landmark explanations without first-person navigation; closing a note restores focus to its originating button or canvas landmark target. These are source-level behaviors; desktop/mobile browser and screen-reader QA remain pending.",
     "fieldNotesDirectAccess": true,
     "fieldNotesFocusRestoration": true
   },
