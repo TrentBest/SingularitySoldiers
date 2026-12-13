@@ -31,7 +31,7 @@ A read-only policy report should expose the observed branch inventory. Resolve t
 
 The Pages workflow is intentionally manual-only. It validates and stages the complete visitor-facing experience into a `site/` artifact: the personnel archive, first-person outpost, Training Barracks, Field Manual, and their shared assets. It does not stage maintainer Markdown documentation, workflow files, scripts, or repository metadata. It is not triggered by push or pull request.
 
-The workflow may build and deploy only when a maintainer deliberately dispatches it from the intended revision after reviewing the artifact. This bootstrap does not change repository Pages settings and does not dispatch the deployment workflow.
+The workflow may build and deploy only when a maintainer deliberately dispatches it from the intended revision after reviewing the artifact. The repository owner has now authorized a first deployment after readiness gates pass. This integration has not dispatched the workflow; no deployment is claimed.
 
 ## Future ADP contract
 
@@ -45,13 +45,13 @@ The pipeline must not infer authorization to publish, release, deploy, or delete
 
 ## GitHub Pages visibility and eligibility
 
-The repository is currently private. GitHub Pages is available for public repositories on GitHub Free; publishing from a private repository requires GitHub Pro, Team, or Enterprise. A Pages site is publicly accessible even when its source repository is private, unless an Enterprise Cloud private-site access configuration applies. See [GitHub's Pages availability and publishing guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+The repository is now public. GitHub Pages is available for public repositories on GitHub Free. The public source repository and any deployed Pages site should be treated as publicly accessible. See [GitHub's Pages availability and publishing guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
 
 Before the first deployment:
-- verify the account plan supports Pages for this private repository, or explicitly authorize a repository visibility change;
+- confirm the repository's Pages source/environment settings and public-site expectations;
 - confirm the Pages site should be public;
 - review every staged file for sensitive or private content;
 - enable/configure Pages in repository settings;
 - only then dispatch the manual workflow from the reviewed revision.
 
-No repository visibility or Pages settings have been changed in this revival.
+The repository visibility is now public by owner action. Pages deployment settings must still be verified independently; no deployment has yet occurred.
