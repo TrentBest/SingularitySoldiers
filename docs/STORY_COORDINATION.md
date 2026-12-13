@@ -60,7 +60,7 @@ The new [Soldiers Across Time](../history.html) visitor path and [Imperial Host]
 
 StoryBuilder may contribute an optional narrative framing device for the transition into the archive, provided that it is clearly labeled as fictional framing and does not modify StoryBuilder canon. The existing proposed future campaign slice remains a separate StoryBuilder-owned narrative task. The request is recorded in [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39). The history pages use their own research brief, source links, uncertainty labels, and reconstruction disclaimers.
 
-The current Pages source contains local cinematic/timeline and first-person camp prototypes. Browser QA, scholarly source review, successful CI execution, and deployment have not yet been demonstrated.
+The current Pages source contains local cinematic/timeline and first-person camp prototypes. Exact-head static CI and Pages staging inspection now pass; desktop/mobile browser QA, screen-reader review, scholarly source review, StoryBuilder destination registration, and deployment remain outstanding.
 
 
 ## Cinematic contract alignment and destination registration
