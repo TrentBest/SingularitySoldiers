@@ -50,6 +50,6 @@ The historical source list and uncertainty policy live in [Historical Experience
 - The exact source revision must be frozen and registered only after the prototype is reviewed.
 - Desktop/mobile browser QA, reduced-motion interaction review, and historical source review remain outstanding. The field exhibit now provides direct-access landmark buttons, source-specific links, and source-level focus restoration when a note closes. Keyboard and screen-reader behavior still require browser acceptance.
 - CI has not yet assigned a hosted runner; the failure is before workflow steps and is not a failed validator result.
-- No Pages deployment has been authorized or performed.
+- The repository owner has authorized a first Pages deployment once the readiness gates are satisfied. No dispatch or deployment has occurred; CI runner assignment, browser/accessibility QA, historical source review, and StoryBuilder registration remain open.
 
-See [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39) for coordination. The source is on development; no release, deployment, branch, or visibility changes are part of this work.
+See [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39) for coordination. The source is on development. The owner has authorized a future Pages deployment after review; no release, deployment, branch mutation, or StoryBuilder registration is claimed.
