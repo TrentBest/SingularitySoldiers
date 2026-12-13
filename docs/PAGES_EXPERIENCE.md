@@ -1,7 +1,7 @@
 # SingularitySoldiers Pages Experience Declaration
 
 **Status: implemented prototype / StoryBuilder destination registration pending.** The companion [machine-readable declaration draft](../experience.declaration.json) keeps destinationId and sourceRevision explicitly null until registration.  
-**Shared contract:** [StoryBuilder Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md)
+**Shared contract:** StoryBuilder's [proposed Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md); acceptance and destination registration remain pending.
 
 ## Purpose
 
@@ -9,15 +9,15 @@ Introduce SingularitySoldiers as a soldier-domain consumer/integration archive, 
 
 ## Shared cinematic grammar
 
-The opening is a five-beat, approximately 27.5-second, silent sequence (five 5.5-second intervals when motion is permitted):
+The current StoryBuilder proposal recommends a repository-specific 20–45 second opening with five roles: **Threshold → Reveal → Demonstration → Identity → Invitation**. SingularitySoldiers maps its silent 27.5-second sequence (five 5.5-second intervals when motion is permitted) as follows:
 
-1. **Arrival:** ancient military organization and the human record.
-2. **Purpose:** classical forces, institutions, training, engineering, and supply.
-3. **Composition:** medieval Eurasian mobility and multi-ethnic imperial systems; introduces the Kublai Yuan exhibit.
-4. **Proof:** gunpowder through industrial mobilization; explains how organization and scale change.
-5. **Handoff:** contemporary service, evidence, and an invitation to explore the archive and field reconstruction.
+1. **Threshold:** ancient military organization establishes the human record and the historical question.
+2. **Reveal:** classical armies reveal the institutional roles of discipline, engineering, training, and supply.
+3. **Demonstration:** medieval Eurasian campaigns demonstrate how mobility, alliances, river fleets, and mixed specialists form a campaign system; this introduces the Kublai Yuan exhibit.
+4. **Identity:** the sequence names SingularitySoldiers as a soldier-domain archive for history, service, training, and evidence, while showing the transition from powder warfare to industrial mobilization.
+5. **Invitation:** contemporary service hands control to the visitor to explore the six sourced eras and enter the Yuan Host field reconstruction.
 
-Five beats are a target for this destination, not a generic template imposed on other repositories. Six distinct era silhouettes appear together; the active figure changes with the sequence. They are illustrative silhouettes, not uniform or equipment references. The archive then presents six source-linked case studies: Neo-Assyrian siege infantry, a first-century Roman legionary, a Yuan campaign participant, Turkman-style armored cavalry, British infantry in 1914, and a 2014 British Army equipment comparison.
+This is a local implementation mapping to StoryBuilder's proposed contract, not evidence of acceptance or destination registration. Six distinct era silhouettes appear together; the active figure changes with the sequence. They are illustrative silhouettes, not uniform or equipment references. The archive then presents six source-linked case studies: Neo-Assyrian siege infantry, a first-century Roman legionary, a Yuan campaign participant, Turkman-style armored cavalry, British infantry in 1914, and a 2014 British Army equipment comparison.
 
 The opening keeps **Skip / Explore now**, a manual next-beat control, pause/resume, and a replay control available throughout. It advances automatically only when the visitor has not requested reduced motion. There is no audible playback or forced full-screen/pointer lock.
 
@@ -30,13 +30,17 @@ The opening keeps **Skip / Explore now**, a manual next-beat control, pause/resu
 | sourceRevision | To be bound to the exact accepted source SHA when StoryBuilder registers the destination; the current prototype changes on development. |
 | purpose | Soldier-domain consumer/integration archive and historical teaching experience. |
 | ownership | SingularitySoldiers owns visitor presentation, historical research display, source notes, local training/consumer examples, and adapter boundaries. Upstream packages retain their domains. |
-| beats | Five-beat sequence above; captions are in history.html and assets/history.js. |
+| beats | Threshold → Reveal → Demonstration → Identity → Invitation; captions are in history.html and assets/history.js. |
 | proof | Source-checked local Pages prototypes, synthetic archive fixtures, historical references, and explicit reconstruction caveats. No live package integration is claimed. |
 | interactionMode | first-person for Kublai's Yuan Host exhibit; the archive itself is browse/scroll. |
 | controls | Cinematic: next, skip, replay. Field exhibit: WASD/arrows, click highlighted landmarks, or use the persistent keyboard-focusable Field Notes buttons for direct inspection; Escape closes a note and restores focus to its originating Field Notes button or canvas landmark target, or pauses when no note is open; on-screen touch controls. Each field note opens its supporting research source in a separate tab. |
 | audio | Silent; no media dependency. |
 | accessibility | Skip/replay, reduced-motion fallback, keyboard controls, visible control hints, mobile touch controls, no required audio. Desktop/mobile browser QA remains pending. |
 | handoffs | Personnel archive, Systems Atlas, Consumer Guide, historical source notes, and Kublai's Yuan Host field reconstruction. |
+
+## Spatial baseline and implementation boundary
+
+StoryBuilder's proposed target is a navigable spatial 3D environment, with FPS movement where it adds learning value. The current Yuan Host is an interim **2D ray-cast canvas / pseudo-3D first-person prototype**. It is not a spatial 3D scene, and it does not implement or integrate Renderer or Visualize. This repository will not duplicate those rendering domains: a future 3D upgrade must consume source-backed contracts and runtime paths owned by the appropriate provider/host repositories. Until then, the Pages experience is explicitly a prototype and does not claim to meet the 3D baseline.
 
 ## Evidence and historical integrity
 
