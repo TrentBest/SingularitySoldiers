@@ -58,7 +58,7 @@ The [Systems Atlas](../integration.html) maps domain ownership across raWWar, FS
 
 **Status: local first-person historical reconstruction; source review and browser/accessibility QA pending.**
 
-Open [imperial-host.html](../imperial-host.html) directly from the archive entrance or from [Soldiers Across Time](../history.html). The scene focuses on the opening phase of Kublai Khan’s Southern Song conquest (1274–1276; completed in 1279), with inspectable command, river-fleet, and supply/siege landmarks. WASD/arrow movement and touch controls support exploration; persistent Field Notes buttons provide direct keyboard access without requiring first-person navigation. Closing a note restores focus to its originating Field Notes button or canvas landmark target.
+Open [imperial-host.html](../imperial-host.html) directly from the archive entrance or from [Soldiers Across Time](../history.html). The current scene is a 2D ray-cast first-person prototype, not the spatial 3D target in StoryBuilder's proposed contract. It focuses on the opening phase of Kublai Khan’s Southern Song conquest (1274–1276; completed in 1279), with inspectable command, river-fleet, and supply/siege landmarks. WASD/arrow movement and touch controls support exploration; persistent Field Notes buttons provide direct keyboard access without requiring first-person navigation. Closing a note restores focus to its originating Field Notes button or canvas landmark target.
 
 **It proves:** a local schematic first-person exhibit, three inspectable teaching landmarks, source-linked Field Notes, and keyboard focus restoration are present in source.
 
