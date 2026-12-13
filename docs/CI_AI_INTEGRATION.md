@@ -41,7 +41,7 @@ The pipeline must not infer authorization to publish, release, deploy, or delete
 
 ## Open operational follow-up
 
-[SingularitySoldiers issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1) tracks the Actions startup failure and initial branch-policy exception. The workflow runs are being created, but GitHub reports failed jobs with no runner assignment and no step records. The validation script must not be called passed until a run executes its steps successfully.
+[SingularitySoldiers issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1) tracks the historical Actions startup failure and initial branch-policy exception. Runner assignment is now working. Exact-head Archive Verification [49043490127](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49043490127) passed the validator, JavaScript syntax checks, and Pages staging inspection; Sith Policy [49043490302](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49043490302) also passed its read-only branch inventory. Earlier runner_id 0 failures are historical. The Pages deployment workflow remains manual-only and has not been dispatched.
 
 ## GitHub Pages visibility and eligibility
 
