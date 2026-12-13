@@ -58,7 +58,7 @@ The [Systems Atlas](../integration.html) maps domain ownership across raWWar, FS
 
 **Status: local first-person historical reconstruction; source review and browser/accessibility QA pending.**
 
-Open [imperial-host.html](../imperial-host.html) directly from the archive entrance or from [Soldiers Across Time](../history.html). The current scene is a 2D ray-cast first-person prototype, not the spatial 3D target in StoryBuilder's proposed contract. It focuses on the opening phase of Kublai Khan’s Southern Song conquest (1274–1276; completed in 1279), with inspectable command, river-fleet, and supply/siege landmarks. WASD/arrow movement and touch controls support exploration; persistent Field Notes buttons provide direct keyboard access without requiring first-person navigation. Closing a note restores focus to its originating Field Notes button or canvas landmark target.
+Open [imperial-host.html](../imperial-host.html) directly from the archive entrance or from [Soldiers Across Time](../history.html). The current scene is a 2D ray-cast first-person prototype, not the spatial 3D target. It focuses on the opening phase of Kublai Khan’s Southern Song conquest (1274–1276; completed in 1279), with exactly three inspectable landmarks: command and mixed contingents; river fleet and shipwrights; supply, siege, and transport. WASD moves, arrow keys move forward/back or turn, and on-screen touch controls provide movement and turning. Persistent Field Notes buttons provide direct keyboard access without first-person navigation. Closing a note restores focus to its originating Field Notes button or canvas landmark target. The source-attributed semantic topics and evidence limitations are documented in the [Yuan Host Semantic Scene Model](YUAN_HOST_SCENE_MODEL.md).
 
 **It proves:** a local schematic first-person exhibit, three inspectable teaching landmarks, source-linked Field Notes, and keyboard focus restoration are present in source.
 
@@ -97,15 +97,3 @@ Open [history.html](../history.html). The approximately 27.5-second opening uses
 **It proves:** a skippable, local cinematic sequence, historical archive navigation, and source links are implemented in source.
 
 **It does not prove:** comprehensive historical coverage, scholarly peer review, or a final visual reconstruction of any one historical soldier.
-
-## Exhibit 09 — Kublai's Yuan Host
-
-**Status: first-person browser reconstruction prototype; historical detail review and browser QA pending.**
-
-Open [imperial-host.html](../imperial-host.html). The featured scene is Kublai Khan's Yuan host during the Southern Song campaign. Visitors can walk a schematic camp, inspect command/coordination, river fleet/shipwright, mixed command, and supply/siege landmarks, and read visible evidence labels. The first research window is the opening phase of Kublai Khan's Southern Song conquest (1274–1276; completed in 1279). Christopher P. Atwood reports a 100,000-man force levied in 1274; this is a source-attributed campaign figure, not an empire-wide census or proof of the largest army ever assembled. The exhibit highlights mixed contingents, river fleets, shipbuilding, siege logistics, and supply. See the historical experience brief for citations and scope.
-
-**It proves:** a local canvas-based first-person scene, bounded movement, touch controls, landmark projections, and explicit reconstruction caveats are present in source.
-
-**It does not prove:** a historically surveyed camp layout, a precise force count, live raWWar integration, or an authoritative depiction of the full composition of the Yuan military establishment.
-
-The [historical experience brief](HISTORICAL_EXPERIENCE.md) defines the source and uncertainty policy. StoryBuilder may supply optional fictional framing, but it does not own real-world historical facts.
