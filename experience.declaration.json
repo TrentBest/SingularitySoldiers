@@ -128,7 +128,7 @@
     "StoryBuilder has not assigned or confirmed a stable destinationId.",
     "sourceRevision must be frozen to the exact accepted source SHA after review.",
     "Desktop/mobile browser QA and historical source review remain outstanding.",
-    "GitHub Actions runner assignment is now working; the exact-head validator has identified source/documentation mismatches that must be corrected before Pages artifact inspection.",
+    "Exact-head Archive Verification passed the validator, JavaScript syntax checks, and Pages staging inspection on revision 1e2554ad1075caebc4ea0624233b947a848b75c5; browser/accessibility acceptance remains outstanding.",
     "The repository owner has authorized a first Pages deployment after CI, browser/accessibility, historical-source, and StoryBuilder readiness gates pass; no deployment has yet occurred."
   ]
 }
