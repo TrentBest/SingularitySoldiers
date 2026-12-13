@@ -23,31 +23,31 @@
   "beats": [
     {
       "sequence": 1,
-      "role": "Arrival",
+      "role": "Threshold",
       "title": "The Ancient World",
       "claimClass": "illustrative"
     },
     {
       "sequence": 2,
-      "role": "Purpose",
+      "role": "Reveal",
       "title": "Classical Armies",
       "claimClass": "illustrative"
     },
     {
       "sequence": 3,
-      "role": "Composition",
+      "role": "Demonstration",
       "title": "Medieval Eurasia",
       "claimClass": "illustrative"
     },
     {
       "sequence": 4,
-      "role": "Proof",
-      "title": "Powder to Industry",
+      "role": "Identity",
+      "title": "SingularitySoldiers: Powder to Industry",
       "claimClass": "illustrative"
     },
     {
       "sequence": 5,
-      "role": "Handoff",
+      "role": "Invitation",
       "title": "The Contemporary Soldier",
       "claimClass": "illustrative"
     }
@@ -77,11 +77,16 @@
       "claim": "No live raWWar, SURPS, StoryBuilder, Renderer, Visualize, GUI, Physics, Gestures, or CreatorNetwork integration is claimed.",
       "classification": "implemented",
       "evidence": "docs/ARCHITECTURE.md; docs/CONSUMER_COMPOSITION.md; docs/PAGES_EXPERIENCE.md"
+    },
+    {
+      "claim": "The Yuan Host first-person environment is a 2D ray-cast canvas prototype, not a spatial 3D runtime or a Renderer/Visualize integration.",
+      "classification": "illustrative",
+      "evidence": "imperial-host.html; assets/imperial-host.js; docs/PAGES_EXPERIENCE.md"
     }
   ],
   "interactionMode": {
     "archive": "browse-scroll",
-    "fieldExhibit": "first-person"
+    "fieldExhibit": "first-person 2D ray-cast canvas prototype; spatial 3D target not yet implemented"
   },
   "controls": {
     "cinematic": [
@@ -129,6 +134,7 @@
     "sourceRevision must be frozen to the exact accepted source SHA after review.",
     "Desktop/mobile browser QA and historical source review remain outstanding.",
     "Exact-head Archive Verification passed the validator, JavaScript syntax checks, and Pages staging inspection on revision 1e2554ad1075caebc4ea0624233b947a848b75c5; browser/accessibility acceptance remains outstanding.",
-    "The repository owner has authorized a first Pages deployment after CI, browser/accessibility, historical-source, and StoryBuilder readiness gates pass; no deployment has yet occurred."
+    "The repository owner has authorized a first Pages deployment after CI, browser/accessibility, historical-source, and StoryBuilder readiness gates pass; no deployment has yet occurred.",
+    "The current Yuan Host is a 2D ray-cast pseudo-3D prototype; StoryBuilder's proposed spatial 3D baseline remains unimplemented and must not be represented as complete."
   ]
 }
