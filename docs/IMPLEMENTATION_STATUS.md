@@ -197,3 +197,12 @@ The companion experience.declaration.json is a machine-readable draft with desti
 - StoryBuilder #39 and Visualize #61 received updated consumer handoff comments linking the semantic model and asking for their respective destination-registration and scene-content-contract decisions. No maintainer responses have been received in the fetched discussion.
 - Latest source revision at this checkpoint: `2b5ea505d299f1d89684b49a120b3c59553bd7ae`. Exact-head Archive Verification and Sith Policy runs are pending; do not treat either as passed until they complete.
 - No Pages deployment, release, merge, or branch mutation occurred.
+
+### Yuan naval construction roles — 2026-12-13
+
+- Extended the Yuan Host semantic model to distinguish Liu Zheng's initiative in Mongol navy construction from the Korean and Jurchen shipwrights' documented construction role.
+- Checked Atwood's “Aju” entry (printed p. 6) for Liu Zheng's role, alongside the previously reviewed “Song dynasty” entry (printed p. 511) and “Korea and the Mongol Empire” entry (printed p. 320). Updated `docs/YUAN_HOST_SCENE_MODEL.md`, `docs/HISTORICAL_EXPERIENCE.md`, and `experience.declaration.json` with the distinct roles and evidence.
+- This is a semantic/documentation refinement; it does not add a new implemented 3D landmark or change the three-landmark prototype.
+- Archive Verification run 49075207622 and Sith Policy run 49075207628 for revision `f98766a` were still queued when last inspected. The subsequent source-model and declaration commits require fresh exact-head validation; do not infer a pass from the earlier queued runs.
+- Visualize #61 and StoryBuilder #39 still have no maintainer response in the fetched discussions. No provider contract, destination ID, or canonical route has been assigned.
+- No Pages deployment, release, merge, or branch mutation occurred.
