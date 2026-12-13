@@ -60,9 +60,9 @@ jobs:
           {
             echo "## Archive verification"
             echo
-            echo "- Repository: `$REPOSITORY`"
-            echo "- Revision: `$REVISION`"
-            echo "- Validation status: `$JOB_STATUS`"
+            printf '%s\n' "- Repository: \`$REPOSITORY\`"
+            printf '%s\n' "- Revision: \`$REVISION\`"
+            printf '%s\n' "- Validation status: \`$JOB_STATUS\`"
             echo "- Scope: static HTML, local links/assets, fixture markers, reduced-motion CSS, documentation index, JavaScript syntax, complete Pages artifact staging."
             echo "- Not covered: raWWar runtime behavior, live data integration, story canon, Pages deployment."
           } >> "$GITHUB_STEP_SUMMARY"
