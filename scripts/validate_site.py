@@ -334,7 +334,7 @@ def main():
     else:
         try:
             declaration = json.loads(experience_json.read_text(encoding="utf-8"))
-            valid_claim_classes = {"implemented", "verified", "illustrative", "planned", "fictional framing"}
+            valid_claim_classes = {"implemented", "verified", "illustrative", "planned", "fictional framing", "source-attributed; passage-level historical review pending"}
             if "2D ray-cast" not in declaration.get("interactionMode", {}).get("fieldExhibit", ""):
                 ERRORS.append("Pages declaration must disclose the current 2D ray-cast field-exhibit limitation")
             if not any("not a spatial 3D runtime" in claim.get("claim", "") for claim in declaration.get("proof", [])):
