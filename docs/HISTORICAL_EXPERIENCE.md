@@ -62,4 +62,4 @@ SingularitySoldiers owns the historical presentation, source notes, soldier-focu
 - Mobile/desktop controls, reduced motion, keyboard access, and skip path verified.
 - Local fixture/reconstruction labels visible in the experience.
 - Build, link validation, JavaScript syntax, and artifact staging actually executed.
-- No Pages deployment until the user explicitly approves it.
+- The repository owner has explicitly authorized a first Pages deployment once CI, browser/accessibility, historical-source, and StoryBuilder readiness gates are satisfied. No deployment has yet occurred.
