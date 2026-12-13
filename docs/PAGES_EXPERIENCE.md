@@ -1,7 +1,7 @@
 # SingularitySoldiers Pages Experience Declaration
 
-**Status: implemented prototype / StoryBuilder destination registration pending.** The companion [machine-readable declaration draft](../experience.declaration.json) keeps destinationId and sourceRevision explicitly null until registration.  
-**Shared contract:** StoryBuilder's [proposed Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md); acceptance and destination registration remain pending.
+**Status: implemented prototype / StoryBuilder destination ID registered; declaration acceptance and publication readiness pending.** The companion [machine-readable declaration draft](../experience.declaration.json) records the registered destinationId; sourceRevision remains null until StoryBuilder accepts and freezes a reviewed source revision.  
+**Shared contract:** StoryBuilder's [proposed Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md); destination identity is registered; declaration/schema acceptance and canonical route remain pending.
 
 ## Purpose
 
@@ -25,7 +25,7 @@ The opening keeps **Skip / Explore now**, a manual next-beat control, pause/resu
 
 | Shared contract field | SingularitySoldiers implementation |
 |---|---|
-| destinationId | **Pending StoryBuilder assignment.** No stable ID is invented locally. |
+| destinationId | `singularity-soldiers-archive` — assigned and present in StoryBuilder's destination register. |
 | repository | TrentBest/SingularitySoldiers |
 | sourceRevision | To be bound to the exact accepted source SHA when StoryBuilder registers the destination; the current prototype changes on development. |
 | purpose | Soldier-domain consumer/integration archive and historical teaching experience. |
@@ -50,14 +50,14 @@ The historical source list and uncertainty policy live in [Historical Experience
 
 ## Registration blockers
 
-- StoryBuilder has not yet supplied a stable destinationId or accepted the registration record.
+- StoryBuilder has assigned and registered `singularity-soldiers-archive`; declaration/schema acceptance, canonical route, and source-revision freeze remain pending.
 - The exact source revision must be frozen and registered only after the prototype is reviewed.
 - Desktop/mobile browser QA, reduced-motion interaction review, and historical source review remain outstanding. The field exhibit now provides direct-access landmark buttons, source-specific links, and source-level focus restoration when a note closes. Keyboard and screen-reader behavior still require browser acceptance.
 - Exact-head Archive Verification passed on `1e2554ad1075caebc4ea0624233b947a848b75c5` (run [49043490127](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49043490127)): the validator, JavaScript syntax checks, and Pages staging inspection all passed. This does not replace desktop/mobile browser QA or screen-reader review.
 - After the keyboard-focus and StoryBuilder grammar reconciliation, exact-head Archive Verification [49073294144](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49073294144) passed on [37821bd](https://github.com/TrentBest/SingularitySoldiers/commit/37821bdc4c6c225247dca2f65e7a21826efa0bf1); Sith Policy [49073294150](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49073294150) completed with a deviation warning because the branch inventory remains development + main rather than development + master. The checks validate source structure, JS syntax, and Pages staging; they do not replace browser/mobile/screen-reader QA.
 - The subsequent declaration/documentation checkpoint [3dac480](https://github.com/TrentBest/SingularitySoldiers/commit/3dac4808dac1c3c0e722d9bf8a8ea6edb4092441) passed exact-head Archive Verification [49073359388](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49073359388) and Sith Policy [49073359381](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49073359381) completed with the same branch-policy deviation warning.
-- The repository owner has authorized a first Pages deployment once the readiness gates are satisfied. No dispatch or deployment has occurred; browser/accessibility QA, historical source review, and StoryBuilder registration remain open.
+- The repository owner has authorized a first Pages deployment once the readiness gates are satisfied. No dispatch or deployment has occurred; browser/accessibility QA, historical source review, and StoryBuilder declaration acceptance and source-revision freeze remain open.
 
-See [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39) for coordination. The source is on development. The owner has authorized a future Pages deployment after review; no release, deployment, branch mutation, or StoryBuilder registration is claimed.
+See [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39) for coordination. The source is on development. The owner has authorized a future Pages deployment after review; no release, deployment, or branch mutation is claimed. The destination ID is registered, but no canonical route or published destination is claimed.
 
 - The subsequent documentation-only checkpoint [cb88530](https://github.com/TrentBest/SingularitySoldiers/commit/cb8853087452f289c1519a133bba8760ffc2e725) passed exact-head Archive Verification [49073449366](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49073449366). Sith Policy [49073449359](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49073449359) ran successfully but reported the expected development + main branch-set deviation; the permanent target remains development + master.
