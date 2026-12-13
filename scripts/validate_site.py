@@ -262,7 +262,7 @@ def main():
          ("Soldiers Across Time", "Kublai Khan", "Southern Song campaign", "100,000", "largest army ever", "HISTORICAL EXHIBIT", "ILLUSTRATIVE ERA SILHOUETTES", "SKIP / EXPLORE NOW", "PAUSE", 'id="replay"', 'id="pause"', 'class="era-figure ancient"', 'class="era-figure contemporary"', "Assyrian siege infantry", "Roman legionary", "Yuan campaign participant", "Armored cavalryman", "Infantry at mobilization", "Contemporary field kit"),
          ("const beats", "THRESHOLD", "REVEAL", "DEMONSTRATION", "IDENTITY", "INVITATION", "function show", "function play", "function stop", "function startTimer", "function togglePause", "progress", "medieval", "early-modern", "contemporary")),
         ("imperial-host.html", "imperial-host.css", "imperial-host.js",
-         ("KUBLAI'S YUAN HOST", 'tabindex="0"', "1274–1276", "not a surveyed camp plan", "HISTORICAL EXHIBIT", "FIELD NOTES / DIRECT ACCESS", 'data-site="command"', 'data-site="fleet"', 'data-site="supply"'),
+         ("KUBLAI'S YUAN HOST", 'tabindex="0"', "2D RAY-CAST PROTOTYPE", "1274–1276", "not a surveyed camp plan", "HISTORICAL EXHIBIT", "FIELD NOTES / DIRECT ACCESS", 'data-site="command"', 'data-site="fleet"', 'data-site="supply"'),
          ("function drawCamp", "function move", "function inspectSite", "activeReturnTarget", "target.focus()", 'canvas.addEventListener("keydown"', "sourceUrl", "data-site", "requestAnimationFrame")),
     ):
         page = ROOT / page_name
