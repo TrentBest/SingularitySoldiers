@@ -214,3 +214,10 @@ The companion experience.declaration.json is a machine-readable draft with desti
 - StoryBuilder's roster still cited the older candidate `f68f45d754412eff1e74a267b093ca241196ce9e`; refresh that candidate pointer only after the current repository documentation/metadata commits settle.
 - Archive Verification #356 passed on `94f87a61a34fa58d5c4a977d7d8405d144a1209f`, including static archive/docs, JavaScript syntax, and Pages artifact staging. Sith Policy #354 was still queued at last inspection; no pass is claimed.
 - The destination's readiness remains unverified: spatial 3D/provider integration, desktop/mobile/screen-reader acceptance, historical review, and canonical route publication remain open. No deployment, release, merge, or branch mutation occurred.
+
+### Visualize scene-content contract inspection — 2026-12-13
+
+- Source inspection found Visualize's generic C# `VisualizerSceneSnapshot` / `VisualizerSceneObject` abstraction: stable scene identity, complete increasing revisions, persistent entity identities, layers, visibility, manifestation commands, and observer-specific `VisualizerFrame` creation. `VisualizerSceneSnapshotTests` covers deterministic composition, revision identity, ordering, and filtering.
+- This corrects the earlier broad wording that Visualize lacked a generic scene-content abstraction. The remaining gap for this Pages consumer is narrower: the inspected Soldier Field JavaScript API is a fixed-scene observer-pose contract, and the CityWorld browser adapter consumes a City-specific district schema. Neither inspected path proves a generic browser/WebGPU ingestion seam for Experience-owned scene content.
+- Updated SingularitySoldiers issue #2 and Visualize issue #61 to record the existing C# capability and ask whether it has a supported browser/WebGPU bridge or needs a separate versioned browser input. The consumer will not duplicate the C# abstraction, serialize provider internals, or implement a parallel renderer.
+- The Yuan Host remains a 2D ray-cast prototype until a provider-supported spatial path is established.
