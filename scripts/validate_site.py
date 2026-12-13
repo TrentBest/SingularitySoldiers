@@ -260,7 +260,7 @@ def main():
     for page_name, css_name, js_name, html_markers, js_markers in (
         ("history.html", "history.css", "history.js",
          ("Soldiers Across Time", "Kublai Khan", "Southern Song campaign", "100,000", "largest army ever", "HISTORICAL EXHIBIT", "ILLUSTRATIVE ERA SILHOUETTES", "SKIP / EXPLORE NOW", "PAUSE", 'id="replay"', 'id="pause"', 'class="era-figure ancient"', 'class="era-figure contemporary"', "Assyrian siege infantry", "Roman legionary", "Yuan campaign participant", "Armored cavalryman", "Infantry at mobilization", "Contemporary field kit"),
-         ("const beats", "function show", "function play", "function stop", "function startTimer", "function togglePause", "progress", "medieval", "early-modern", "contemporary")),
+         ("const beats", "THRESHOLD", "REVEAL", "DEMONSTRATION", "IDENTITY", "INVITATION", "function show", "function play", "function stop", "function startTimer", "function togglePause", "progress", "medieval", "early-modern", "contemporary")),
         ("imperial-host.html", "imperial-host.css", "imperial-host.js",
          ("KUBLAI'S YUAN HOST", 'tabindex="0"', "1274–1276", "not a surveyed camp plan", "HISTORICAL EXHIBIT", "FIELD NOTES / DIRECT ACCESS", 'data-site="command"', 'data-site="fleet"', 'data-site="supply"'),
          ("function drawCamp", "function move", "function inspectSite", "activeReturnTarget", "target.focus()", 'canvas.addEventListener("keydown"', "sourceUrl", "data-site", "requestAnimationFrame")),
@@ -335,6 +335,10 @@ def main():
         try:
             declaration = json.loads(experience_json.read_text(encoding="utf-8"))
             valid_claim_classes = {"implemented", "verified", "illustrative", "planned", "fictional framing"}
+            if "2D ray-cast" not in declaration.get("interactionMode", {}).get("fieldExhibit", ""):
+                ERRORS.append("Pages declaration must disclose the current 2D ray-cast field-exhibit limitation")
+            if not any("not a spatial 3D runtime" in claim.get("claim", "") for claim in declaration.get("proof", [])):
+                ERRORS.append("Pages declaration must distinguish the current canvas prototype from the spatial 3D target")
             if declaration.get("registrationStatus") == "pending" and (declaration.get("destinationId") is not None or declaration.get("sourceRevision") is not None):
                 ERRORS.append("unregistered Pages declaration must not invent destinationId or sourceRevision")
             if not declaration.get("repository") or not declaration.get("purpose") or not isinstance(declaration.get("beats"), list):
