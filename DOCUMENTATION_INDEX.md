@@ -16,6 +16,7 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 10. [SURPS Reader integration preview](sourcebooks.html) — how this application will consume authoritative SURPS material.
 11. [SURPS ownership and consumer handoff](docs/SURPS_SOURCEBOOKS.md) — repository boundaries and the open sourcebook contract.
 12. [Domain model](docs/DOMAIN.md) — the concepts a complete soldier record must represent.
+13. [Yuan Host semantic scene model](docs/YUAN_HOST_SCENE_MODEL.md) — source-attributed scene meaning, evidence boundaries, and the unimplemented spatial/provider seam.
 
 ## Understand the system
 
