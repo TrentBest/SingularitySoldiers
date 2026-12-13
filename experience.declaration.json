@@ -98,7 +98,7 @@
       "Escape to pause or close an open information panel",
       "on-screen touch controls",
       "persistent keyboard-focusable Field Notes buttons for direct inspection of command, fleet, and supply landmarks",
-      "Escape closes an open field note and returns keyboard focus to its originating Field Notes button"
+      "Escape closes an open field note and restores keyboard focus to its originating Field Notes button"
     ]
   },
   "audio": {
@@ -128,7 +128,7 @@
     "StoryBuilder has not assigned or confirmed a stable destinationId.",
     "sourceRevision must be frozen to the exact accepted source SHA after review.",
     "Desktop/mobile browser QA and historical source review remain outstanding.",
-    "GitHub Actions has not assigned a hosted runner, so repository CI and Pages artifact inspection remain unverified.",
-    "No Pages deployment has been authorized or performed."
+    "GitHub Actions runner assignment is now working; the exact-head validator has identified source/documentation mismatches that must be corrected before Pages artifact inspection.",
+    "The repository owner has authorized a first Pages deployment after CI, browser/accessibility, historical-source, and StoryBuilder readiness gates pass; no deployment has yet occurred."
   ]
 }
