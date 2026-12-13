@@ -206,3 +206,11 @@ The companion experience.declaration.json is a machine-readable draft with desti
 - Archive Verification run 49075207622 and Sith Policy run 49075207628 for revision `f98766a` were still queued when last inspected. The subsequent source-model and declaration commits require fresh exact-head validation; do not infer a pass from the earlier queued runs.
 - Visualize #61 and StoryBuilder #39 still have no maintainer response in the fetched discussions. No provider contract, destination ID, or canonical route has been assigned.
 - No Pages deployment, release, merge, or branch mutation occurred.
+
+### StoryBuilder destination identity registered — 2026-12-13
+
+- StoryBuilder `development` destination register and repository experience roster now contain `singularity-soldiers-archive` for TrentBest/SingularitySoldiers. The canonical route is explicitly null and readiness is unverified.
+- Synced `experience.declaration.json` and `docs/PAGES_EXPERIENCE.md`: destination identity is registered; declaration/schema acceptance is still pending; `sourceRevision` remains null until a reviewed revision is accepted and frozen.
+- StoryBuilder's roster still cited the older candidate `f68f45d754412eff1e74a267b093ca241196ce9e`; refresh that candidate pointer only after the current repository documentation/metadata commits settle.
+- Archive Verification #356 passed on `94f87a61a34fa58d5c4a977d7d8405d144a1209f`, including static archive/docs, JavaScript syntax, and Pages artifact staging. Sith Policy #354 was still queued at last inspection; no pass is claimed.
+- The destination's readiness remains unverified: spatial 3D/provider integration, desktop/mobile/screen-reader acceptance, historical review, and canonical route publication remain open. No deployment, release, merge, or branch mutation occurred.
