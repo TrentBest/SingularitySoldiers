@@ -44,7 +44,7 @@ jobs:
           {
             echo "## Sith Policy: $status"
             echo
-            printf '%s\n' '- Required refs: `development`, `master'
+            printf '%s\n' '- Required refs: `development`, `master`'
             printf '%s\n' "- Default branch: \`$DEFAULT_BRANCH\`"
             echo "- Observed branches:"
             for branch in "${branches[@]}"; do printf '  - `%s`\n' "$branch"; done
