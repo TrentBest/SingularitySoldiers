@@ -135,6 +135,7 @@
     "Desktop/mobile browser QA and historical source review remain outstanding.",
     "Exact-head Archive Verification passed the validator, JavaScript syntax checks, and Pages staging inspection on revision 1e2554ad1075caebc4ea0624233b947a848b75c5; browser/accessibility acceptance remains outstanding.",
     "The repository owner has authorized a first Pages deployment after CI, browser/accessibility, historical-source, and StoryBuilder readiness gates pass; no deployment has yet occurred.",
-    "The current Yuan Host is a 2D ray-cast pseudo-3D prototype; StoryBuilder's proposed spatial 3D baseline remains unimplemented and must not be represented as complete."
+    "The current Yuan Host is a 2D ray-cast pseudo-3D prototype; StoryBuilder's proposed spatial 3D baseline remains unimplemented and must not be represented as complete.",
+    "Exact-head Archive Verification 49073294144 and Sith Policy 49073294150 passed on source revision 37821bdc4c6c225247dca2f65e7a21826efa0bf1; browser/mobile/screen-reader acceptance remains outstanding."
   ]
 }
