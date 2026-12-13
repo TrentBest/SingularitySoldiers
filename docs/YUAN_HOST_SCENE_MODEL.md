@@ -18,19 +18,19 @@ The exhibit's first window is the opening phase of Kublai Khan's Southern Song c
 
 The 100,000 figure is a source-attributed campaign levy. It is not an empire-wide census, a count of troops at a particular camp or battle, a measured formation, or evidence for an unqualified “largest army ever” claim. The exhibit must not turn this number into a visible crowd count.
 
-The current source notes also describe riverine military power, Korean and Jurchen shipbuilding expertise, and a multi-ethnic campaign force that included Mongol, Uighur, Chinese, Korean, and other participants. These are research leads for the scene, not permission to invent individual biographies, exact unit strengths, camp coordinates, vessel specifications, or formation layouts. Historical source review remains a release gate.
+Atwood's Song dynasty entry (2004, printed p. 511) directly attributes the March 1274 offensive of 100,000 men to Qubilai, names Bayan Chingsang as commander, records Aju's intelligence report, identifies Uighur general Ariq-Qaya, and states that the Yuan navy was built by Korean and Jurchen shipwrights. This supports a specific, source-attributed picture of a composite imperial campaign system; it does not establish the full ethnic roster or relative strength of every contingent. Atwood's Korea entry (printed p. 320) separately says Korean shipwrights largely built the Yuan navy. The exact passage has now been checked against the digitized reference. The broader institutional context in Yiming Ha's 2024 dissertation remains a research source, but it is not used as the direct citation for those shipbuilding or command claims. Do not infer individual biographies, exact unit strengths, camp coordinates, vessel specifications, or formation layouts.
 
 ## Semantic elements
 
 | Stable local key | Visitor meaning | Evidence class | Source / limitation |
 |---|---|---|---|
 | `campaign-window` | The opening phase of the Yuan Southern Song campaign, 1274–1276; conquest completed in 1279 | Source-attributed historical context | Historical Experience brief; retain the distinction between campaign phase and completion date |
-| `command-and-coordination` | Command attributed in the current research notes to Bayan Chingsang and Aju; command is a coordination relationship, not a documented pavilion floor plan | Source-attributed historical context; source review pending | Yiming Ha (2024), as cited in Historical Experience; do not invent command-room geometry or undocumented conversations |
-| `mixed-contingents` | A multi-ethnic imperial campaign system rather than a uniform ethnic formation | Source-attributed historical context; source review pending | Yiming Ha (2024), as cited in Historical Experience; do not imply equal numbers, a single standardized uniform, or a complete roster |
-| `riverine-mobility` | River transport and naval capability were part of the campaign system | Source-attributed historical context; source review pending | Yiming Ha (2024), as cited in Historical Experience; no named vessel or exact fleet count is established here |
-| `shipbuilding-specialists` | Korean and Jurchen specialists contributed to Yuan naval construction | Source-attributed historical context; source review pending | Yiming Ha (2024), as cited in Historical Experience; do not invent individual shipwright identities or exact workshop locations |
+| `command-and-coordination` | Qubilai appointed Bayan Chingsang commander after Aju reported weakened Song defenses; Uighur general Ariq-Qaya operated in the campaign | Source-attributed historical context; Atwood passage reviewed | Atwood (2004), “Song dynasty,” printed p. 511; do not invent command-room geometry or undocumented conversations |
+| `mixed-contingents` | The source describes Mongol Yuan forces, an Uighur general, and Korean and Jurchen shipwrights supporting the navy; this demonstrates multiple communities and roles, not a complete force roster | Source-attributed historical context; Atwood passage reviewed | Atwood (2004), “Song dynasty,” printed p. 511; do not imply equal numbers, a single standardized uniform, or a complete roster |
+| `riverine-mobility` | The Yuan navy operated on the Yangtze and fought Song flotillas during the campaign | Source-attributed historical context; Atwood passage reviewed | Atwood (2004), “Song dynasty,” printed p. 511; no named vessel design or dimensions are established here |
+| `shipbuilding-specialists` | Korean and Jurchen shipwrights built the Yuan navy used in the Song conquest | Source-attributed historical context; Atwood passage reviewed | Atwood (2004), “Song dynasty,” printed p. 511; “Korea and the Mongol Empire,” printed p. 320; do not invent individual shipwright identities or exact workshop locations |
 | `campaign-sustainment` | Food, equipment, repair, transport, siege expertise, intelligence, and coordination across land and water are essential dimensions of a large campaign | Interpretive synthesis | Explain as campaign-system requirements; do not present a specific depot layout, supply rate, or siege-engine inventory as established |
-| `1274-levy-reference` | Atwood's reported 100,000-man levy in 1274 | Source-attributed numerical claim | Atwood (2004), as cited in Historical Experience; display with date, attribution, and campaign scope; never encode as geometry or a headcount |
+| `1274-levy-reference` | Atwood reports Qubilai's March 1274 offensive with 100,000 men | Source-attributed numerical claim; exact passage reviewed | Atwood (2004), “Song dynasty,” printed p. 511; display with date, attribution, and campaign scope; never encode as geometry or a headcount |
 
 The local keys above are identifiers for this document's semantic topics only. They are not operational IDs, StoryBuilder destination IDs, raWWar event IDs, or provider scene IDs.
 
@@ -69,9 +69,9 @@ Renderer owns representation policy; Visualize owns visualization execution and 
 
 | Concern | Current state |
 |---|---|
-| Historical semantic topics and evidence boundaries | Documented here; source review still required |
+| Historical semantic topics and evidence boundaries | Documented here; Atwood's key Song-conquest passage reviewed; broader source criticism and other claims remain open |
 | Current three landmark explanations | Implemented in the 2D ray-cast prototype |
-| Source-to-landmark traceability | Source URLs are present in the prototype; formal claim-level review remains open |
+| Source-to-landmark traceability | Command, levy, and shipbuilding claims linked to Atwood pp. 320/511; claim-level review of broader context remains open |
 | Spatial geometry and placement | Not designed; no coordinates asserted |
 | Generic provider scene-content submission | Not available in the inspected Visualize observer API |
 | Observer pose/projection contract | Available for the fixed Soldier Field scene only |
@@ -84,6 +84,6 @@ Renderer owns representation policy; Visualize owns visualization execution and 
 Use the source list and claim-scoping rules in [Historical Experience](HISTORICAL_EXPERIENCE.md) as the bibliography of record:
 
 - Yiming Ha, *Taming the Army: Military Mobilization, Empire-building, and the Mongol Transformation of China, 1264–1644 CE* (UCLA PhD dissertation, 2024).
-- Christopher P. Atwood, *Encyclopedia of Mongolia and the Mongol Empire* (2004), Qubilai and Song conquest entries.
+- Christopher P. Atwood, *Encyclopedia of Mongolia and the Mongol Empire* (2004), “Song dynasty,” printed p. 511, and “Korea and the Mongol Empire,” printed p. 320. The exact Song-conquest passage has been checked; see [digitized reference](https://turkistanilibrary.com/sites/default/files/encyclopedia_of_mongolia_and_the_mongol.pdf).
 
 These references are research starting points. Before publication, review the relevant passages and record the exact claim-to-source support in the historical research notes.
