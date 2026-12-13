@@ -49,7 +49,7 @@ The historical source list and uncertainty policy live in [Historical Experience
 - StoryBuilder has not yet supplied a stable destinationId or accepted the registration record.
 - The exact source revision must be frozen and registered only after the prototype is reviewed.
 - Desktop/mobile browser QA, reduced-motion interaction review, and historical source review remain outstanding. The field exhibit now provides direct-access landmark buttons, source-specific links, and source-level focus restoration when a note closes. Keyboard and screen-reader behavior still require browser acceptance.
-- CI has not yet assigned a hosted runner; the failure is before workflow steps and is not a failed validator result.
-- The repository owner has authorized a first Pages deployment once the readiness gates are satisfied. No dispatch or deployment has occurred; CI runner assignment, browser/accessibility QA, historical source review, and StoryBuilder registration remain open.
+- Exact-head Archive Verification passed on `1e2554ad1075caebc4ea0624233b947a848b75c5` (run [49043490127](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49043490127)): the validator, JavaScript syntax checks, and Pages staging inspection all passed. This does not replace desktop/mobile browser QA or screen-reader review.
+- The repository owner has authorized a first Pages deployment once the readiness gates are satisfied. No dispatch or deployment has occurred; browser/accessibility QA, historical source review, and StoryBuilder registration remain open.
 
 See [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39) for coordination. The source is on development. The owner has authorized a future Pages deployment after review; no release, deployment, branch mutation, or StoryBuilder registration is claimed.
