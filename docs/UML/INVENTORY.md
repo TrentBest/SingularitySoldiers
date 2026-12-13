@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Domain model | Required | Human-authored / conceptual | [Domain](../DOMAIN.md); validate vocabulary against raWWar source |
 | Architecture / component boundaries | Required | Human-authored / conceptual | [Architecture](../ARCHITECTURE.md); arrows are intended flow, not API calls |
-| Data model / dossier projection | Required | Planned | Define only after raWWar source contract; current JS records are UI fixtures |
+| Data model / dossier projection | Required | Fixture-backed consumer projection; upstream contract blocked | `assets/archive.js` demonstrates identity, organization, time-bounded relationship edges, readiness, qualifications, equipment, sustainment, behavior, record lineage, and service-event correction links. These remain synthetic UI fixtures; derive the live schema only from raWWar source and tests |
 | Data lineage / provenance | Required | Human-authored target contract | [Record provenance](../RECORD_PROVENANCE.md) |
 | State / lifecycle | Required | Planned | Requires source-backed soldier lifecycle and transition owners |
 | Sequence diagrams | Planned | Not yet applicable | No implemented raWWar-to-archive integration sequence |
@@ -17,7 +17,7 @@
 | Deployment / runtime topology | Not applicable for current slice | Reason recorded | Static site has no server, database, API, or service nodes; Pages topology only after deployment |
 | Per-type class/UML neighborhoods | Not applicable for current slice | Reason recorded | No declared C# types or compiled contracts in this repository |
 | MicroBundle inventory | Not applicable for current slice | Reason recorded | No locally defined or consumed MicroBundles |
-| Requirements / test traceability | Required | Planned | Map domain requirements to fixture tests and future raWWar integration tests |
+| Requirements / test traceability | Required | Partial / human-authored | UC-001 through UC-003 trace dossier inspection, StoryBuilder handoff, and service-event provenance; validator checks fixture structure and required rendering markers. Add executable interaction tests and future raWWar adapter tests when a source contract exists |
 | Decision / constraint records | Required | Human-authored | Ownership, evidence, and canon constraints are recorded in architecture/provenance docs |
 
 ## Provenance and regeneration

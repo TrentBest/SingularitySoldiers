@@ -7,6 +7,15 @@ const personnel = [
     id: "FIX-001", initials: "SV", name: "Sera Venn", callsign: "LANTERN", grade: "Field Specialist", role: "Reconnaissance / observation", category: "field", status: "ON ASSIGNMENT", readiness: "CONDITIONAL", serviceIndex: "04.2",
     organization: { faction: "Illustrative Coalition", subFaction: "Frontier Service", organization: "Expeditionary Group", facility: "Survey Station 04", unit: "4th Survey Company" },
     assignment: { title: "Forward survey element", period: "Fixture period T+031", reportsTo: "Example Survey Section Lead" },
+    relationships: [
+      { type: "reports-to", target: "Example Survey Section Lead", effectivePeriod: "T+024–T+031", status: "illustrative" },
+      { type: "temporary-attachment", target: "River Survey Cell", effectivePeriod: "T+028–T+031", status: "illustrative" }
+    ],
+    recordLineage: { sourceSystem: "SingularitySoldiers local fixture", sourceRecord: "FIX-001", sourceRef: "assets/archive.js#FIX-001", observedAt: "Fixture snapshot T+031", evidenceClass: "fixture", authority: "not operational" },
+    serviceEvidence: [
+      { id: "EVT-FIX-001", when: "T+014", type: "training activity", status: "illustrative", source: "Synthetic exercise log", summary: "Observation exercise used to demonstrate qualification evidence.", supersedes: null },
+      { id: "EVT-FIX-002", when: "T+031", type: "readiness review", status: "illustrative", source: "Synthetic personnel fixture", summary: "Readiness assessment recorded as conditional for this example.", supersedes: null }
+    ],
     authority: { permissions: ["Field observation", "Route reporting", "Emergency first response"], constraints: ["No independent tasking", "Report through assigned command chain"] },
     qualifications: [
       { name: "Field observation", evidence: "Example exercise record", status: "Illustrative" },
@@ -27,6 +36,15 @@ const personnel = [
     id: "FIX-002", initials: "OV", name: "Orin Vale", callsign: "ANVIL", grade: "Technical Specialist", role: "Field engineering / recovery", category: "field", status: "STANDBY", readiness: "LIMITED", serviceIndex: "06.8",
     organization: { faction: "Illustrative Coalition", subFaction: "Frontier Service", organization: "Expeditionary Group", facility: "Survey Station 04", unit: "4th Survey Company" },
     assignment: { title: "Mobility and recovery section", period: "Fixture period T+044", reportsTo: "Example Engineering Section Lead" },
+    relationships: [
+      { type: "reports-to", target: "Example Engineering Section Lead", effectivePeriod: "T+038–T+044", status: "illustrative" },
+      { type: "temporary-attachment", target: "Recovery Works Group", effectivePeriod: "T+040–T+044", status: "illustrative" }
+    ],
+    recordLineage: { sourceSystem: "SingularitySoldiers local fixture", sourceRecord: "FIX-002", sourceRef: "assets/archive.js#FIX-002", observedAt: "Fixture snapshot T+044", evidenceClass: "fixture", authority: "not operational" },
+    serviceEvidence: [
+      { id: "EVT-FIX-003", when: "T+020", type: "equipment inspection", status: "superseded", source: "Synthetic maintenance exercise", summary: "Earlier inspection state retained for audit in this example.", supersedes: null },
+      { id: "EVT-FIX-004", when: "T+044", type: "maintenance review", status: "illustrative", source: "Synthetic personnel fixture", summary: "Later review records an open inspection hold and limited readiness.", supersedes: "EVT-FIX-003" }
+    ],
     authority: { permissions: ["Infrastructure assessment", "Equipment inspection", "Recovery coordination"], constraints: ["Worksite safety clearance required", "No reassignment without command approval"] },
     qualifications: [
       { name: "Engineering fundamentals", evidence: "Example training record", status: "Illustrative" },
@@ -47,6 +65,15 @@ const personnel = [
     id: "FIX-003", initials: "NR", name: "Niko Rell", callsign: "MENDER", grade: "Medical Specialist", role: "Medical support / recovery", category: "support", status: "AVAILABLE", readiness: "READY · FIXTURE", serviceIndex: "08.1",
     organization: { faction: "Illustrative Coalition", subFaction: "Frontier Service", organization: "Support Command", facility: "Mobile Support Hub", unit: "2nd Support Detachment" },
     assignment: { title: "Mobile support element", period: "Fixture period T+052", reportsTo: "Example Support Detachment Lead" },
+    relationships: [
+      { type: "reports-to", target: "Example Support Detachment Lead", effectivePeriod: "T+046–T+052", status: "illustrative" },
+      { type: "supports", target: "4th Survey Company", effectivePeriod: "T+049–T+052", status: "illustrative" }
+    ],
+    recordLineage: { sourceSystem: "SingularitySoldiers local fixture", sourceRecord: "FIX-003", sourceRef: "assets/archive.js#FIX-003", observedAt: "Fixture snapshot T+052", evidenceClass: "fixture", authority: "not operational" },
+    serviceEvidence: [
+      { id: "EVT-FIX-005", when: "T+018", type: "care coordination exercise", status: "illustrative", source: "Synthetic exercise log", summary: "Example activity demonstrates service context without recording a real care event.", supersedes: null },
+      { id: "EVT-FIX-006", when: "T+052", type: "readiness review", status: "illustrative", source: "Synthetic personnel fixture", summary: "Synthetic readiness assessment; not a real certification or medical record.", supersedes: null }
+    ],
     authority: { permissions: ["Field care coordination", "Evacuation coordination", "Care documentation"], constraints: ["Operate within assigned medical scope", "Escalate beyond-scope cases through medical authority"] },
     qualifications: [
       { name: "Medical support basics", evidence: "Example training record", status: "Illustrative" },
@@ -132,6 +159,14 @@ function renderDossier(person) {
         <div class="dossier-stat"><span>SERVICE INDEX</span><b>${escapeHtml(person.serviceIndex)}</b></div>
       </div>
       <div class="dossier-section"><h4>ORGANIZATIONAL CHAIN</h4><p class="dossier-sub">${escapeHtml(org.faction)} → ${escapeHtml(org.subFaction)} → ${escapeHtml(org.organization)} → ${escapeHtml(org.facility)} → ${escapeHtml(org.unit)}</p></div>
+      <div class="dossier-section"><h4>RELATIONSHIP EDGES · TIME-BOUNDED</h4><div class="evidence-list">${person.relationships.map(edge => '<div class="evidence-row"><span><b>' + escapeHtml(edge.type) + ' → ' + escapeHtml(edge.target) + '</b><small>Effective period: ' + escapeHtml(edge.effectivePeriod) + '</small></span><em>' + escapeHtml(edge.status) + '</em></div>').join("")}</div><p class="detail-note">Relationship edges are separate from the illustrative organizational hierarchy; temporary attachments and support links do not rewrite unit membership.</p></div>
+      <div class="dossier-section"><h4>RECORD LINEAGE</h4><div class="detail-grid">
+        <div class="detail-row"><span class="detail-key">Source</span><span class="detail-value">${escapeHtml(person.recordLineage.sourceSystem)}</span></div>
+        <div class="detail-row"><span class="detail-key">Record</span><span class="detail-value">${escapeHtml(person.recordLineage.sourceRecord)}</span></div>
+        <div class="detail-row"><span class="detail-key">Reference</span><span class="detail-value">${escapeHtml(person.recordLineage.sourceRef)}</span></div>
+        <div class="detail-row"><span class="detail-key">Observed</span><span class="detail-value">${escapeHtml(person.recordLineage.observedAt)}</span></div>
+        <div class="detail-row"><span class="detail-key">Evidence</span><span class="detail-value">${escapeHtml(person.recordLineage.evidenceClass)} · ${escapeHtml(person.recordLineage.authority)}</span></div>
+      </div><p class="detail-note">This local lineage envelope describes a synthetic fixture only. It is not an upstream raWWar source identity, revision, or runtime observation.</p></div>
       <div class="dossier-section"><h4>ASSIGNMENT & AUTHORITY</h4><div class="detail-grid">
         <div class="detail-row"><span class="detail-key">Assignment</span><span class="detail-value">${escapeHtml(person.assignment.title)}</span></div>
         <div class="detail-row"><span class="detail-key">Period</span><span class="detail-value">${escapeHtml(person.assignment.period)}</span></div>
@@ -151,6 +186,7 @@ function renderDossier(person) {
         <div class="detail-row"><span class="detail-key">Intent</span><span class="detail-value">${escapeHtml(person.behavior.intent)}</span></div>
         <div class="detail-row"><span class="detail-key">Context</span><span class="detail-value">${escapeHtml(person.behavior.context)}</span></div>
       </div></div>
+      <div class="dossier-section"><h4>SERVICE EVENT EVIDENCE</h4><div class="evidence-list">${person.serviceEvidence.map(item => '<div class="evidence-row"><span><b>' + escapeHtml(item.id) + ' · ' + escapeHtml(item.type) + '</b><small>' + escapeHtml(item.when) + ' — ' + escapeHtml(item.summary) + ' Source: ' + escapeHtml(item.source) + (item.supersedes ? ' · Supersedes: ' + escapeHtml(item.supersedes) : '') + '</small></span><em>' + escapeHtml(item.status) + '</em></div>').join("")}</div><p class="detail-note">Superseded fixture assertions remain visible for audit; this demonstrates correction lineage, not an operational event store.</p></div>
       <div class="dossier-section"><h4>SERVICE RECORD · ILLUSTRATIVE EVENTS</h4><div class="timeline">${person.timeline.map(item => `<div class="timeline-item"><time>${escapeHtml(item[0])}</time><div><strong>${escapeHtml(item[1])}</strong><small>${escapeHtml(item[2])}</small></div></div>`).join("")}</div></div>
     </div>`;
 }

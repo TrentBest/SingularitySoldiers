@@ -86,7 +86,7 @@ def main():
         ERRORS.append("assets/archive.js is missing")
     else:
         js = js_path.read_text(encoding="utf-8")
-        for marker in ("FIX-001", "FIX-002", "FIX-003", "SYNTHETIC FIXTURE", "authority:", "readinessDetail:", "sustainment:", "behavior:", "organization:", "qualifications:", "timeline:"):
+        for marker in ("FIX-001", "FIX-002", "FIX-003", "SYNTHETIC FIXTURE", "authority:", "readinessDetail:", "sustainment:", "behavior:", "organization:", "qualifications:", "timeline:", "relationships:", "recordLineage:", "serviceEvidence:", "RELATIONSHIP EDGES", "RECORD LINEAGE", "SERVICE EVENT EVIDENCE", "supersedes:"):
             if marker not in js:
                 ERRORS.append(f"fixture data/label missing marker: {marker}")
 

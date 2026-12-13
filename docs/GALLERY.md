@@ -18,11 +18,11 @@ The three terminals introduce identity and belonging; capability, authorization,
 
 **Status: fixture-driven initial implementation.**
 
-The searchable archive presents synthetic soldier dossiers. It demonstrates identity, organizational chain, assignment, authority/permissions, qualification evidence, readiness dimensions, equipment condition, sustainment, behavior snapshot, and service timeline. Search and category filters keep the selected dossier synchronized with the visible result set; an empty result set clears the dossier rather than leaving a hidden person displayed.
+The searchable archive presents synthetic soldier dossiers. It demonstrates identity, organizational chain, assignment, authority/permissions, qualification evidence, readiness dimensions, equipment condition, sustainment, behavior snapshot, and service timeline. Dossiers also expose explicit time-bounded relationship edges (separate from hierarchy), a fixture-level record-lineage envelope, and service-event evidence with stable fixture IDs, source labels, status, and a supersession example. Search and category filters keep the selected dossier synchronized with the visible result set; an empty result set clears the dossier rather than leaving a hidden person displayed.
 
-**It proves:** the static interface can organize and explain a soldier-domain record.
+**It proves:** the static interface can organize and explain a soldier-domain consumer projection, including relationship edges, fixture provenance, and correction lineage.
 
-**It does not prove:** raWWar implements these fields, the records exist in a simulation, or the UI is connected to live data.
+**It does not prove:** raWWar implements these fields, the records exist in a simulation, the fixture envelope is an upstream schema, or the UI is connected to live data.
 
 ## Exhibit 03 — Organizational chain
 

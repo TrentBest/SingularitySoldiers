@@ -21,6 +21,12 @@ A future record projection should carry source system and record ID, schema/cont
 
 Do not invent a source ID, timestamp, version, or checksum. If the source does not provide a field, mark it unknown or omit it.
 
+## Consumer fixture demonstration
+
+The current personnel archive demonstrates a local lineage envelope containing a fixture source label, fixture record ID, local source reference, observation label, evidence class, and explicit non-operational authority. It also demonstrates typed relationship edges with effective periods and service-event evidence with stable fixture IDs, source labels, status, and optional supersession references. These values are authored synthetic examples in `assets/archive.js`; they are not raWWar identifiers, a published interchange schema, or proof of live ingestion.
+
+The fixture set intentionally retains an earlier Orin Vale maintenance assertion and shows a later review superseding it. The earlier assertion remains visible so the consumer can teach auditability without silently rewriting history.
+
 ## Event corrections
 
 Operational history should not be silently rewritten by the archive. If an event is corrected, preserve the source's correction relationship and show the latest authoritative view while allowing the earlier assertion to be audited. If an event is disputed, distinguish the dispute from the source record.

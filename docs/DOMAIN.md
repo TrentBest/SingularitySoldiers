@@ -29,7 +29,7 @@ Initial organizing model:
 
 `Faction → Sub-faction → Organization → Facility / Unit → Individual`
 
-This is a conceptual hierarchy to validate against raWWar's source and domain language. Temporary attachments, cross-unit task assignments, and command relationships may not fit a single parent-child tree. Represent those as explicit relationships rather than forcing every relationship into the hierarchy.
+This is a conceptual hierarchy to validate against raWWar's source and domain language. Temporary attachments, cross-unit task assignments, support relationships, and command relationships may not fit a single parent-child tree. Represent those as explicit, typed, time-bounded relationship edges rather than forcing every relationship into the hierarchy. The current dossier fixtures demonstrate this distinction; they do not define an upstream raWWar schema.
 
 ## Capability is earned evidence
 
@@ -51,7 +51,7 @@ FSM_API may provide state-machine primitives where raWWar adopts them. Gestures 
 
 ## Service and memory
 
-A soldier's history should be event-based and append-oriented where possible. Corrections preserve the prior assertion and record why it was superseded. A record may have multiple views: official record, personal recollection, unit history, and later cultural interpretation. Those views must point to their sources and must not overwrite one another.
+A soldier's history should be event-based and append-oriented where possible. Corrections preserve the prior assertion and record why it was superseded. Event identity, event time, source record, evidence class, status, and any supersession link should remain inspectable. A record may have multiple views: official record, personal recollection, unit history, and later cultural interpretation. Those views must point to their sources and must not overwrite one another. A consumer projection must distinguish an event from an interpretation of that event, and retain prior assertions when a correction arrives.
 
 ## Minimum useful soldier record
 
