@@ -324,7 +324,7 @@ def main():
         ERRORS.append("docs/PAGES_EXPERIENCE.md is missing")
     else:
         declaration = pages_experience.read_text(encoding="utf-8").lower()
-        for marker in ("destinationid", "arrival", "purpose", "composition", "proof", "handoff", "reduced-motion", "skip / explore now", "storybuilder"):
+        for marker in ("destinationid", "threshold", "reveal", "demonstration", "identity", "invitation", "reduced-motion", "skip / explore now", "storybuilder"):
             if marker not in declaration:
                 ERRORS.append(f"Pages experience declaration is missing marker: {marker}")
 
