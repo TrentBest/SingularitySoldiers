@@ -65,8 +65,8 @@
     },
     {
       "claim": "Atwood's reference entry reports that Qubilai levied 100,000 men in 1274 for the Southern Song conquest, which was completed in 1279.",
-      "classification": "source-attributed; passage-level historical review pending",
-      "evidence": "Christopher P. Atwood, Encyclopedia of Mongolia and the Mongol Empire (2004), Qubilai/Song conquest entries; docs/HISTORICAL_EXPERIENCE.md and docs/YUAN_HOST_SCENE_MODEL.md. Scope is documented; exact passage verification remains a publication gate."
+      "classification": "verified",
+      "evidence": "Christopher P. Atwood, Encyclopedia of Mongolia and the Mongol Empire (2004), “Song dynasty,” printed p. 511; exact passage checked in https://turkistanilibrary.com/sites/default/files/encyclopedia_of_mongolia_and_the_mongol.pdf. The source reports Qubilai's March 1274 offensive with 100,000 men, names Bayan Chingsang as commander, records Aju's report, identifies Uighur general Ariq-Qaya, and says the Yuan navy was built by Korean and Jurchen shipwrights. This verifies what the reference says, not an independent modern census of field strength."
     },
     {
       "claim": "The visible camp layout, vessel, and distant formation massing are schematic artistic reconstructions, not a surveyed camp or a headcount.",
@@ -87,6 +87,11 @@
       "claim": "The Yuan Host semantic content model separates source-attributed historical meaning from unimplemented spatial geometry and provider-specific scene payloads.",
       "classification": "implemented",
       "evidence": "docs/YUAN_HOST_SCENE_MODEL.md"
+    },
+    {
+      "claim": "The Yuan Host command and river-fleet field notes link their specific historical claims to Atwood's reviewed Song dynasty passage.",
+      "classification": "verified",
+      "evidence": "assets/imperial-host.js; docs/HISTORICAL_EXPERIENCE.md; docs/YUAN_HOST_SCENE_MODEL.md; Atwood (2004), printed p. 511."
     }
   ],
   "interactionMode": {
