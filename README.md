@@ -73,7 +73,7 @@ The visitor journey now begins with [Soldiers Across Time](history.html), a skip
 
 The initial exhibit uses clearly labeled fictional fixtures to demonstrate the shape of the experience. It will not present fabricated records as live raWWar data.
 
-The historical cinematic, Yuan Host field reconstruction, first-person outpost, archive, Barracks lesson, field manual, validation script, and manual-only Pages workflow now live in this repository. The three Yuan Host landmarks can be opened directly through keyboard-focusable Field Notes; closing a note restores focus to its originating control. These are source-level behaviors awaiting browser and assistive-technology review. Exact-head CI remains blocked before workflow steps execute. **Pages deployment has not been run.** The manual workflow is prepared; first verify private-repository Pages eligibility, repository Pages settings, and GitHub Actions runner availability, then deploy only a reviewed revision.
+The historical cinematic, Yuan Host field reconstruction, first-person outpost, archive, Barracks lesson, field manual, validation script, and manual-only Pages workflow now live in this public repository. The three Yuan Host landmarks can be opened directly through keyboard-focusable Field Notes; closing a note restores focus to its originating control. These are source-level behaviors awaiting browser and assistive-technology review. Exact-head CI remains blocked before workflow steps execute. **Pages deployment has not been run.** The owner has authorized the first deployment once the runner, artifact, browser/accessibility, historical-source, and StoryBuilder readiness gates are satisfied; deployment remains manual and review-gated.
 
 ## 🟪 05 — Documentation and evidence
 
@@ -110,7 +110,7 @@ Documentation follows the Workshop's [FSM_COS Documentation Standard](https://gi
 - Live raWWar data integration: not implemented.
 - StoryBuilder continuity: coordination contract documented; no new canon is asserted here.
 - CI / CiAi: repository-local validation, read-only Sith reporting, and CiAi manifest/progress declarations are configured; the reusable CiAi validator and ADP enrollment remain disabled. GitHub Actions jobs are currently failing before any runner steps execute.
-- GitHub Pages: staging workflow prepared and manual-only; not deployed.
+- GitHub Pages: staging workflow prepared and manual-only; owner-authorized for a future reviewed deployment, but not yet dispatched or deployed.
 
 ---
 
