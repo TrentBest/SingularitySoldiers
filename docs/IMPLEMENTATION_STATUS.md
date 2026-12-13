@@ -47,7 +47,7 @@ A workflow file existing is not proof that it passed. A successful site build is
 6. Complete the first proposed StoryBuilder campaign record with two perspectives and a continuity ledger.
 7. Define a source-derived raWWar soldier/event contract before building a live adapter.
 8. Resolve the bootstrap branch exception and register the repo with CiAi ADP.
-9. Verify private-repository Pages eligibility and repository settings before any deployment.
+9. Verify public Pages settings and complete the reviewed-artifact gate before the owner-authorized deployment.
 
 ## Coordination and operational follow-up
 
@@ -72,7 +72,7 @@ A workflow file existing is not proof that it passed. A successful site build is
 - The Pages staging script includes the personnel archive, outpost, barracks, field manual, SURPS reader preview, Systems Atlas, Consumer Guide, Soldiers Across Time, and Kublai's Yuan Host.
 - The Yuan Host field exhibit now offers direct-access keyboard-focusable controls for its three field notes; each note opens its own supporting research source. Structural validator checks the controls and focus styling. This is source-checked only; browser and assistive-technology acceptance remain outstanding. The canonical SURPS sourcebook contract remains tracked in [SURPS issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19).
 - StoryBuilder issue #39 has the cinematic contract mapping and request for a stable destinationId; no StoryBuilder response has been observed. The historical experience declaration explicitly leaves destinationId unassigned rather than inventing one.
-- Repository remains private. Do not change visibility merely to make Pages eligible; confirm account plan and Pages settings first.
+- Historical checkpoint: repository was private at the time of this evidence refresh. It is now public by owner action; confirm Pages settings independently.
 
 The Soldiers Across Time five-beat cinematic, six source-linked soldier case studies, Kublai Yuan Host FPS reconstruction, machine-readable experience declaration draft, first-person outpost, searchable archive, Barracks marching/facing prototype, Systems Atlas, Consumer Guide, and SURPS consumer-reader preview are committed to development. Browser execution and responsive review remain outstanding. No release, deployment, visibility, or branch changes were made.
 
@@ -110,3 +110,13 @@ The companion experience.declaration.json is a machine-readable draft with desti
 - Extended `scripts/validate_site.py` to require direct landing-page links to both `history.html` and `imperial-host.html`; this is a source-level validator assertion and has not yet executed in GitHub Actions.
 - Source commits: [57bb8b7](https://github.com/TrentBest/SingularitySoldiers/commit/57bb8b7e814630bfe15ddf5c89b8c1ca7868db90), [6dc7494](https://github.com/TrentBest/SingularitySoldiers/commit/6dc7494c39b3cb1f73a57a1a4f52a84890967b27), [d3c4698](https://github.com/TrentBest/SingularitySoldiers/commit/d3c469862fc7337e79503caa08bf09359f1ca352).
 - No StoryBuilder destination identity or canonical route was invented; `destinationId` and `sourceRevision` remain null pending StoryBuilder registration. No deployment, release, branch mutation, visibility change, or `master` modification occurred.
+
+
+## 2026-12-12 — Public repository and deployment authorization checkpoint
+
+- The repository is now public. The connected GitHub integration reports repository-level `admin`, `maintain`, `push`, and `pull` permissions on `TrentBest/SingularitySoldiers`. Active work remains on `development`; the observed refs are `development` and `main`. No branch rename, deletion, default-branch change, or promotion was performed.
+- The owner explicitly authorized a first GitHub Pages deployment once the candidate is ready. This is authorization subject to the existing review gates, not evidence that a deployment has occurred. The Pages workflow remains `workflow_dispatch` only; no deployment dispatch has been made.
+- Latest exact-head Archive Verification run [49015835573](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49015835573) and Sith Policy run [49015835566](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49015835566), both on `d59f9114c9ef22d235e00b73077e4122e2f85953`, completed with failure before any steps. Their jobs report `runner_id: 0` and `steps: []`; this is a runner-assignment failure, not a validator or policy-step result.
+- StoryBuilder's current `site/destinations.json` register and `docs/REPOSITORY_EXPERIENCE_ROSTER.md` do not yet contain SingularitySoldiers. StoryBuilder issue [#39](https://github.com/TrentBest/StoryBuilder/issues/39) still contains the destination registration request; no StoryBuilder-authored response, stable `destinationId`, or canonical route has been observed. The local declaration correctly leaves `destinationId` and `sourceRevision` null.
+- The site and its source-level accessibility checks are implemented, but desktop/mobile browser acceptance, screen-reader review, historical source review, exact-head CI, and Pages artifact inspection remain outstanding. No deployment is ready to dispatch until these gates are resolved and the staged public artifact is reviewed.
+- Documentation was reconciled with the new public visibility and deployment authorization. This checkpoint does not claim ADP enrollment, live raWWar/SURPS/StoryBuilder integration, successful CI, or a deployed public route.
