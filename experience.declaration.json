@@ -91,7 +91,12 @@
     {
       "claim": "The Yuan Host command and river-fleet field notes link their specific historical claims to Atwood's reviewed Song dynasty passage.",
       "classification": "verified",
-      "evidence": "assets/imperial-host.js; docs/HISTORICAL_EXPERIENCE.md; docs/YUAN_HOST_SCENE_MODEL.md; Atwood (2004), printed p. 511."
+      "evidence": "assets/imperial-host.js; docs/HISTORICAL_EXPERIENCE.md; docs/YUAN_HOST_SCENE_MODEL.md; Atwood (2004), “Aju,” printed p. 6, and “Song dynasty,” printed p. 511."
+    },
+    {
+      "claim": "The Yuan naval-construction account distinguishes Liu Zheng's initiative from the Korean and Jurchen shipwrights' construction role.",
+      "classification": "verified",
+      "evidence": "docs/HISTORICAL_EXPERIENCE.md; docs/YUAN_HOST_SCENE_MODEL.md; Atwood (2004), “Aju,” printed p. 6; “Song dynasty,” printed p. 511; https://turkistanilibrary.com/sites/default/files/encyclopedia_of_mongolia_and_the_mongol.pdf"
     }
   ],
   "interactionMode": {
