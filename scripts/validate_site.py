@@ -96,7 +96,7 @@ def main():
         ERRORS.append("outpost.html is missing")
     else:
         outpost_text = outpost.read_text(encoding="utf-8")
-        for marker in ('id="world"', 'id="arrival"', "SKIP / EXPLORE NOW", "WASD", "ILLUSTRATIVE FIXTURE", "StoryBuilder"):
+        for marker in ('id="world"', 'tabindex="0"', 'id="arrival"', "SKIP / EXPLORE NOW", "WASD", "ILLUSTRATIVE FIXTURE", "StoryBuilder"):
             if marker not in outpost_text:
                 ERRORS.append(f"first-person outpost is missing marker: {marker}")
         outpost_parser = SiteParser()
@@ -263,7 +263,7 @@ def main():
          ("const beats", "function show", "function play", "function stop", "function startTimer", "function togglePause", "progress", "medieval", "early-modern", "contemporary")),
         ("imperial-host.html", "imperial-host.css", "imperial-host.js",
          ("KUBLAI'S YUAN HOST", "1274–1276", "not a surveyed camp plan", "HISTORICAL EXHIBIT", "FIELD NOTES / DIRECT ACCESS", 'data-site="command"', 'data-site="fleet"', 'data-site="supply"'),
-         ("function drawCamp", "function move", "function inspectSite", "activeSiteId", "sourceUrl", "data-site", "requestAnimationFrame")),
+         ("function drawCamp", "function move", "function inspectSite", "activeReturnTarget", "target.focus()", 'canvas.addEventListener("keydown"', "sourceUrl", "data-site", "requestAnimationFrame")),
     ):
         page = ROOT / page_name
         if not page.is_file():
@@ -306,7 +306,7 @@ def main():
     field_css = ROOT / "assets" / "imperial-host.css"
     if field_css.is_file():
         field_style = field_css.read_text(encoding="utf-8")
-        for marker in (".field-notes", ":focus-visible", "max-height:72vh"):
+        for marker in (".field-notes", ":focus-visible", "canvas:focus-visible", "max-height:72vh"):
             if marker not in field_style:
                 ERRORS.append(f"Imperial Host accessibility styling is missing: {marker}")
 
