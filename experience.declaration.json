@@ -65,13 +65,13 @@
     },
     {
       "claim": "Atwood's reference entry reports that Qubilai levied 100,000 men in 1274 for the Southern Song conquest, which was completed in 1279.",
-      "classification": "verified",
-      "evidence": "Christopher P. Atwood, Encyclopedia of Mongolia and the Mongol Empire (2004), Qubilai/Song conquest entries; docs/HISTORICAL_EXPERIENCE.md"
+      "classification": "source-attributed; passage-level historical review pending",
+      "evidence": "Christopher P. Atwood, Encyclopedia of Mongolia and the Mongol Empire (2004), Qubilai/Song conquest entries; docs/HISTORICAL_EXPERIENCE.md and docs/YUAN_HOST_SCENE_MODEL.md. Scope is documented; exact passage verification remains a publication gate."
     },
     {
       "claim": "The visible camp layout, vessel, and distant formation massing are schematic artistic reconstructions, not a surveyed camp or a headcount.",
       "classification": "illustrative",
-      "evidence": "imperial-host.html; assets/imperial-host.js; docs/HISTORICAL_EXPERIENCE.md"
+      "evidence": "imperial-host.html; assets/imperial-host.js; docs/HISTORICAL_EXPERIENCE.md; docs/YUAN_HOST_SCENE_MODEL.md"
     },
     {
       "claim": "No live raWWar, SURPS, StoryBuilder, Renderer, Visualize, GUI, Physics, Gestures, or CreatorNetwork integration is claimed.",
@@ -82,11 +82,16 @@
       "claim": "The Yuan Host first-person environment is a 2D ray-cast canvas prototype, not a spatial 3D runtime or a Renderer/Visualize integration.",
       "classification": "illustrative",
       "evidence": "imperial-host.html; assets/imperial-host.js; docs/PAGES_EXPERIENCE.md"
+    },
+    {
+      "claim": "The Yuan Host semantic content model separates source-attributed historical meaning from unimplemented spatial geometry and provider-specific scene payloads.",
+      "classification": "implemented",
+      "evidence": "docs/YUAN_HOST_SCENE_MODEL.md"
     }
   ],
   "interactionMode": {
     "archive": "browse-scroll",
-    "fieldExhibit": "first-person 2D ray-cast canvas prototype; spatial 3D target not yet implemented"
+    "fieldExhibit": "first-person 2D ray-cast canvas prototype; exactly three inspectable landmarks; spatial 3D target not yet implemented"
   },
   "controls": {
     "cinematic": [
