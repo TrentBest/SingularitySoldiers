@@ -179,3 +179,11 @@ The companion experience.declaration.json is a machine-readable draft with desti
 - StoryBuilder issue #39 still has no response from a StoryBuilder maintainer in the fetched comment history. No destination ID, canonical route, or accepted source revision has been assigned. The local declaration remains pending.
 - This semantic model is documentation/design groundwork, not a spatial 3D implementation and not a provider integration. The current 2D ray-cast prototype remains the honest visitor fallback.
 - Existing readiness gates remain open: claim-level historical review, desktop/mobile and screen-reader QA, a supported spatial scene-content path, StoryBuilder registration, and manual Pages deployment review. No deployment, release, merge, or branch mutation occurred.
+
+### Yuan Host exhibit/declaration reconciliation — 2026-12-13
+
+- Reconciled `docs/GALLERY.md` with the current `assets/imperial-host.js` implementation: one Yuan Host exhibit entry, exactly three inspectable field-note landmarks (command/mixed contingents, river fleet/shipwrights, and supply/siege/transport), and accurate control/fallback language. Removed the duplicate Exhibit 09 entry that incorrectly described a fourth “mixed command” landmark.
+- Reconciled `experience.declaration.json` with the same three-landmark implementation and the semantic scene model. The 1274 levy remains source-attributed, but its classification now explicitly leaves passage-level historical review pending rather than implying publication-ready verification.
+- The semantic scene model is implemented documentation; spatial geometry, generic provider scene submission, StoryBuilder destination registration, and browser/accessibility acceptance remain unimplemented or pending.
+- Exact-head Archive Verification and Sith Policy both passed on source revision `514d4d23ddc022152bede1b63fe57c987a136190` (runs 49074714034 and 49074714037). These runs precede the current Gallery/declaration documentation edits; the new edits require their own exact-head workflow runs.
+- Branch inventory remains `development` + `main`; Sith Policy is read-only and no branch mutation was performed. No Pages deployment, release, or merge occurred.
