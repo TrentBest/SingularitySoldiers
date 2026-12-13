@@ -139,7 +139,7 @@ def main():
         ERRORS.append("sourcebooks.html is missing")
     else:
         sourcebooks_text = sourcebooks.read_text(encoding="utf-8")
-        for marker in ("NO REGISTERED BOOK FEED IS CONNECTED YET", "APPLICATION CONSUMER", "SURPS", "DISCOVER", "PRESENT", "issue/19"):
+        for marker in ("NO REGISTERED BOOK FEED IS CONNECTED YET", "APPLICATION CONSUMER", "SURPS", "DISCOVER", "PRESENT", "issues/19"):
             if marker not in sourcebooks_text:
                 ERRORS.append(f"SURPS sourcebook page is missing marker: {marker}")
         sourcebooks_parser = SiteParser()
