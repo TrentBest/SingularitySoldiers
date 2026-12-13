@@ -1,6 +1,6 @@
 # Implementation Status and Evidence
 
-Update this ledger whenever source, tests, or deployment state changes. Last evidence refresh: 2026-12-12T07:23:16Z.
+Update this ledger whenever source, tests, or deployment state changes. Last evidence refresh: 2026-12-13 (UTC).
 
 ## Repository revival baseline
 
@@ -27,7 +27,7 @@ Update this ledger whenever source, tests, or deployment state changes. Last evi
 | Training Barracks / marching module | Local browser lesson prototype; real Gestures/VR integration blocked on upstream contract | [Training architecture](TRAINING_BARRACKS.md), [Barracks](../barracks.html), [Gestures issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44); browser review and interaction verification pending |
 | Systems Atlas / Consumer Guide | Visitor-facing ownership map and composition guide implemented; source-checked only | [Systems Atlas](../integration.html), [Consumer Guide](../consumer-guide.html), [maintainer composition guide](CONSUMER_COMPOSITION.md); no live package/API integrations claimed |
 | SURPS consumption | Reader integration preview only; canonical SURPS sourcebook schema/registry/consumer contract not yet verified | [Consumer handoff](SURPS_SOURCEBOOKS.md), [Reader preview](../sourcebooks.html), [SURPS issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19); local manuscript is exploratory input, not a registered book |
-| Automated site validation | Workflow configured; runner assignment blocked | Latest job has runner_id 0, empty runner name, and no steps; this is not evidence that the validator failed. Repository/account Actions settings or runner provisioning remain unresolved |
+| Automated site validation | Exact-head workflow passed | Archive Verification [49043490127](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49043490127) passed HTML/link/assets/docs validation, JavaScript syntax checks, and Pages staging inspection on `1e2554ad1075caebc4ea0624233b947a848b75c5` |
 | CiAi declarations | Implemented; validation pending | [Manifest](../.ciai/repository.json), [progress](../.ciai/progress.json), [integration boundary](CI_AI_INTEGRATION.md); ADP remains null/disabled |
 | GitHub Pages | Not deployed | Manual-only staging/deployment workflow prepared; no dispatch performed |
 
@@ -39,7 +39,7 @@ A workflow file existing is not proof that it passed. A successful site build is
 
 ## Immediate next steps
 
-1. Resolve GitHub Actions runner/startup failure so the validator, JavaScript syntax checks, and Pages artifact inspection actually execute.
+1. Complete desktop/mobile browser QA, screen-reader review, and historical source review against the exact validated revision.
 2. Review Soldiers Across Time and the Imperial Host in desktop/mobile browsers; validate historical claims, movement, collision, touch controls, landmark interaction, and reduced-motion behavior.
 3. Review the outpost and Barracks in desktop and mobile browsers; verify movement, collision, terminal selection, marching cadence, facing calls, keyboard focus, and reduced-motion behavior.
 4. Refine the scene against StoryBuilder's cinematic contract and owner feedback.
@@ -56,12 +56,12 @@ A workflow file existing is not proof that it passed. A successful site build is
 - SURPS sourcebook schema/registry/reader contract: [issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19)
 - Gestures public consumer contract: [issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44)
 - Actions startup / branch-policy exception: [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1)
-- Pages workflow: manual-only; no deployment dispatch has occurred.
+- Pages workflow: manual-only; the owner authorized deployment after readiness gates, but no deployment dispatch has occurred.
 
 ## Latest observed repository state at this checkpoint
 
 - Active branch: development; default branch remains main; observed branch set remains main + development, not the desired development + master. No branch mutation was attempted.
-- Repository visibility remains private.
+- Repository visibility is public by owner action.
 - Latest functional source checkpoint before this ledger refresh: c3f43f4b771ff7095e3321ab9e93cbb11125d3cc on development.
 - Latest inspected Archive Verification run: [run 48460481523](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48460481523), on the source checkpoint above. Raw job 148859291184 reports runner_id 0, an empty runner name, ubuntu-24.04 label, and steps: []. GitHub did not assign a hosted runner; no checkout, Python validator, Node syntax checks, or artifact staging ran.
 - Latest inspected Sith Policy run: [run 48460481378](https://github.com/TrentBest/SingularitySoldiers/actions/runs/48460481378), on the same source checkpoint. Raw job 148859295940 also reports runner_id 0, an empty runner name, ubuntu-24.04 label, and steps: []. No policy step executed. The workflow remains read-only and checks the required development + master branch set.
@@ -118,5 +118,13 @@ The companion experience.declaration.json is a machine-readable draft with desti
 - The owner explicitly authorized a first GitHub Pages deployment once the candidate is ready. This is authorization subject to the existing review gates, not evidence that a deployment has occurred. The Pages workflow remains `workflow_dispatch` only; no deployment dispatch has been made.
 - Latest exact-head Archive Verification run [49015835573](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49015835573) and Sith Policy run [49015835566](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49015835566), both on `d59f9114c9ef22d235e00b73077e4122e2f85953`, completed with failure before any steps. Their jobs report `runner_id: 0` and `steps: []`; this is a runner-assignment failure, not a validator or policy-step result.
 - StoryBuilder's current `site/destinations.json` register and `docs/REPOSITORY_EXPERIENCE_ROSTER.md` do not yet contain SingularitySoldiers. StoryBuilder issue [#39](https://github.com/TrentBest/StoryBuilder/issues/39) still contains the destination registration request; no StoryBuilder-authored response, stable `destinationId`, or canonical route has been observed. The local declaration correctly leaves `destinationId` and `sourceRevision` null.
-- The site and its source-level accessibility checks are implemented, but desktop/mobile browser acceptance, screen-reader review, historical source review, exact-head CI, and Pages artifact inspection remain outstanding. No deployment is ready to dispatch until these gates are resolved and the staged public artifact is reviewed.
+- The site and source-level accessibility checks are implemented. Exact-head CI and Pages staging inspection now pass; desktop/mobile browser acceptance, screen-reader review, historical source review, StoryBuilder destination registration, and review of the public artifact remain outstanding. No deployment has been dispatched.
 - Documentation was reconciled with the new public visibility and deployment authorization. This checkpoint does not claim ADP enrollment, live raWWar/SURPS/StoryBuilder integration, successful CI, or a deployed public route.
+
+### 2026-12-13 exact-head validation checkpoint
+
+- Current validated development revision: `1e2554ad1075caebc4ea0624233b947a848b75c5`.
+- Archive Verification [49043490127](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49043490127) passed: site validator, Node syntax checks for the configured scripts, and complete Pages staging inspection.
+- Sith Policy [49043490302](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49043490302) passed. Its read-only inventory still observes `development` and `main`; no branch mutation was performed.
+- Four validator findings were resolved without weakening the gate: added an explicit StoryBuilder handoff from the Outpost; corrected the validator's expected SURPS issue URL from the incorrect singular `issue/19` to the actual `/issues/19`; added the missing UML inventory to the documentation index; and aligned the declaration wording with the implemented Field Notes focus restoration behavior.
+- The repository is public and the owner has authorized a first Pages deployment after readiness gates. No Pages workflow dispatch or deployment has occurred. Browser/mobile/screen-reader acceptance, historical-source review, StoryBuilder destination registration, and review of the public artifact remain open.
