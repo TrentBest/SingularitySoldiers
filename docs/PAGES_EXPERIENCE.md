@@ -27,7 +27,7 @@ The opening keeps **Skip / Explore now**, a manual next-beat control, pause/resu
 |---|---|
 | destinationId | `singularity-soldiers-archive` — assigned and present in StoryBuilder's destination register. |
 | repository | TrentBest/SingularitySoldiers |
-| sourceRevision | To be bound to the exact accepted source SHA when StoryBuilder registers the destination; the current prototype changes on development. |
+| sourceRevision | `null` until StoryBuilder completes declaration/schema acceptance and an owner-reviewed exact source SHA is accepted and frozen. Destination identity registration alone does not freeze source content. |
 | purpose | Soldier-domain consumer/integration archive and historical teaching experience. |
 | ownership | SingularitySoldiers owns visitor presentation, historical research display, source notes, local training/consumer examples, and adapter boundaries. Upstream packages retain their domains. |
 | beats | Arrival → Purpose → Composition → Proof → Handoff; captions are in history.html and assets/history.js. |
@@ -61,3 +61,8 @@ The historical source list and uncertainty policy live in [Historical Experience
 See [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39) for coordination. The source is on development. The owner has authorized a future Pages deployment after review; no release, deployment, or branch mutation is claimed. The destination ID is registered, but no canonical route or published destination is claimed.
 
 - The subsequent documentation-only checkpoint [cb88530](https://github.com/TrentBest/SingularitySoldiers/commit/cb8853087452f289c1519a133bba8760ffc2e725) passed exact-head Archive Verification [49073449366](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49073449366). Sith Policy [49073449359](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49073449359) ran successfully but reported the expected development + main branch-set deviation; the permanent target remains development + master.
+
+
+## Latest exact-head evidence — 2026-12-14 UTC
+
+The current source [\`22c1fd98f83983c9e6f7f9df4b6c80283664fac4\`](https://github.com/TrentBest/SingularitySoldiers/commit/22c1fd98f83983c9e6f7f9df4b6c80283664fac4) passed exact-head Archive Verification [#384](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49183559419), including static archive/documentation validation, JavaScript syntax checks, and Pages artifact staging/inspection without deployment. Sith Policy [#382](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49183559406) completed successfully as a read-only report and still identifies the `development` + `main` branch deviation. StoryBuilder's existing destination and roster evidence now point to this candidate. Readiness remains unverified; the canonical route remains null; sourceRevision remains unfrozen. Browser/device/screen-reader acceptance, historical source review, and provider-backed spatial 3D remain open. No Pages deployment occurred.
