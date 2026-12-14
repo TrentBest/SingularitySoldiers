@@ -23,31 +23,31 @@
   "beats": [
     {
       "sequence": 1,
-      "role": "Threshold",
+      "role": "Arrival",
       "title": "The Ancient World",
       "claimClass": "illustrative"
     },
     {
       "sequence": 2,
-      "role": "Reveal",
+      "role": "Purpose",
       "title": "Classical Armies",
       "claimClass": "illustrative"
     },
     {
       "sequence": 3,
-      "role": "Demonstration",
+      "role": "Composition",
       "title": "Medieval Eurasia",
       "claimClass": "illustrative"
     },
     {
       "sequence": 4,
-      "role": "Identity",
-      "title": "SingularitySoldiers: Powder to Industry",
+      "role": "Proof",
+      "title": "Powder to Industry",
       "claimClass": "illustrative"
     },
     {
       "sequence": 5,
-      "role": "Invitation",
+      "role": "Handoff",
       "title": "The Contemporary Soldier",
       "claimClass": "illustrative"
     }
@@ -151,6 +151,18 @@
     "The repository owner has authorized a first Pages deployment after CI, browser/accessibility, historical-source, and StoryBuilder readiness gates pass; no deployment has yet occurred.",
     "The current Yuan Host is a 2D ray-cast pseudo-3D prototype; StoryBuilder's proposed spatial 3D baseline remains unimplemented and must not be represented as complete.",
     "Exact-head Archive Verification 49073294144 and Sith Policy 49073294150 passed on source revision 37821bdc4c6c225247dca2f65e7a21826efa0bf1; browser/mobile/screen-reader acceptance remains outstanding.",
-    "StoryBuilder destination ID singularity-soldiers-archive is registered; canonicalRoute remains null and sourceRevision remains null until acceptance and a reviewed source revision are frozen."
-  ]
+    "StoryBuilder destination ID singularity-soldiers-archive is registered; StoryBuilder currently records readiness unverified and canonicalRoute null. Declaration/schema acceptance and sourceRevision freeze remain pending.",
+    "StoryBuilder authored-scene-beat.v1 is available as a read-only narrative manifest; no authored fictional scene is currently mapped to this real-world historical exhibit."
+  ],
+  "storyBuilder": {
+    "contract": "proposed",
+    "experienceContract": "https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md",
+    "authoredSceneBeatManifest": "storybuilder.authored-scene-beat.v1",
+    "authoredSceneBeatContract": "https://github.com/TrentBest/StoryBuilder/blob/development/docs/AUTHORED_SCENE_BEAT_CONTRACT.md",
+    "authoredSceneBeatSchema": "https://github.com/TrentBest/StoryBuilder/blob/development/contracts/authored-scene-beat.v1.schema.json",
+    "narrativeManifestStatus": "available; no StoryBuilder-authored scene is currently mapped to this historical exhibit",
+    "destinationReadiness": "unverified",
+    "canonicalRoute": null,
+    "sourceRevisionStatus": "not accepted or frozen"
+  }
 }
