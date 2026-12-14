@@ -249,3 +249,8 @@ The companion experience.declaration.json is a machine-readable draft with desti
 - StoryBuilder's existing `singularity-soldiers-archive` destination and roster candidate were refreshed to this exact source revision and these run links. Readiness remains `unverified`, `canonicalRoute` remains null, and the source revision is not accepted/frozen. This is an evidence refresh, not StoryBuilder's declaration/schema acceptance.
 - The Archive Verification artifact was built and inspected, not deployed. Browser/device/screen-reader acceptance, broader historical source review, provider-backed spatial 3D, canonical route publication, and owner-authorized manual Pages review remain open.
 - No Pages deployment, release, merge, branch rename/deletion, or `main`/`master` mutation occurred.
+
+
+### Final candidate checkpoint — 2026-12-14 UTC
+
+The current source revision [\`3f00348c2734df0fa7ef19da465a78bb78767895\`](https://github.com/TrentBest/SingularitySoldiers/commit/3f00348c2734df0fa7ef19da465a78bb78767895) passed exact-head Archive Verification [#49209257891](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49209257891) and Sith Policy [#49209257903](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49209257903). Archive Verification executed the static archive/documentation validator, JavaScript syntax checks, and Pages artifact staging/inspection; all listed steps passed. Sith Policy completed successfully as a read-only inventory report, with the expected `development` + `main` deviation. StoryBuilder's existing destination and roster now cite this candidate and these exact runs. Destination readiness remains unverified, canonical route null, and source revision unfrozen. No Pages deployment occurred.
