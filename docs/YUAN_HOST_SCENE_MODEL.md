@@ -62,9 +62,11 @@ A future spatial scene must therefore:
 
 ## Provider boundary and current integration status
 
-Visualize's Soldier Field runner currently publishes a same-origin, versioned observer API for the fixed scene `soldier-field.exoskeleton` in `soldier-field.world`. It validates observer pose, perspective projection, viewport dimensions, readiness, and multiple observer identities. This is a useful, tested observer contract, but it does **not** accept a new Experience-owned scene graph, landmark catalog, mesh package, or historical-scene payload.
+Visualize has a generic C# `VisualizerSceneSnapshot` / `VisualizerSceneObject` abstraction with stable scene identity, complete increasing revisions, persistent entity identities, layers, visibility, manifestation commands, and observer-specific `VisualizerFrame` creation; `VisualizerSceneSnapshotTests` covers deterministic composition, revision identity, ordering, and filtering. This is a real provider-side scene-content model, but the inspected API is an in-process C# abstraction, not proof of a browser serialization or WebGPU host bridge.
 
-Renderer owns representation policy; Visualize owns visualization execution and its provider contracts. SingularitySoldiers owns this scene's historical semantics and visitor teaching flow. Do not copy the Soldier Field renderer, submit Yuan Host landmarks to its fixed scene as though they were compatible, or claim a provider-backed 3D path until a suitable scene-content contract and tested consumer route exist.
+Separately, Visualize's Soldier Field runner publishes a same-origin, versioned observer API for the fixed scene `soldier-field.exoskeleton` in `soldier-field.world`. It validates observer pose, perspective projection, viewport dimensions, readiness, and multiple observer identities. This tested observer contract does **not** accept a new Experience-owned scene graph, landmark catalog, mesh package, or historical-scene payload. The CityWorld browser adapter is also City-specific; neither inspected path establishes a generic browser/WebGPU ingestion seam for Yuan Host content.
+
+Renderer owns observer-relative representation policy; Visualize owns visualization execution, provider scene models, and backend contracts. SingularitySoldiers owns this scene's historical semantics and visitor teaching flow. Do not copy the Soldier Field renderer, submit Yuan Host landmarks to its fixed scene as though they were compatible, or claim a provider-backed 3D path until a suitable scene-content contract and tested consumer route exist.
 
 ## Readiness ledger
 
@@ -74,9 +76,10 @@ Renderer owns representation policy; Visualize owns visualization execution and 
 | Current three landmark explanations | Implemented in the 2D ray-cast prototype |
 | Source-to-landmark traceability | Command, levy, Liu Zheng's initiative, and Korean/Jurchen shipbuilding linked to Atwood pp. 6/320/511; claim-level review of broader context remains open |
 | Spatial geometry and placement | Not designed; no coordinates asserted |
-| Generic provider scene-content submission | Not available in the inspected Visualize observer API |
+| Generic provider scene-content model | Available as the C# `VisualizerSceneSnapshot` / `VisualizerSceneObject` abstraction with deterministic tests |
+| Generic browser/WebGPU scene-content ingestion | Not established by the inspected public browser paths; provider-owned contract/host bridge remains the gap |
 | Observer pose/projection contract | Available for the fixed Soldier Field scene only |
-| StoryBuilder destination ID and canonical route | Pending StoryBuilder assignment; none invented |
+| StoryBuilder destination ID and canonical route | `singularity-soldiers-archive` registered; `canonicalRoute` remains null and readiness unverified |
 | Desktop/mobile, keyboard, screen-reader, and touch acceptance | Pending |
 | Pages deployment | Not dispatched; existing readiness gates remain in force |
 
