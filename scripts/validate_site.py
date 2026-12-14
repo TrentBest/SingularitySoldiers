@@ -256,6 +256,29 @@ def main():
             if marker not in source:
                 ERRORS.append(f"marching drill controller is missing marker: {marker}")
 
+    # Keyboard skip paths must lead to a real, focusable content target.
+    skip_targets = {
+        "index.html": ("archive-content", "assets/site.css"),
+        "barracks.html": ("main-content", "assets/barracks.css"),
+        "sourcebooks.html": ("main-content", "assets/site.css"),
+        "integration.html": ("main-content", "assets/site.css"),
+        "consumer-guide.html": ("main-content", "assets/site.css"),
+        "imperial-host.html": ("field-notes", "assets/imperial-host.css"),
+    }
+    for page_name, (target_id, css_path) in skip_targets.items():
+        page_path = ROOT / page_name
+        css_path = ROOT / css_path
+        if not page_path.is_file():
+            ERRORS.append(f"skip-link page is missing: {page_name}")
+            continue
+        page_text = page_path.read_text(encoding="utf-8")
+        if f'class="skip-link" href="#{target_id}"' not in page_text:
+            ERRORS.append(f"{page_name} is missing its keyboard skip link")
+        if f'id="{target_id}"' not in page_text:
+            ERRORS.append(f"{page_name} skip link target #{target_id} is missing")
+        if not css_path.is_file() or ".skip-link:focus" not in css_path.read_text(encoding="utf-8"):
+            ERRORS.append(f"{page_name} skip link lacks visible focus styling")
+
     # Historical visitor exhibits: validate metadata, local dependencies, and evidence boundaries.
     for page_name, css_name, js_name, html_markers, js_markers in (
         ("history.html", "history.css", "history.js",
