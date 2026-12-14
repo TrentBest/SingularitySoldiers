@@ -239,3 +239,13 @@ The companion experience.declaration.json is a machine-readable draft with desti
 - Added visible-on-focus skip links to the Archive, Training Barracks, SURPS Reader, Systems Atlas, Consumer Guide, and Yuan Host. The Yuan Host skip path goes directly to the focusable Field Notes chooser, preserving access to all three landmarks without requiring canvas locomotion.
 - Added reduced-motion-aware skip-link transitions and validator coverage for each skip target and visible focus treatment. The cinematic's Arrival → Purpose → Composition → Proof → Handoff labels are also validator-checked against the current StoryBuilder proposal.
 - These are source-level improvements only. Browser focus order, mobile/touch behavior, screen-reader announcements, and assistive-technology acceptance remain unverified. No Pages deployment was performed.
+
+
+### Exact-head archive validation and StoryBuilder evidence refresh — 2026-12-14 UTC
+
+- Current SingularitySoldiers `development` head: [`22c1fd98f83983c9e6f7f9df4b6c80283664fac4`](https://github.com/TrentBest/SingularitySoldiers/commit/22c1fd98f83983c9e6f7f9df4b6c80283664fac4).
+- Exact-head Archive Verification [#384](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49183559419) **passed**. Its job executed checkout, Python setup, static archive/documentation validation, Node setup, JavaScript syntax checks, Pages artifact build/inspection without deployment, and evidence recording. Every listed step completed successfully.
+- Exact-head Sith Policy [#382](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49183559406) **completed successfully** as a read-only branch inventory report. It still reports `development` + `main`, not the required `development` + `master`; no branch mutation was attempted.
+- StoryBuilder's existing `singularity-soldiers-archive` destination and roster candidate were refreshed to this exact source revision and these run links. Readiness remains `unverified`, `canonicalRoute` remains null, and the source revision is not accepted/frozen. This is an evidence refresh, not StoryBuilder's declaration/schema acceptance.
+- The Archive Verification artifact was built and inspected, not deployed. Browser/device/screen-reader acceptance, broader historical source review, provider-backed spatial 3D, canonical route publication, and owner-authorized manual Pages review remain open.
+- No Pages deployment, release, merge, branch rename/deletion, or `main`/`master` mutation occurred.
