@@ -231,3 +231,11 @@ The companion experience.declaration.json is a machine-readable draft with desti
 - Corrected the Yuan Host provider-boundary record: Visualize has a generic C# `VisualizerSceneSnapshot` / `VisualizerSceneObject` model and deterministic tests. The unresolved consumer gap is a supported generic browser/WebGPU ingestion and host lifecycle for Experience-owned content. The fixed Soldier Field observer API is not scene submission.
 - Current source at the start of this checkpoint was `47cf59193a0cd2d4bc7aeb8e3f90c34840bc8b5b`; exact-head Archive Verification #361 and Sith Policy #359 both passed. This entry records the next documentation/validator changes; their exact-head checks must run before treating the new revision as verified.
 - Browser/device/screen-reader acceptance, broader historical source review, provider-backed spatial 3D, declaration acceptance/source freeze, canonical route publication, and manual Pages deployment review remain open. No deployment, release, merge, or branch mutation occurred.
+
+
+### Cross-exhibit visitor-flow and keyboard access review — 2026-12-14
+
+- Reviewed the nine primary visitor routes: Archive, Soldiers Across Time, Yuan Host, Archive Outpost, Training Barracks, Field Manual, Systems Atlas, Consumer Guide, and SURPS Reader. Recorded their purposes, onward paths, return routes, and evidence boundaries in `docs/VISITOR_FLOW_AUDIT.md`.
+- Added visible-on-focus skip links to the Archive, Training Barracks, SURPS Reader, Systems Atlas, Consumer Guide, and Yuan Host. The Yuan Host skip path goes directly to the focusable Field Notes chooser, preserving access to all three landmarks without requiring canvas locomotion.
+- Added reduced-motion-aware skip-link transitions and validator coverage for each skip target and visible focus treatment. The cinematic's Arrival → Purpose → Composition → Proof → Handoff labels are also validator-checked against the current StoryBuilder proposal.
+- These are source-level improvements only. Browser focus order, mobile/touch behavior, screen-reader announcements, and assistive-technology acceptance remain unverified. No Pages deployment was performed.
