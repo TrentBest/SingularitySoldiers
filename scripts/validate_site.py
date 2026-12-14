@@ -324,7 +324,7 @@ def main():
         ERRORS.append("docs/PAGES_EXPERIENCE.md is missing")
     else:
         declaration = pages_experience.read_text(encoding="utf-8").lower()
-        for marker in ("destinationid", "threshold", "reveal", "demonstration", "identity", "invitation", "reduced-motion", "skip / explore now", "storybuilder"):
+        for marker in ("destinationid", "arrival", "purpose", "composition", "proof", "handoff", "reduced-motion", "skip / explore now", "storybuilder.authored-scene-beat.v1"):
             if marker not in declaration:
                 ERRORS.append(f"Pages experience declaration is missing marker: {marker}")
 
@@ -339,8 +339,16 @@ def main():
                 ERRORS.append("Pages declaration must disclose the current 2D ray-cast field-exhibit limitation")
             if not any("not a spatial 3D runtime" in claim.get("claim", "") for claim in declaration.get("proof", [])):
                 ERRORS.append("Pages declaration must distinguish the current canvas prototype from the spatial 3D target")
-            if declaration.get("registrationStatus") == "pending" and (declaration.get("destinationId") is not None or declaration.get("sourceRevision") is not None):
-                ERRORS.append("unregistered Pages declaration must not invent destinationId or sourceRevision")
+            if declaration.get("registrationStatus") == "registered" and declaration.get("destinationId") != "singularity-soldiers-archive":
+                ERRORS.append("registered Pages declaration must use the StoryBuilder-assigned destinationId")
+            source_revision = declaration.get("sourceRevision")
+            if source_revision is not None and (len(source_revision) != 40 or any(char not in "0123456789abcdef" for char in source_revision)):
+                ERRORS.append("Pages declaration sourceRevision must be a full lowercase SHA or null")
+            storybuilder = declaration.get("storyBuilder", {})
+            if storybuilder.get("experienceContract", "").endswith("REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md"):
+                ERRORS.append("Pages declaration points to a superseded StoryBuilder experience contract")
+            if storybuilder.get("authoredSceneBeatManifest") != "storybuilder.authored-scene-beat.v1":
+                ERRORS.append("Pages declaration must identify the current StoryBuilder authored scene/beat manifest contract")
             if not declaration.get("repository") or not declaration.get("purpose") or not isinstance(declaration.get("beats"), list):
                 ERRORS.append("Pages declaration is missing repository, purpose, or beats")
             for beat in declaration.get("beats", []):
