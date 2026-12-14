@@ -30,6 +30,7 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 - [Story and campaign coordination](docs/STORY_COORDINATION.md) — StoryBuilder boundaries, historical scale, and continuity workflow.
 - [CiAi integration](docs/CI_AI_INTEGRATION.md) — repository checks, policy reporting, and the deployment gate.
 - [Implementation status](docs/IMPLEMENTATION_STATUS.md) — verified, source-checked, planned, and blocked work.
+- [Visitor flow and accessibility source audit](docs/VISITOR_FLOW_AUDIT.md) — route map, skip paths, keyboard access, and remaining browser/device acceptance.
 - [UML and use-case inventory](docs/UML/README.md) — view coverage, provenance, and visitor goals.
 - [UML inventory matrix](docs/UML/INVENTORY.md) — trace domain concepts to current views and evidence.
 - [Use cases](docs/UML/USE_CASES.md) — visitor goals and evidence.
