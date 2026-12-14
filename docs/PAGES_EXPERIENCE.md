@@ -1,7 +1,7 @@
 # SingularitySoldiers Pages Experience Declaration
 
 **Status: implemented prototype / StoryBuilder destination ID registered; declaration acceptance and publication readiness pending.** The companion [machine-readable declaration draft](../experience.declaration.json) records the registered destinationId; sourceRevision remains null until StoryBuilder accepts and freezes a reviewed source revision.  
-**Shared contract:** StoryBuilder's [proposed Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md); destination identity is registered; declaration/schema acceptance and canonical route remain pending.
+**Shared contract:** StoryBuilder's [proposed Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md); destination identity `singularity-soldiers-archive` is registered; declaration/schema acceptance and canonical route remain pending.
 
 ## Purpose
 
@@ -9,15 +9,15 @@ Introduce SingularitySoldiers as a soldier-domain consumer/integration archive, 
 
 ## Shared cinematic grammar
 
-The current StoryBuilder proposal recommends a repository-specific 20–45 second opening with five roles: **Threshold → Reveal → Demonstration → Identity → Invitation**. SingularitySoldiers maps its silent 27.5-second sequence (five 5.5-second intervals when motion is permitted) as follows:
+The current StoryBuilder proposal recommends a repository-specific 20–45 second opening with five beats: **Arrival → Purpose → Composition → Proof → Handoff**. This supersedes the earlier local Threshold/Reveal/Demonstration/Identity/Invitation labels. SingularitySoldiers maps its silent 27.5-second sequence (five 5.5-second intervals when motion is permitted) as follows:
 
-1. **Threshold:** ancient military organization establishes the human record and the historical question.
-2. **Reveal:** classical armies reveal the institutional roles of discipline, engineering, training, and supply.
-3. **Demonstration:** medieval Eurasian campaigns demonstrate how mobility, alliances, river fleets, and mixed specialists form a campaign system; this introduces the Kublai Yuan exhibit.
-4. **Identity:** the sequence names SingularitySoldiers as a soldier-domain archive for history, service, training, and evidence, while showing the transition from powder warfare to industrial mobilization.
-5. **Invitation:** contemporary service hands control to the visitor to explore the six sourced eras and enter the Yuan Host field reconstruction.
+1. **Arrival:** the ancient-world establishing image identifies the Service Archive and places the soldier's record across human time.
+2. **Purpose:** the classical-era beat explains why the archive studies people, institutions, capabilities, and consequences rather than uniforms alone.
+3. **Composition:** the medieval-era beat shows how campaigns depend on interacting capabilities and states that historical research, fictional canon, and operational simulation remain distinct.
+4. **Proof:** the powder-to-industry transition introduces six source-linked case studies; illustrative silhouettes are not treated as historical evidence.
+5. **Handoff:** the contemporary-era beat invites visitors to inspect the archive and enter the Yuan Host field reconstruction.
 
-This is a local implementation mapping to StoryBuilder's proposed contract, not evidence of acceptance or destination registration. Six distinct era silhouettes appear together; the active figure changes with the sequence. They are illustrative silhouettes, not uniform or equipment references. The archive then presents six source-linked case studies: Neo-Assyrian siege infantry, a first-century Roman legionary, a Yuan campaign participant, Turkman-style armored cavalry, British infantry in 1914, and a 2014 British Army equipment comparison.
+This is a local implementation mapping to StoryBuilder's proposed contract, not evidence of contract acceptance, source-revision approval, or publication readiness. Six distinct era silhouettes appear together; the active figure changes with the sequence. They are illustrative silhouettes, not uniform or equipment references. The archive then presents six source-linked case studies: Neo-Assyrian siege infantry, a first-century Roman legionary, a Yuan campaign participant, Turkman-style armored cavalry, British infantry in 1914, and a 2014 British Army equipment comparison.
 
 The opening keeps **Skip / Explore now**, a manual next-beat control, pause/resume, and a replay control available throughout. It advances automatically only when the visitor has not requested reduced motion. There is no audible playback or forced full-screen/pointer lock.
 
@@ -30,7 +30,7 @@ The opening keeps **Skip / Explore now**, a manual next-beat control, pause/resu
 | sourceRevision | To be bound to the exact accepted source SHA when StoryBuilder registers the destination; the current prototype changes on development. |
 | purpose | Soldier-domain consumer/integration archive and historical teaching experience. |
 | ownership | SingularitySoldiers owns visitor presentation, historical research display, source notes, local training/consumer examples, and adapter boundaries. Upstream packages retain their domains. |
-| beats | Threshold → Reveal → Demonstration → Identity → Invitation; captions are in history.html and assets/history.js. |
+| beats | Arrival → Purpose → Composition → Proof → Handoff; captions are in history.html and assets/history.js. |
 | proof | Source-checked local Pages prototypes, synthetic archive fixtures, historical references, and explicit reconstruction caveats. No live package integration is claimed. |
 | interactionMode | first-person for Kublai's Yuan Host exhibit; the archive itself is browse/scroll. |
 | controls | Cinematic: next, skip, replay. Field exhibit: WASD/arrows, click highlighted landmarks, or use the persistent keyboard-focusable Field Notes buttons for direct inspection; Escape closes a note and restores focus to its originating Field Notes button or canvas landmark target, or pauses when no note is open; on-screen touch controls. Each field note opens its supporting research source in a separate tab. |
@@ -46,11 +46,11 @@ StoryBuilder's proposed target is a navigable spatial 3D environment, with FPS m
 
 The field reconstruction uses the opening phase of Kublai Khan's Southern Song conquest (1274–1276; completed in 1279) as its first research window. Christopher P. Atwood reports a 100,000-man levy in 1274; the exhibit identifies this as a source-attributed campaign figure, not an empire-wide census or a proof of the largest army ever assembled. The page distinguishes historical context from schematic visual reconstruction.
 
-The historical source list and uncertainty policy live in [Historical Experience](HISTORICAL_EXPERIENCE.md). StoryBuilder owns fictional canon, scene grammar, and narrative continuity; SingularitySoldiers owns real-world historical research and must not use fictional canon as historical evidence.
+The historical source list and uncertainty policy live in [Historical Experience](HISTORICAL_EXPERIENCE.md). StoryBuilder owns fictional canon, authored scene/beat identity, scene grammar, and narrative continuity; SingularitySoldiers owns real-world historical research and must not use fictional canon as historical evidence. StoryBuilder now publishes the read-only `storybuilder.authored-scene-beat.v1` manifest contract ([contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/AUTHORED_SCENE_BEAT_CONTRACT.md), [schema](https://github.com/TrentBest/StoryBuilder/blob/development/contracts/authored-scene-beat.v1.schema.json)). It is authored narrative input, not a renderer scene graph or geometry format. No StoryBuilder-authored fictional scene is currently mapped into this real-world historical exhibit; any future framing beat must be explicitly fictional, pinned to an exact exported revision, and kept separate from historical claims.
 
 ## Registration blockers
 
-- StoryBuilder has assigned and registered `singularity-soldiers-archive`; declaration/schema acceptance, canonical route, and source-revision freeze remain pending.
+- StoryBuilder has assigned and registered `singularity-soldiers-archive`; the current register still marks readiness `unverified` and `canonicalRoute: null`. Declaration/schema acceptance and source-revision freeze remain pending.
 - The exact source revision must be frozen and registered only after the prototype is reviewed.
 - Desktop/mobile browser QA, reduced-motion interaction review, and historical source review remain outstanding. The field exhibit now provides direct-access landmark buttons, source-specific links, and source-level focus restoration when a note closes. Keyboard and screen-reader behavior still require browser acceptance.
 - Exact-head Archive Verification passed on `1e2554ad1075caebc4ea0624233b947a848b75c5` (run [49043490127](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49043490127)): the validator, JavaScript syntax checks, and Pages staging inspection all passed. This does not replace desktop/mobile browser QA or screen-reader review.
