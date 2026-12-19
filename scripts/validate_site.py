@@ -392,6 +392,36 @@ def main():
             ERRORS.append(f"experience.declaration.json is missing or invalid JSON: {error}")
 
 
+    # Human Military History Observatory visitor page and dependencies.
+    atlas = ROOT / "atlas.html"
+    if not atlas.is_file():
+        ERRORS.append("atlas.html is missing")
+    else:
+        atlas_text = atlas.read_text(encoding="utf-8")
+        for marker in ("Human Military History Observatory", "data-historical", "profile-search", "profile-list", "prefers-reduced-motion"):
+            if marker.lower() not in atlas_text.lower():
+                ERRORS.append(f"historical atlas page is missing marker: {marker}")
+        atlas_parser = SiteParser()
+        atlas_parser.feed(atlas_text)
+        if not atlas_parser.has_lang or not atlas_parser.has_description:
+            ERRORS.append("historical atlas requires language and description metadata")
+        if "assets/atlas.css" not in atlas_text or "assets/atlas.js" not in atlas_text:
+            ERRORS.append("historical atlas stylesheet or script is not linked")
+        if len(atlas_parser.ids) != len(set(atlas_parser.ids)):
+            ERRORS.append("historical atlas contains duplicate HTML IDs")
+        for tag, href in atlas_parser.links:
+            if href.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
+                continue
+            target = href.split("#", 1)[0]
+            if target and not (ROOT / target).resolve().is_file():
+                ERRORS.append(f"broken historical atlas {tag} link: {href}")
+        for src in atlas_parser.scripts:
+            if src.startswith(("https://", "http://")) or not (ROOT / src).is_file():
+                ERRORS.append(f"missing or external historical atlas script: {src}")
+    for required_asset in ("assets/atlas.css", "assets/atlas.js", "data/historical-reconstruction-catalog.v1.json", "contracts/historical-reconstruction-profile.v1.schema.json"):
+        if not (ROOT / required_asset).is_file():
+            ERRORS.append(f"historical atlas dependency is missing: {required_asset}")
+
     # Historical reconstruction profile contract and source-grounded catalog.
     schema_path = ROOT / "contracts" / "historical-reconstruction-profile.v1.schema.json"
     catalog_path = ROOT / "data" / "historical-reconstruction-catalog.v1.json"
