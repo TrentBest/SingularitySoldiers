@@ -5,8 +5,23 @@ from pathlib import Path
 import json
 import sys
 
+from jsonschema import Draft202012Validator
+from jsonschema.exceptions import SchemaError
+
 ROOT = Path(__file__).resolve().parents[1]
 ERRORS = []
+
+def validate_json_schema(instance, schema, label):
+    """Validate an instance against a declared JSON Schema 2020-12 contract."""
+    try:
+        Draft202012Validator.check_schema(schema)
+    except SchemaError as error:
+        ERRORS.append(f"{label} JSON Schema is invalid: {error.message}")
+        return
+    validator = Draft202012Validator(schema)
+    for error in sorted(validator.iter_errors(instance), key=lambda item: (list(map(str, item.absolute_path)), item.message)):
+        location = "/".join(str(part) for part in error.absolute_path) or "<root>"
+        ERRORS.append(f"{label} schema violation at {location}: {error.message}")
 
 class SiteParser(HTMLParser):
     def __init__(self):
@@ -436,6 +451,16 @@ def main():
             ERRORS.append("historical reconstruction profile schema must declare JSON Schema 2020-12")
         if schema.get("properties", {}).get("schemaVersion", {}).get("const") != "singularity-soldiers.historical-reconstruction-profile.v1":
             ERRORS.append("historical reconstruction profile schema version is invalid")
+        validate_json_schema(catalog, {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "required": ["catalogVersion", "profiles"],
+            "properties": {
+                "catalogVersion": {"const": "singularity-soldiers.historical-reconstruction-catalog.v1"},
+                "profiles": {"type": "array", "items": {"$ref": "#/$defs/profile"}}
+            },
+            "$defs": {"profile": schema}
+        }, "historical reconstruction catalog")
         if catalog.get("catalogVersion") != "singularity-soldiers.historical-reconstruction-catalog.v1":
             ERRORS.append("historical reconstruction catalog version is invalid")
         profiles = catalog.get("profiles")
@@ -446,6 +471,7 @@ def main():
             if len(profile_ids) != len(set(profile_ids)):
                 ERRORS.append("historical reconstruction profile IDs must be unique")
             for profile in profiles:
+                validate_json_schema(profile, schema, f"reconstruction profile {profile.get('id', '<unknown>')}")
                 if profile.get("schemaVersion") != "singularity-soldiers.historical-reconstruction-profile.v1":
                     ERRORS.append(f"invalid reconstruction profile schema version: {profile.get('id')}")
                 sources = profile.get("sources", [])
@@ -477,6 +503,7 @@ def main():
             ERRORS.append("historical episode schema must declare JSON Schema 2020-12")
         if episode_schema.get("properties", {}).get("schemaVersion", {}).get("const") != "singularity-soldiers.historical-episode.v1":
             ERRORS.append("historical episode schema version is invalid")
+        validate_json_schema(episode, episode_schema, "Next Shift episode template")
         if episode.get("schemaVersion") != "singularity-soldiers.historical-episode.v1":
             ERRORS.append("Next Shift episode template schema version is invalid")
         profiles_by_id = {item.get("id"): item for item in catalog.get("profiles", [])}
