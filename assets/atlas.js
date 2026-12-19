@@ -30,7 +30,7 @@ function matches(profile) {
  const lensMatch=activeLens==="all" || (lensTerms[activeLens]||[]).some(term=>text.includes(term));
  return lensMatch && (!query || text.includes(query));
 }
-function safe(value) {
+function safeUrl(value) {\n try { const url = new URL(String(value), window.location.href); return url.protocol === "https:" ? url.href : "#"; } catch { return "#"; }\n}\nfunction safe(value) {
  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 function render() {
@@ -42,7 +42,7 @@ function render() {
  }
  list.innerHTML=visible.map(profile=>{
   const claims=(profile.claims||[]).map(claim=>'<article class="claim"><strong>'+safe(claim.statement)+'</strong><p>'+safe(claim.evidenceClass.replaceAll("-"," ").toUpperCase())+' · '+safe(claim.scope)+'</p><p>UNCERTAINTY: '+safe(claim.uncertainty)+'</p></article>').join("");
-  const sources=(profile.sources||[]).map(source=>'<a href="'+safe(source.url)+'" target="_blank" rel="noopener noreferrer">'+safe(source.citation)+' ↗</a>').join("");
+  const sources=(profile.sources||[]).map(source=>'<a href="'+safeUrl(source.url)+'" target="_blank" rel="noopener noreferrer">'+safe(source.citation)+' ↗</a>').join("");
   const tags=(profile.themes||[]).map(theme=>'<span class="tag">'+safe(theme.replaceAll("-"," ").toUpperCase())+'</span>').join("");
   return '<article class="profile"><div><div class="profile-meta">'+safe(profile.temporalScope.label)+' · '+safe(profile.status.toUpperCase())+'</div><h3>'+safe(profile.title)+'</h3><p>'+safe(profile.summary)+'</p><p class="scope"><strong>GEOGRAPHY:</strong> '+safe(profile.geography.label)+'<br><strong>PRECISION:</strong> '+safe(profile.temporalScope.precision)+'<br><strong>RECONSTRUCTION:</strong> '+safe(profile.reconstruction.mode.replaceAll("-"," "))+'<br><strong>SPATIAL STATUS:</strong> '+safe(profile.reconstruction.spatialStatus.replaceAll("-"," "))+'</p><h4>LEARNING OBJECTIVES</h4><ul>'+profile.learningObjectives.map(item=>'<li>'+safe(item)+'</li>').join("")+'</ul><h4>RESEARCH SOURCES</h4><div class="sources-list">'+sources+'</div><div class="tag-list">'+tags+'</div></div><div><h4>CLAIM LEDGER · '+(profile.claims||[]).length+' ASSERTIONS</h4><div class="claims">'+claims+'</div><h4>RECONSTRUCTION LIMITS</h4><ul>'+profile.reconstruction.prohibitedInferences.map(item=>'<li>'+safe(item)+'</li>').join("")+'</ul></div></article>';
  }).join("");
