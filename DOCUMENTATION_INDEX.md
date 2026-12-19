@@ -4,6 +4,9 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 
 ## Start with the experience
 
+- [Workshop Stack Review](docs/WORKSHOP_STACK_REVIEW.md) — source-checked ownership map and required provider/host integration gates for the next immersive experience.
+- [The Next Shift](docs/EXPERIENCE_THE_NEXT_SHIFT.md) — playable historical immersion concept; implementation is explicitly gated on the stack review.
+
 0. [Human Military History Observatory](atlas.html) — interactive entry to the historical domain and source-grounded reconstruction catalog.
 
 1. [Soldiers Across Time](history.html) — opening cinematic and source-aware historical archive.
