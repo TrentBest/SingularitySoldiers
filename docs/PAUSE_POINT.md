@@ -43,6 +43,10 @@ The current 2D ray-cast scene is an explicitly limited prototype. Do not replace
 
 Preserve a useful non-FPS fallback and accessible keyboard, touch, pause/exit, reduced-motion, and direct-access paths. Keep historical claims source-attributed and separate from StoryBuilder fiction.
 
+
+
+The proposed [Next Shift](EXPERIENCE_THE_NEXT_SHIFT.md) is concept-only. Read the [Workshop Stack Review](WORKSHOP_STACK_REVIEW.md) before implementation. The current .ciai/repository.json declares adp: null; do not assume ADP orchestration or ask CiAi to act as this repository's coordinator until the owner-approved enrollment contract is established.
+
 ## Upstream blockers and coordination
 
 - raWWar authoritative soldier/event read contract: [raWWar issue #18](https://github.com/TrentBest/raWWar/issues/18).
