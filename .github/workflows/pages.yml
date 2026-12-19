@@ -32,6 +32,11 @@ jobs:
         env:
           APPROVED_REVISION: ${{ inputs.approved_revision }}
         run: |
+          if [ "$GITHUB_REF" != "refs/heads/development" ]; then
+            echo "Pages publication is restricted to the active development branch."
+            echo "Selected ref: $GITHUB_REF"
+            exit 1
+          fi
           if [ "$APPROVED_REVISION" != "$GITHUB_SHA" ]; then
             echo "Approved revision does not match the checked-out commit."
             echo "Approved: $APPROVED_REVISION"
