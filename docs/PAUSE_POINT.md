@@ -6,8 +6,8 @@ Last refreshed: 2026-12-18
 
 - Repository: `TrentBest/SingularitySoldiers`
 - Active branch: `development`
-- Observed branch set: `development` + bootstrap `main`; permanent target remains exactly `development` + `master`.
-- Latest observed development head at checkpoint: `ee9e37fef72f29bf0cd3d98bc465010b6f3cca9d`.
+- Observed branch set: `development` + bootstrap `main`; permanent target remains exactly `development` + `master`. `main` is still the default branch, and its current tree contains only README.md.
+- Latest observed development head at checkpoint: `280ab93aeadba395cf842618d86c4588c62ba255` (last exact-head Archive Verification and Sith Policy runs are linked in Implementation Status).
 - No branch rename/deletion, `master` creation, default-branch change, package publication, or Pages deployment was performed in this continuation.
 - Read [Branch Reconciliation](BRANCH_RECONCILIATION.md) before any branch-policy action.
 
@@ -31,7 +31,7 @@ These are not all live integrations. Consult [Implementation Status](IMPLEMENTAT
 
 ## Current historical-domain milestone
 
-The new [Human Military History Observatory page](../atlas.html), [domain charter](HUMAN_MILITARY_HISTORY_ATLAS.md), versioned [reconstruction profile schema](../contracts/historical-reconstruction-profile.v1.schema.json), and [catalog](../data/historical-reconstruction-catalog.v1.json) are committed. The page loads the catalog and exposes its six claim records and two sources. The catalog currently contains one source-checked Yuan Southern Song campaign profile with six claim-level assertions. [Issue #3](https://github.com/TrentBest/SingularitySoldiers/issues/3) tracks the atlas and reconstruction system. A StoryBuilder collaboration expansion is posted to [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39).
+The new [Human Military History Observatory page](../atlas.html), [domain charter](HUMAN_MILITARY_HISTORY_ATLAS.md), versioned [reconstruction profile schema](../contracts/historical-reconstruction-profile.v1.schema.json), and [catalog](../data/historical-reconstruction-catalog.v1.json) are committed. The page loads the catalog and exposes its six claim records and two sources. The catalog and schema are included in Pages staging; the new visitor page is source-implemented but still requires browser/device/accessibility review. The catalog currently contains one source-checked Yuan Southern Song campaign profile with six claim-level assertions. [Issue #3](https://github.com/TrentBest/SingularitySoldiers/issues/3) tracks the atlas and reconstruction system. A StoryBuilder collaboration expansion is posted to [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39).
 
 The next domain increment is to normalize the existing six history case studies into the profile contract only after claim-level source review, then introduce regional chronology and claim-review workflows. Browser/mobile and assistive-technology review of atlas.html is pending. Do not imply complete global coverage from the observatory title.
 
@@ -52,6 +52,8 @@ Preserve a useful non-FPS fallback and accessible keyboard, touch, pause/exit, r
 - Branch/Actions administration: [SingularitySoldiers issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1).
 
 ## Verification and deployment gates
+
+Exact-head Archive Verification [50429376883](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50429376883) and Sith Policy [50429376842](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50429376842) passed on `280ab93aeadba395cf842618d86c4588c62ba255`. Later documentation/registration edits require a fresh exact-head run.
 
 The repository's status ledger records a successful Archive Verification and Sith Policy run on the then-current exact head. Re-run exact-head checks after new changes; historical green runs do not validate later commits. Browser/mobile, keyboard, screen-reader, historical-source, and StoryBuilder acceptance remain distinct gates. Pages workflow is manual-only. Do not deploy until all required gates pass and the owner explicitly authorizes dispatch.
 
