@@ -14,7 +14,7 @@ The repository currently has an administrative bootstrap exception and does not 
 
 | Branch | Observed head | Role / disposition |
 |---|---|---|
-| `development` | `280ab93aeadba395cf842618d86c4588c62ba255` | Active source; contains the historical observatory domain, profile schema/catalog, visitor atlas, validation, and coordination updates. |
+| `development` | Current head is tracked by GitHub; do not pin a stale SHA in this living inventory. | Active source; contains the historical observatory domain, profile schema/catalog, visitor atlas, validation, and coordination updates. |
 | `main` | `bd1236d9d682d0d23454cac86532661c909d029c` | Default-branch bootstrap exception; current tree contains only README.md. Preserve until owner resolves default-branch and rename constraints. |
 
 ## Reconciliation findings
