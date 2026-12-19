@@ -34,11 +34,11 @@ The static Pages work is useful as an archive/learning shell and evidence catalo
 
 ### Important distinctions
 
-**FSM_API vs FSM_COS:** FSM_API provides state and transition primitives. The host owns the application update loop and decides when to advance machines. FSM_COS resolves and composes requested MicroBundles into a runtime assembly; it does not run the experience on behalf of the host.
+**FSM_API vs FSM_COS vs GUI:** FSM_API provides state and transition primitives; the concrete host owns the application update loop and decides when to advance machines. FSM_COS resolves and composes requested MicroBundles into a runtime assembly; it does not run the experience. GUI's intended execution-host role is a separate architectural direction, but its own status ledger says that host contract is not yet implemented.
 
 **Renderer vs Visualize vs Physics:** Renderer decides what representation and computational detail are justified for an observer. Visualize turns supported scene/render data into images. Physics determines physical state and consequences. A visually animated object is not proof of a physical simulation, and a Renderer refresh cadence must not throttle authoritative gameplay.
 
-**GUI vs pixels:** GUI.Core's semantic tree describes interface intent; Blazor/WPF/SVG are manifestations. In-world computer screens, terminals, diegetic panels, and ordinary overlays should be semantic GUI subjects with explicit view/surface/interaction relationships—not hand-coded decorative panels mistaken for a portable GUI integration. GUI's spatial contracts identify important open questions (camera/projection, hit testing, focus, input routing, transforms, and accessibility); those remain proposed where the source says proposed.
+**GUI is larger than its current implementation:** GUI.Core's recursive semantic tree and GuiHub root are implemented; Blazor and WPF manifestations are partial. The GUI Execution Model describes GUI as the eventual outer execution host for runnable experiences, nested experiences, lifecycle, input routing, capability resolution, and manifestation—but GUI's own Implementation Status explicitly says GUI execution host, Gui.Execute, cross-host lifecycle, and a published GUI MicroBundle contract are not yet established. So we must not treat GUI as an available game execution host today. In-world computer screens, terminals, diegetic panels, and overlays should be authored as semantic GUI subjects with explicit view/surface/interaction relationships, then manifested through a proven host. GUI's spatial contracts still mark camera/projection, hit testing, focus, input routing, transforms, and accessibility as proposed.
 
 **StoryBuilder vs the experience:** StoryBuilder's authored scene/beat manifest supplies stable authored intent, ordering, text alternatives, attribution, source references, and asset revision references. It does not supply geometry, game simulation, input handling, local scene composition, playback execution, or proof that a scene was run. SingularitySoldiers owns the historical profile and its evidence mapping; StoryBuilder must not become a source of historical fact.
 
@@ -67,10 +67,35 @@ SingularitySoldiers Experience / episode model
 
 This is a responsibility map, not a claim that these connections currently exist. The actual composition must be derived from the current public contracts, development source, and tests. No guessed APIs, copied provider code, third-party renderer, or locally invented WebGPU adapter.
 
+
+## Additional source-level proof discovered in Visualize
+
+The first pass understated the amount of browser/WebGPU infrastructure already present. Source inspection found a meaningful but bounded chain:
+
+1. Renderer defines source-owned immutable scene snapshots and observer-relative frames. Its snapshot contract preserves source identity/revision, semantic entity identity, draw parts, transforms, and resource references.
+2. Visualize's C# VisualizerSceneSnapshot models a complete immutable scene revision with stable entity IDs, layers, visibility, and ordered draw commands. Its tests cover deterministic scene composition.
+3. The Visualize RendererFrameAdapter maps a Renderer RenderFrame into a backend-neutral VisualizerFrame, with explicit resource/image ID mapping.
+4. VisualizerFrameSubmissionExporter exports visualize.browser-submission.v1, including source provenance, observer matrices, draw commands, and resolved geometry/material/instance resource snapshots.
+5. The browser browser-submission.mjs validates the envelope and returns a detached immutable CPU snapshot. The WebGPU backend consumes it using a GPU device and configured canvas context supplied by the host.
+
+That is a real generic frame-transport foundation—not merely a fixed scene API. However, the current browser WebGPU backend is explicitly a first slice for one indexed, non-instanced draw. The ArrayFirstWorkload sample demonstrates a policy-to-upload bridge from deterministic Renderer traces to near/far GPU cohorts, but it does not provide a live cross-process Renderer instance or a general world runtime.
+
+The existing Visualize samples also clarify what not to claim:
+
+- **SoldierField** has a 38-part semantic soldier blockout, a fixed scene identity, and a same-origin observer API for pose/projection/viewport updates. Its own README says the geometry is a silhouette blockout; the observer API does not accept arbitrary Experience-owned scene content. Its research simulation is a local sample loop, not raWWar.
+- **Starbase01** has deterministic procedural station/hangar geometry and a bounded first-person camera walkabout. Its README explicitly says the walkabout is camera navigation, not Physics locomotion or collision, and that the sample is not a live Renderer-to-WebGPU frame path or a full simulation.
+- **GUI** has a semantic Hub root and partial Blazor/WPF manifestations, but its own status document says the GUI execution host and Gui.Execute are not yet implemented.
+
+### Revised provider gap
+
+The gap is therefore more precise than “there is no browser/WebGPU path.” A browser frame envelope and one-draw WebGPU backend exist. The remaining proof is to connect SingularitySoldiers-owned semantic historical scene content and live revisioned world state through the Renderer snapshot/frame and Visualize resource contracts into a multi-object browser host, with correct resource lifetime, multiple draw/instance support, observer updates, input/lifecycle ownership, and Physics-backed interaction. The existing fixed SoldierField observer API and hand-authored Starbase geometry are useful references, not substitutes for that consumer-owned path.
+
+The source-level existence of a class or sample does not establish that this full end-to-end path is integrated or verified for SingularitySoldiers. The existing issue #2 should be read with this refined boundary.
+
 ## Required technical reconnaissance before implementation
 
 1. **Host decision:** inspect actual ServerApp, AnyApp/ConsoleApp, MyVR, and browser-host capabilities. Prove launch, lifecycle, device input, resource ownership, and deployment fit before choosing the host.
-2. **Scene ingestion:** resolve the existing SingularitySoldiers issue #2 with Visualize. Its current blocker is a supported generic browser/WebGPU scene-content ingestion and host-lifecycle contract; a fixed observer-pose sample is not generic scene submission.
+2. **Scene ingestion:** resolve issue #2 against the actual visualize.browser-submission.v1 exporter/decoder and WebGPU backend. Extend/consume the existing transport rather than inventing a second one. Prove Experience-owned scene snapshots, resource resolution/lifetime, multiple draws/instances, dynamic revisions, and host lifecycle; the current one-draw backend and fixed observer-pose sample are not a complete game scene runtime.
 3. **Renderer path:** trace source/tests from semantic scene entities through observer context, Event Horizon/bucket admission, neutral frame/workload, and the Visualize handoff. Record which stages are implemented, proposed, or missing.
 4. **Physics path:** identify the exact physical models and interfaces needed for camp/world contact, movement, collision, materials, weather, and object handling. Do not turn visual animation into simulated physics.
 5. **GUI path:** establish how semantic GUI trees become in-world screens and panels in the selected host; keep input focus, hit testing, keyboard/touch/controller alternatives, and accessible text representations explicit.
@@ -86,8 +111,8 @@ This is a responsibility map, not a claim that these connections currently exist
 - FSM_API: README and FSM_APILLM.md.
 - FSM_COS: README, Documentation Standard, and Workshop Repositories guide.
 - Renderer: Architecture, Event Horizon Buckets, and Coordination.
-- Visualize: Architecture, Environment and Scene Composition, Bucketed Image Assembly, and Coordination.
-- GUI: README, Spatial GUI Contracts, and Nested Experiences.
+- Visualize: Architecture, Environment and Scene Composition, Bucketed Image Assembly, VisualizerSceneSnapshot, RendererFrameAdapter, VisualizerFrameSubmissionExporter, browser submission decoder/backend, SoldierField, Starbase01, and ArrayFirstWorkload samples.
+- GUI: README, Implementation Status, GuiHub/IGuiHub source, GUI Execution Model, Spatial GUI Contracts, and Nested Experiences.
 - StoryBuilder: Authored Scene/Beat Contract and Cinematic Pages Contract.
 - CiAi: README and current implementation boundary; current repository registration in SingularitySoldiers is not ADP-enabled.
 
