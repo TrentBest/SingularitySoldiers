@@ -27,7 +27,6 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 
 - [Pause point](docs/PAUSE_POINT.md) — current continuation checkpoint, active milestone, upstream blockers, and verification gates.
 - [Branch reconciliation](docs/BRANCH_RECONCILIATION.md) — canonical branch policy and the documented bootstrap exception.
-
 - [Training Barracks architecture](docs/TRAINING_BARRACKS.md) — training modules, gestures, and VR ownership boundaries.
 - [SURPS sourcebook contract](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19) — authoritative schema, registration, ownership, and consumer questions.
 - [Architecture and ownership](docs/ARCHITECTURE.md) — which repository owns simulation, presentation, narrative, and shared capabilities.
@@ -37,9 +36,12 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 - [Human Military History Observatory](docs/HUMAN_MILITARY_HISTORY_ATLAS.md) — full domain vision, global/regional chronology, evidence model, reconstruction pipeline, and historical coverage strategy.
 - [Historical reconstruction profile schema](contracts/historical-reconstruction-profile.v1.schema.json) — versioned contract for source-grounded, time-specific experiences.
 - [Historical reconstruction catalog](data/historical-reconstruction-catalog.v1.json) — first source-checked Yuan campaign profile with six claim-level assertions.
+- [Historical episode contract](docs/HISTORICAL_EPISODE_CONTRACT.md) — versioned episode/chapter/player-loop contract, evidence links, StoryBuilder boundary, and playability gates.
+- [Next Shift episode template](data/episodes/the-next-shift-roman.v1.json) — concept-only template with no selected Roman context or asserted historical details.
+- [Historical episode schema](contracts/historical-episode.v1.schema.json) — JSON Schema 2020-12 contract for episode definitions.
 - [Historical experience and evidence policy](docs/HISTORICAL_EXPERIENCE.md) — sources, scope, uncertainty, and reconstruction boundaries.
 - [Story and campaign coordination](docs/STORY_COORDINATION.md) — StoryBuilder boundaries, historical scale, and continuity workflow.
-- [CiAi integration](docs/CI_AI_INTEGRATION.md) — repository checks, policy reporting, and the deployment gate.
+- [CiAi integration](docs/CI_AI_INTEGRATION.md) — repository checks, policy reporting, and the reusable deployment handoff.
 - [Implementation status](docs/IMPLEMENTATION_STATUS.md) — verified, source-checked, planned, and blocked work.
 - [Visitor flow and accessibility source audit](docs/VISITOR_FLOW_AUDIT.md) — route map, skip paths, keyboard access, and remaining browser/device acceptance.
 - [UML and use-case inventory](docs/UML/README.md) — view coverage, provenance, and visitor goals.
