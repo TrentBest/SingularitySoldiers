@@ -115,8 +115,17 @@ A successful build or artifact upload is not a deployment. Verify provider deplo
 ## Continuation checkpoint — continuous preview and portable multi-host Experience — 2026-12-19
 
 - The owner authorized frequent GitHub Pages publication from `development`. `.github/workflows/pages.yml` now triggers on every push to `development`; manual dispatch remains exact-SHA gated. The pinned CiAi reusable deployer remains the deployment authority.
-- The first push-triggered publish attempt failed during runner setup before any build step, and its deploy job was skipped. A failed-job retry was requested; subsequent pending runs were superseded by newer pushes because the workflow uses a single Pages concurrency group. Do not claim a successful deployment until the latest run's deploy job and live URL are verified.
+- The first push-triggered publish attempt failed during action preparation because the `actions/setup-node` SHA was mistyped; the runner log reported `Unable to resolve action`. The pin was corrected to the verified v4.4.0 commit in `a44887a6e60990b0ccb8e30fe248454a0d860f06`. The Pages artifact inspector was tightened to include both outpost and barracks stylesheets in `9f45288d39797080833489fb89633d516d69e9b1`. Exact-head runs remain queued; do not claim a successful deployment until the latest run's deploy job and live URL are verified.
 - Latest code/documentation commits: `30c2efc8f3572f81646ddc27786f57234384d89d` (push-triggered Pages), `cfd75262f260f7f0ecf53158b549e497ff2514f5` (development preview/host architecture), `0e2ce13071a44985118fc89f3183cf0f3d74d9e2` (documentation index), `10c5ed8eb5215cb5f00a3203ccc7cfed43797694` (README), and `d41587f831dd2119ceda5b4243ffb81de5519db3` (implementation ledger).
 - Canonical portable Experience definition is owned by [Experiences #84](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/84); SingularitySoldiers consumer integration is tracked in [issue #5](https://github.com/TrentBest/SingularitySoldiers/issues/5). Existing AnyApp #65/#72, WebApp #14, MyVR #27/#42, ServerApp #5/#29, and ConsoleApp #3 are reused.
 - The current `experience.declaration.json` remains the StoryBuilder destination declaration; it is not a replacement for the canonical portable Experience manifest. No host-local numeric IDs or repository-local handles are to be embedded in the portable artifact.
 - NuGet remains frozen; no package release, `master` mutation, branch deletion, or ADP enrollment occurred. The observed bootstrap branch discrepancy remains `development` + `main`; do not silently rename or delete either branch.
+
+
+## Continuation checkpoint — action-pin repair and upstream manifest contract — 2026-12-19
+
+- Exact Pages blocker found in runner logs: invalid `actions/setup-node` SHA. Corrected to the verified v4.4.0 commit at `a44887a6e60990b0ccb8e30fe248454a0d860f06`.
+- Pages payload inspection now explicitly requires `assets/outpost.css` and `assets/barracks.css` as well as the other visitor assets at `9f45288d39797080833489fb89633d516d69e9b1`.
+- Current exact-head workflow runs were queued when last inspected. Deployment is not confirmed.
+- Experiences manifest v1 schema exists, but the Experience-level immutable publication identity/hash-byte boundary remains unresolved in Experiences #74. Portable Repository closure/FSM_COS binding remains in Experiences #55 and FSM_COS #51. SingularitySoldiers #5 is sequenced behind those upstream contracts; do not author a local duplicate or invent an Experience ID/hash.
+- NuGet remains frozen. No `master` mutation, branch cleanup, or ADP enrollment. Branch discrepancy remains `development` + `main`.
