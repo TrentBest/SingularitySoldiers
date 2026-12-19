@@ -215,7 +215,7 @@ def main():
         ERRORS.append("DOCUMENTATION_INDEX.md is missing")
     else:
         docs = index.read_text(encoding="utf-8")
-        for required in ("docs/DOMAIN.md", "docs/HISTORICAL_EPISODE_CONTRACT.md", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md", "docs/SURPS_SOURCEBOOKS.md", "docs/CONSUMER_COMPOSITION.md", "docs/PAGES_EXPERIENCE.md", "experience.declaration.json", "integration.html", "consumer-guide.html", "docs/UML/README.md", "docs/UML/INVENTORY.md", "docs/UML/USE_CASES.md"):
+        for required in ("docs/DOMAIN.md", "docs/HISTORICAL_EPISODE_CONTRACT.md", "contracts/historical-episode.v1.schema.json", "data/episodes/the-next-shift-roman.v1.json", "docs/ARCHITECTURE.md", "docs/RECORD_PROVENANCE.md", "docs/STORY_COORDINATION.md", "docs/IMPLEMENTATION_STATUS.md", "docs/SURPS_SOURCEBOOKS.md", "docs/CONSUMER_COMPOSITION.md", "docs/PAGES_EXPERIENCE.md", "experience.declaration.json", "integration.html", "consumer-guide.html", "docs/UML/README.md", "docs/UML/INVENTORY.md", "docs/UML/USE_CASES.md"):
             if required not in docs:
                 ERRORS.append(f"documentation index is missing {required}")
 
