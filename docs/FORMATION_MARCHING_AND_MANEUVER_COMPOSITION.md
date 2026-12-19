@@ -40,7 +40,7 @@ Gestures' provider-driven capability model describes environments exposing versi
 
 That is a promising fit for a formation provider: a formation or drill-ground provider could expose a coordinated procedure and assignable rig roles; a host coordinator would register compatible soldier rigs; Gestures could control/evaluate the supported per-rig motion and shared phases; the authoritative runtime would retain command intent and determine whether the maneuver physically succeeded.
 
-Do not overstate the current implementation. The inspected Gestures development source documents and tests several distinct primitives:
+Do not overstate the current implementation. The latest Gestures development update adds a source-backed `SoldierGestureCatalog` with `soldier.tactical-advance`, `soldier.march`, `soldier.controlled-halt`, and `soldier.salute`. The catalog tests cover stable procedure identity, phase intent, provider-defined tactical anchors, return-to-rest behavior, and stable identity-seeded variation. This gives the consumer a concrete march/halt vocabulary, but does not create a multi-rig provider runtime. The inspected Gestures development source documents and tests several distinct primitives:
 
 - provider target-profile discovery and offer selection;
 - registration profiles and compatibility evaluation;
@@ -51,7 +51,7 @@ Do not overstate the current implementation. The inspected Gestures development 
 - crowd-flow scenario vocabulary;
 - Extremus deterministic population-instance baking.
 
-The Gestures provider architecture document still lists a public provider runtime interface, concrete rig mapping adapter, registration lifecycle store, role qualification ledger, station-capacity allocator, and provider-driven multi-actor execution coordinator as not yet implemented. Extremus is a CPU population-layout reference: it does not evaluate crowd pose sequences, resolve providers, solve paths or spacing, perform collision physics, or create render resources. Treat the broad provider vision as an architecture direction, and each primitive according to its actual tests.
+The Gestures provider architecture document still lists a public provider runtime interface, concrete rig mapping adapter, registration lifecycle store, role qualification ledger, station-capacity allocator, and provider-driven multi-actor execution coordinator as not yet implemented. The new SoldierGestureCatalog is therefore an individual-rig procedure/evaluation seam, not proof that one provider can presently register and control an entire squad. Extremus is a CPU population-layout reference: it does not evaluate crowd pose sequences, resolve providers, solve paths or spacing, perform collision physics, or create render resources. Treat the broad provider vision as an architecture direction, and each primitive according to its actual tests.
 
 ## Formation and maneuver vocabulary
 
@@ -107,7 +107,7 @@ This is a target composition, not a presently verified end-to-end pipeline. The 
 
 ## Requirements for the Gestures collaboration
 
-The useful next upstream proof is not merely another isolated soldier movement keyframe fixture. It is a minimal external-consumer proof of a provider-controlled multi-rig procedure, with a clear boundary between provider coordination and host authority.
+The useful next consumer proof is now a narrow, source-verified individual-rig march/halt procedure sample using the new catalog, followed by a separately gated provider-controlled multi-rig proof when Gestures publishes that runtime contract. Do not skip directly from the catalog to a claimed squad coordinator.
 
 Please establish, using public types and tests:
 
