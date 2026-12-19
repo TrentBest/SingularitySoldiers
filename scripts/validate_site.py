@@ -177,8 +177,7 @@ def main():
         ERRORS.append("consumer-guide.html is missing")
     else:
         consumer_text = consumer_guide_page.read_text(encoding="utf-8")
-        for marker in ("REFERENCE PATTERN", "DISCOVER", "VALIDATE", "ADAPT", "COMPOSE", "PRESENT", "FAIL VISIBLY"):            if marker.lower() not in consumer_text.lower():
-                ERRORS.append(f"Consumer Guide is missing marker: {marker}")
+        for marker in ("REFERENCE PATTERN", "DISCOVER", "VALIDATE", "ADAPT", "COMPOSE", "PRESENT", "FAIL VISIBLY"):            if marker.lower() not in consumer_text.lower():                ERRORS.append(f"Consumer Guide is missing marker: {marker}")
         consumer_parser = SiteParser()
         consumer_parser.feed(consumer_text)
         if not consumer_parser.has_lang or not consumer_parser.has_description:
@@ -357,8 +356,7 @@ def main():
         try:
             declaration = json.loads(experience_json.read_text(encoding="utf-8"))
             valid_claim_classes = {"implemented", "verified", "illustrative", "planned", "fictional framing", "source-attributed; passage-level historical review pending"}            if "2D ray-cast" not in declaration.get("interactionMode", {}).get("fieldExhibit", ""):
-                ERRORS.append("Pages declaration must disclose the current 2D ray-cast field-exhibit limitation")
-            if not any("not a spatial 3D runtime" in claim.get("claim", "") for claim in declaration.get("proof", [])):
+                ERRORS.append("Pages declaration must disclose the current 2D ray-cast field-exhibit limitation")            if not any("not a spatial 3D runtime" in claim.get("claim", "") for claim in declaration.get("proof", [])):
                 ERRORS.append("Pages declaration must distinguish the current canvas prototype from the spatial 3D target")
             if declaration.get("registrationStatus") == "registered" and declaration.get("destinationId") != "singularity-soldiers-archive":
                 ERRORS.append("registered Pages declaration must use the StoryBuilder-assigned destinationId")
@@ -419,7 +417,7 @@ def main():
         for src in atlas_parser.scripts:
             if src.startswith(("https://", "http://")) or not (ROOT / src).is_file():
                 ERRORS.append(f"missing or external historical atlas script: {src}")
-    for required_asset in ("assets/atlas.css", "assets/atlas.js", "data/historical-reconstruction-catalog.v1.json", "contracts/historical-reconstruction-profile.v1.schema.json"):
+    for required_asset in ("assets/atlas.css", "assets/atlas.js", "data/historical-reconstruction-catalog.v1.json", "contracts/historical-reconstruction-profile.v1.schema.json", "contracts/historical-episode.v1.schema.json", "data/episodes/the-next-shift-roman.v1.json", "docs/HISTORICAL_EPISODE_CONTRACT.md"):
         if not (ROOT / required_asset).is_file():
             ERRORS.append(f"historical atlas dependency is missing: {required_asset}")
 
@@ -558,27 +556,3 @@ def main():
                 ERRORS.append(f"reviewed CiAi workstream requires a score and evidence: {item.get('id')}")
     except (OSError, json.JSONDecodeError) as error:
         ERRORS.append(f"CiAi progress declaration is missing or invalid JSON: {error}")
-
-    return report()
-
-def report():
-    if ERRORS:
-        print("SingularitySoldiers validation FAILED")
-        for error in ERRORS:
-            print(f" - {error}")
-        return 1
-    print("SingularitySoldiers validation PASSED")
-    print(" - HTML metadata and IDs")
-    print(" - local links and script assets")
-    print(" - visible fixture warning")
-    print(" - reduced-motion support")
-    print(" - field manual content")
-    print(" - SURPS consumer ownership and reader contract boundary")
-    print(" - Systems Atlas ownership map and consumer composition guide")
-    print(" - StoryBuilder Pages experience contract mapping and registration boundaries")
-    print(" - documentation index coverage")
-    print(" - CiAi manifest and weighted progress declarations")
-    return 0
-
-if __name__ == "__main__":
-    sys.exit(main())
