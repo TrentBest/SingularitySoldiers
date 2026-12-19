@@ -13,7 +13,7 @@ Last refreshed: 2026-12-18
 
 ## Product identity
 
-SingularitySoldiers is the Workshop's soldier-domain consumer and learning experience. It does not own the authoritative war simulation, operational soldier records, roleplaying rules, or fictional canon.
+SingularitySoldiers is the Workshop's Human Military History Observatory: a source-grounded historical archive and time-specific learning/reconstruction experience. It studies people, institutions, service, conflict, material culture, logistics, health, society, geography, technology, consequences, and memory. It does not own the authoritative war simulation, operational soldier records, roleplaying rules, or fictional canon. Its long-term ambition is broad historical coverage, but current catalog coverage remains one source-checked Yuan campaign profile plus six separate source-linked case-study references.
 
 ## Current experience
 
@@ -27,6 +27,12 @@ The active branch contains:
 - Site validator, staging builder, CI, Sith policy, and manual-only Pages workflow.
 
 These are not all live integrations. Consult [Implementation Status](IMPLEMENTATION_STATUS.md) and [Gallery](GALLERY.md) for per-capability evidence.
+
+## Current historical-domain milestone
+
+The new [Human Military History Observatory domain](HUMAN_MILITARY_HISTORY_ATLAS.md), versioned [reconstruction profile schema](../contracts/historical-reconstruction-profile.v1.schema.json), and [catalog](../data/historical-reconstruction-catalog.v1.json) are committed. The catalog currently contains one source-checked Yuan Southern Song campaign profile with six claim-level assertions. [Issue #3](https://github.com/TrentBest/SingularitySoldiers/issues/3) tracks the atlas and reconstruction system. A StoryBuilder collaboration expansion is posted to [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39).
+
+The next domain increment is to normalize the existing six history case studies into the profile contract only after claim-level source review, then introduce regional chronology and claim-review workflows. Do not imply complete global coverage from the observatory title.
 
 ## Primary next implementation milestone
 
@@ -56,4 +62,6 @@ The repository's status ledger records a successful Archive Verification and Sit
 4. Add reproducible tests/validation for the adapter and its failure/fallback behavior.
 5. Complete browser/device/accessibility and historical review on the exact candidate.
 6. Recheck raWWar, StoryBuilder, SURPS, and Gestures contracts before claiming any integration.
-7. Resolve the bootstrap branch exception through repository administration with the owner; the target is exactly two branches.
+7. Normalize the existing historical case studies into reconstruction profiles after claim-level source review; develop regional chronologies without imposing one universal periodization.
+8. Complete full JSON Schema 2020-12 validation and catalog tests in CI.
+9. Resolve the bootstrap branch exception through repository administration with the owner; the target is exactly two branches.
