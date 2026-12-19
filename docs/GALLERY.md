@@ -97,3 +97,14 @@ Open [history.html](../history.html). The approximately 27.5-second opening uses
 **It proves:** a skippable, local cinematic sequence, historical archive navigation, and source links are implemented in source.
 
 **It does not prove:** comprehensive historical coverage, scholarly peer review, or a final visual reconstruction of any one historical soldier.
+
+
+## Exhibit 08 — Human Military History Observatory foundation
+
+**Status: domain and machine-readable content contract implemented; visitor atlas UI not yet implemented.**
+
+The [Human Military History Observatory domain](HUMAN_MILITARY_HISTORY_ATLAS.md) defines a linked, multi-scale historical model spanning people, institutions, service, campaigns, material culture, logistics, health, society, geography, technology, consequences, and memory. It explicitly avoids imposing one universal periodization on all regions. The versioned [reconstruction profile schema](../contracts/historical-reconstruction-profile.v1.schema.json) defines a reusable time- and place-bounded content contract. The [catalog](../data/historical-reconstruction-catalog.v1.json) currently contains one source-checked Yuan Southern Song campaign profile with six claim-level assertions and source locators.
+
+**It proves:** a versioned profile contract and first claim/source-linked catalog entry exist; the Yuan profile explicitly limits its temporal/geographic scope and prohibits unsupported spatial inferences.
+
+**It does not prove:** comprehensive world-history coverage, independent scholarly review, a profile authoring UI, automated full JSON Schema validation, a claim-management workflow, live operational records, or provider-backed spatial reconstruction. The catalog validator currently checks JSON validity, profile/claim identity, claim-to-source references, and the no-geometry-without-design invariant.
