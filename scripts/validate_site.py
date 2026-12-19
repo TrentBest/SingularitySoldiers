@@ -500,8 +500,10 @@ def main():
                 missing_claims = claim_ids - profile_claim_ids
                 if missing_claims:
                     ERRORS.append(f"episode action references missing profile claims: {chapter.get('id')} / {', '.join(sorted(missing_claims))}")
-                if action.get("evidenceClass") in {"documented", "scholarly-interpretation", "reconstruction"} and not claim_ids:
-                    ERRORS.append(f"historical/reconstruction action lacks claim links: {chapter.get('id')} / {action.get('action')}")
+                if action.get("evidenceClass") in {"documented", "scholarly-interpretation", "reconstruction"} and action.get("activation") == "enabled-after-review" and not claim_ids:
+                    ERRORS.append(f"enabled historical/reconstruction action lacks claim links: {chapter.get('id')} / {action.get('action')}")
+                if action.get("evidenceClass") in {"documented", "scholarly-interpretation", "reconstruction"} and selection_status == "source-reviewed" and action.get("activation") != "concept-only" and not claim_ids:
+                    ERRORS.append(f"source-reviewed episode action lacks claim links: {chapter.get('id')} / {action.get('action')}")
                 if action.get("activation") == "enabled-after-review" and (not profile_id or selection_status != "source-reviewed"):
                     ERRORS.append(f"episode action is enabled before its profile is source-reviewed: {chapter.get('id')} / {action.get('action')}")
         story = episode.get("storyBuilder", {})
