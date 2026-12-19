@@ -158,3 +158,26 @@ Do not put renderer-specific meshes, physics payloads, or StoryBuilder canon int
 - Live raWWar integration without its contract.
 - A production 3D implementation that bypasses the Workshop rendering stack.
 - Automatic historical dialogue or generated facts without source review.
+
+
+---
+
+## Architecture gate — superseding implementation assumptions
+
+**Important:** this document began as a product concept before a full Workshop stack review. It is not an approved implementation architecture, and its candidate mechanics must not be read as permission to build a conventional browser game.
+
+The source-checked ownership map, current integration gaps, and required technical reconnaissance are now recorded in [Workshop Stack Review](WORKSHOP_STACK_REVIEW.md). That review governs technical planning wherever this concept document is less precise.
+
+In particular:
+
+- The current HTML/CSS/JavaScript Pages artifact and 2D ray-cast Yuan Host are prototypes, not the target immersive runtime.
+- Do not implement the Lab, historical camp, or shift simulation as a standalone JavaScript game engine or introduce a third-party renderer.
+- FSM_API owns state-machine primitives; the selected host owns the update loop and lifecycle. FSM_COS composes capabilities only when dynamic MicroBundle composition is actually needed.
+- Renderer owns observer-relative representation and visual work policy; Visualize owns image/scene manifestation; Physics owns physical consequences. Renderer refresh cadence must not become authoritative gameplay cadence.
+- GUI owns semantic controls and interaction intent; its in-world manifestation must be proven through the selected host and supported GUI/spatial contracts.
+- StoryBuilder authored beats supply narrative intent and identity, not historical evidence, geometry, or runtime execution.
+- The exact host and generic scene-ingestion path remain unresolved. Resolve SingularitySoldiers issue #2 and inspect actual host/provider source and tests before implementing a spatial scene.
+- CiAi integration is not declared for this repository: .ciai/repository.json currently has adp: null, observerProfile: null, and no declared dependencies. Do not assume ADP orchestration.
+- Pages remains manual-only, undeployed, and gated by exact-head validation, browser/device/accessibility review, historical review, StoryBuilder acceptance, and explicit owner authorization.
+
+The first implementation milestone is therefore **architecture and provider-contract proof**, not the Roman shift itself. Once the Workshop scene, host, state, GUI, physics, and evidence paths are source-verified, the first playable vertical slice can be designed against those real contracts.
