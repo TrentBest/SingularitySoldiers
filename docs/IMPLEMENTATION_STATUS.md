@@ -127,3 +127,10 @@ The next sequence is: complete the historical source review; obtain the raWWar r
 - Updated `barracks.html` and `docs/TRAINING_BARRACKS.md` to describe the corrected command/response distinction and scoring behavior. This remains a local teaching simulation: no Gestures provider, raWWar order, Physics outcome, or qualification is claimed.
 - Source commits: `c7b816f3ceddae7a616ffcc281ca1b4d0a8df6e7`, `dbb8c1a05440c206bae382cc4ff70e01e0a7ef24`, `0b57797f48b918e8a28c526c9c884c5af30f93bf`, `8c4029ed1ed957156135879eb3059d941c137160`. Exact-head Archive Verification and Sith Policy checks are pending for the resulting branch head.
 - StoryBuilder issue #39 still has no authored scene/revision proposal after the formation/maneuver and Next Shift handoffs. No scene IDs, route, or acceptance are fabricated. Pages deployment remains owner-authorized but not dispatched; the available GitHub actions do not expose workflow dispatch. No branch mutation, NuGet publication, or ADP enrollment occurred.
+
+
+## Continuation update — Barracks regression guards — 2026-12-19
+
+- Extended `scripts/validate_site.py` so the Archive Verification gate checks for the one-attempt-per-beat guard, beat-timeout cleanup, separate facing-miss tracking, distinct commanded/responded orientation labels, and the footwork-only accuracy denominator.
+- Reconciled the Barracks reset instruction with the implemented command/response distinction. The training guide and visitor copy now describe the same behavior as the controller.
+- The changes are committed directly to `development`; no feature branch was created. Exact-head Archive Verification and Sith Policy are expected from the push and must pass before this revision is treated as validated.
