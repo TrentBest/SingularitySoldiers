@@ -6,6 +6,7 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 
 - [Workshop Stack Review](docs/WORKSHOP_STACK_REVIEW.md) — source-checked ownership map and required provider/host integration gates for the next immersive experience.
 - [The Next Shift](docs/EXPERIENCE_THE_NEXT_SHIFT.md) — playable historical immersion concept; implementation is explicitly gated on the stack review.
+- [Vindolanda Roman context candidate](docs/ROMAN_CONTEXT_CANDIDATE_VINDOLANDA.md) — preliminary primary-source research; not a selected or playable episode context.
 
 0. [Human Military History Observatory](atlas.html) — interactive entry to the historical domain and source-grounded reconstruction catalog.
 
