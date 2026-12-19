@@ -29,6 +29,9 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 - [Record and event provenance](docs/RECORD_PROVENANCE.md) — identity, event lineage, and the difference between live data, fixtures, and canon.
 - [Machine-readable Pages declaration draft](experience.declaration.json) — registered StoryBuilder destinationId; sourceRevision remains null until review and acceptance.
 - [Pages experience declaration](docs/PAGES_EXPERIENCE.md) — mapping to StoryBuilder's cinematic contract and current registration blockers.
+- [Human Military History Observatory](docs/HUMAN_MILITARY_HISTORY_ATLAS.md) — full domain vision, global/regional chronology, evidence model, reconstruction pipeline, and historical coverage strategy.
+- [Historical reconstruction profile schema](contracts/historical-reconstruction-profile.v1.schema.json) — versioned contract for source-grounded, time-specific experiences.
+- [Historical reconstruction catalog](data/historical-reconstruction-catalog.v1.json) — first source-checked Yuan campaign profile with six claim-level assertions.
 - [Historical experience and evidence policy](docs/HISTORICAL_EXPERIENCE.md) — sources, scope, uncertainty, and reconstruction boundaries.
 - [Story and campaign coordination](docs/STORY_COORDINATION.md) — StoryBuilder boundaries, historical scale, and continuity workflow.
 - [CiAi integration](docs/CI_AI_INTEGRATION.md) — repository checks, policy reporting, and the deployment gate.
@@ -37,6 +40,7 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 - [UML and use-case inventory](docs/UML/README.md) — view coverage, provenance, and visitor goals.
 - [UML inventory matrix](docs/UML/INVENTORY.md) — trace domain concepts to current views and evidence.
 - [Use cases](docs/UML/USE_CASES.md) — visitor goals and evidence.
+- [UC-004 — Build a Time-Specific Historical Experience](docs/UML/UseCases/UC-004-Build-Time-Specific-Historical-Experience.md) — research-to-reconstruction workflow and failure paths.
 
 ## Evidence classes
 
