@@ -29,7 +29,10 @@ The static Pages work is useful as an archive/learning shell and evidence catalo
 | Scene/environment image manifestation and visual backend execution | Visualize | Consume supported scene/content and render-work contracts. Visualize is not historical authority, game logic, physics, or narrative orchestration. |
 | Physical interaction and consequences | Physics | Forces, collisions, material/physical state, and physical models through verified contracts. Physics is not a visual effect layer. |
 | Semantic GUI and interaction intent | GUI | Domain-neutral controls, status, inspectable information, menus, in-world interfaces, and portable interaction semantics. The platform host manifests them. |
-| Host lifecycle, device access, permissions, desktop/VR/browser integration | Actual host capability (to be established) | Select a proven host and its supported lifecycle/device contracts; do not assume ServerApp, AnyApp, MyVR, or a browser path has a capability merely because a repository exists. |
+| Browser Pages host, manifest loading, Experience discovery, browser presentation | WebPage | Best current browser-host candidate: .NET 10 Blazor WebAssembly, manifest-driven FSM_COS composition, browser presentation, and a manual deploy=true Pages workflow. Prove a SingularitySoldiers Experience/artifact integration; do not copy WebPage runtime code into this repo. |
+| Desktop/native host and optional delegated computation | AnyApp | .NET 10 WPF desktop host with Experience manifest selection and FSM_COS composition. It is a candidate for desktop compute/offload, but the RuntimeAssembly-to-FSM_Execution handoff is explicitly still an integration task. |
+| VR device/session and spatial input/display | MyVR | .NET 10 Android ARM64 OpenXR/Vulkan host plus portable core; session/frame pacing/stereo swapchains exist, but there is no Vulkan scene draw or projection layer yet and live controller/hand acquisition is not connected. It is not yet a playable VR host. |
+| Server roles, persistence, governance, remote-compute sessions | ServerApp | Server-side role and remote-compute host; not the visitor-facing scene renderer. Use only through its actual role/session contracts. |
 | CI evidence, repository policy, bounded development coordination | CiAi and owner-approved repository configuration | Exact-SHA build/test/policy/artifact evidence and approved workflow coordination. CiAi does not replace GitHub Actions as evidence authority or grant publication approval. |
 
 ### Important distinctions
@@ -92,9 +95,27 @@ The gap is therefore more precise than “there is no browser/WebGPU path.” A 
 
 The source-level existence of a class or sample does not establish that this full end-to-end path is integrated or verified for SingularitySoldiers. The existing issue #2 should be read with this refined boundary.
 
+
+## Host reconnaissance — source checked on development branches
+
+The host question is no longer “which repository might do this?” The repositories have distinct, source-backed roles:
+
+- **WebPage is the strongest Pages/browser candidate.** Its development README identifies it as the Workshop browser host, built as .NET 10 Blazor WebAssembly. Its Pages workflow builds/validates the artifact and requires a manual owner-controlled dispatch with deploy=true. Its host manifest requests MicroBundles; FSM_COS composes them; WebPage presents the result. Its README explicitly says the public route is not verified until an authorized deployment succeeds and the live experience is inspected. SingularitySoldiers is not currently a WebPage-hosted Experience.
+- **AnyApp is the desktop/native counterpart.** Its development branch targets net10.0-windows/WPF and selects Experience manifests, composes through FSM_COS, and presents through GUI.WPF. The README explicitly tracks the RuntimeAssembly-to-FSM_Execution handoff as incomplete. It is a plausible desktop compute/offload host, not the GitHub Pages host.
+- **MyVR is the VR-device manifestation.** Its development README documents a .NET 10 Android ARM64 OpenXR/Vulkan host and a portable core, with Quest 2 Android build/package evidence. It has session lifecycle, runtime-paced frames, stereo view location, and swapchain image acquisition/wait/release. However, it explicitly has no Vulkan draw path or submitted projection layer yet; live controller/hand acquisition and canonical Experience resolution are also not connected. It is not yet a playable VR rendering host.
+- **ServerApp is a server-role/remote-compute host.** Its development README describes host-side role policy, persistence, governance, and remote-compute sessions. It is not the visitor's scene renderer.
+- **TheSingularityWorkshop.WebApp** has only a minimal README in the inspected repository; the concrete browser-host implementation is in WebPage.
+- **GUI.Core's GuiHub** and **WebPage's SingularityHub/HubRuntime** are distinct concepts and implementations. Do not conflate them. WebPage's current host architecture describes its Hub as the runtime owner, while GUI's own status ledger says its general GUI execution host / Gui.Execute contract is not implemented.
+
+### Implication for SingularitySoldiers Pages
+
+The likely architecture to investigate is a SingularitySoldiers-owned Experience/artifact consumed by the existing WebPage browser host, with the current SingularitySoldiers GitHub Pages site serving as its domain/evidence destination or launch surface only if the WebPage artifact/host contract supports that handoff. The Lab, historical episodes, and debrief must remain Experience-owned content/state, not hard-coded into a duplicate browser runtime.
+
+This is a candidate direction, not a chosen integration. Before changing repositories, prove the WebPage manifest/registry/Experience artifact contract and how its browser host can load the SingularitySoldiers-owned Experience. Also prove how a WebPage-hosted Experience consumes Visualize's versioned browser submission and how input/lifecycle are routed. Do not assume that a static GitHub Pages site can simply host the current WebPage runtime without checking the actual artifact and routing requirements.
+
 ## Required technical reconnaissance before implementation
 
-1. **Host decision:** inspect actual ServerApp, AnyApp/ConsoleApp, MyVR, and browser-host capabilities. Prove launch, lifecycle, device input, resource ownership, and deployment fit before choosing the host.
+1. **Host decision:** prove the WebPage manifest/registry/Experience artifact contract for a SingularitySoldiers Experience. Keep AnyApp as a possible desktop offload host and MyVR as a future VR manifestation only after its Vulkan draw/projection and Experience handoff gaps close; ServerApp remains remote compute, not the scene host.
 2. **Scene ingestion:** resolve issue #2 against the actual visualize.browser-submission.v1 exporter/decoder and WebGPU backend. Extend/consume the existing transport rather than inventing a second one. Prove Experience-owned scene snapshots, resource resolution/lifetime, multiple draws/instances, dynamic revisions, and host lifecycle; the current one-draw backend and fixed observer-pose sample are not a complete game scene runtime.
 3. **Renderer path:** trace source/tests from semantic scene entities through observer context, Event Horizon/bucket admission, neutral frame/workload, and the Visualize handoff. Record which stages are implemented, proposed, or missing.
 4. **Physics path:** identify the exact physical models and interfaces needed for camp/world contact, movement, collision, materials, weather, and object handling. Do not turn visual animation into simulated physics.
@@ -108,6 +129,7 @@ The source-level existence of a class or sample does not establish that this ful
 ## Source references inspected
 
 - SingularitySoldiers: AGENTS.md, Architecture, Pages Experience, Pause Point, .ciai/repository.json, experience.declaration.json, .github/workflows/pages.yml.
+- Hosts: WebPage development README/runtime/Program, AnyApp development README/project, MyVR development README/Quest 2 host record, and ServerApp development README.
 - FSM_API: README and FSM_APILLM.md.
 - FSM_COS: README, Documentation Standard, and Workshop Repositories guide.
 - Renderer: Architecture, Event Horizon Buckets, and Coordination.
