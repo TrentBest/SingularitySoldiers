@@ -5,69 +5,89 @@ Last refreshed: 2026-12-18
 ## Active source and repository state
 
 - Repository: `TrentBest/SingularitySoldiers`
-- Active branch: `development`
-- Observed branch set: `development` + bootstrap `main`; permanent target remains exactly `development` + `master`. `main` is still the default branch, and its current tree contains only README.md.
-- Active development head: follow the live GitHub branch reference rather than pinning a stale SHA in this living checkpoint. The latest source checkpoint before the CiAi documentation clarification was `1c4966916789c2de0778521c472da8a01a4048b6`; its exact-head Archive Verification and Sith Policy runs both passed. The CiAi documentation update is newer and requires its own exact-head checks.
-- No branch rename/deletion, `master` creation, default-branch change, package publication, or Pages deployment was performed in this continuation.
+- Active source branch: `development`
+- Observed refs: `development` + bootstrap `main`; permanent target remains exactly `development` + `master`. `main` remains the default branch and its current tree contains only `README.md`.
+- Latest work in this continuation: CiAi reusable Pages deployment handoff integrated and its documentation reconciled. Exact-head checks for the new commits must be confirmed before treating this revision as verified.
+- No branch rename/deletion, `master` creation, default-branch change, package publication, Pages dispatch, or Pages deployment was performed.
 - Read [Branch Reconciliation](BRANCH_RECONCILIATION.md) before any branch-policy action.
 
 ## Product identity
 
-SingularitySoldiers is the Workshop's Human Military History Observatory: a source-grounded historical archive and time-specific learning/reconstruction experience. It studies people, institutions, service, conflict, material culture, logistics, health, society, geography, technology, consequences, and memory. It does not own the authoritative war simulation, operational soldier records, roleplaying rules, or fictional canon. Its long-term ambition is broad historical coverage, but current catalog coverage remains one source-checked Yuan campaign profile plus six separate source-linked case-study references.
+SingularitySoldiers is the Workshop's source-grounded Human Military History Observatory: an explorable record of how military service, institutions, technology, logistics, society, and human consequences changed across time and place. It owns historical research, evidence, reconstruction profiles, visitor presentation, and experience gameplay. It does not own authoritative raWWar operational simulation, SURPS rules/sourcebook authorship, or StoryBuilder fictional canon.
 
-## Current experience
+The ambition is broad global history; the current reconstruction catalog remains one source-checked Yuan Southern Song campaign profile. Do not imply comprehensive global coverage.
+
+## Current experience and implementation
 
 The active branch contains:
-- Soldiers Across Time historical cinematic/archive.
-- Kublai Yuan Host first-person pseudo-3D reconstruction.
-- Archive Outpost and searchable personnel dossier prototype.
-- Training Barracks marching/facing lesson.
-- Human Military History Observatory visitor entrance with eleven domain lenses and catalog-backed profile/claim/source display.
-- Workshop Systems Atlas, Consumer Guide, Field Manual, and SURPS reader preview.
-- Domain, architecture, provenance, StoryBuilder, historical research, Pages, Gallery, and UML/use-case documentation.
-- Site validator, staging builder, CI, Sith policy, and manual-only Pages workflow.
+- historical archive and Soldiers Across Time cinematic;
+- Kublai Yuan Host first-person 2D ray-cast reconstruction prototype;
+- searchable personnel dossier/archive and explicitly synthetic service fixtures;
+- Training Barracks marching/facing lesson;
+- Human Military History Observatory entrance and catalog-backed profile/claim/source display;
+- Workshop Systems Atlas, Consumer Guide, Field Manual, and SURPS reader preview;
+- reconstruction profile schema/catalog, experience declaration, site validator and staging builder;
+- architecture, provenance, historical research, StoryBuilder, Pages, Gallery, and UML/use-case documentation.
 
-These are not all live integrations. Consult [Implementation Status](IMPLEMENTATION_STATUS.md) and [Gallery](GALLERY.md) for per-capability evidence.
+These are not all live integrations. Consult [Implementation Status](IMPLEMENTATION_STATUS.md) and [Workshop Stack Review](WORKSHOP_STACK_REVIEW.md). The Yuan Host is not a spatial 3D runtime or Renderer/Visualize integration.
 
-## Current historical-domain milestone
+## Primary experience direction: The Next Shift
 
-The new [Human Military History Observatory page](../atlas.html), [domain charter](HUMAN_MILITARY_HISTORY_ATLAS.md), versioned [reconstruction profile schema](../contracts/historical-reconstruction-profile.v1.schema.json), and [catalog](../data/historical-reconstruction-catalog.v1.json) are committed. The page loads the catalog and exposes its six claim records and two sources. The catalog and schema are included in Pages staging; the new visitor page is source-implemented but still requires browser/device/accessibility review. The catalog currently contains one source-checked Yuan Southern Song campaign profile with six claim-level assertions. [Issue #3](https://github.com/TrentBest/SingularitySoldiers/issues/3) tracks the atlas and reconstruction system. A StoryBuilder collaboration expansion is posted to [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39).
+[Issue #4 — The Next Shift](https://github.com/TrentBest/SingularitySoldiers/issues/4) records the new signature experience: begin in the Singularity Lab, experience a failed historical-context experiment, arrive in a historically bounded Roman soldier's circumstances, and make it through the next shift. It is not a combat-first game; ordinary duty, orientation, fatigue, food/water, equipment, trust, care, interruption, and handover are the learning loop.
 
-The next domain increment is to normalize the existing six history case studies into the profile contract only after claim-level source review, then introduce regional chronology and claim-review workflows. Browser/mobile and assistive-technology review of atlas.html is pending. Do not imply complete global coverage from the observatory title.
+The concept is not permission to build a generic browser game. The [Workshop Stack Review](WORKSHOP_STACK_REVIEW.md) is the architecture gate. The selected WebPage host integration and generic Experience-owned scene-ingestion path are not yet proven end-to-end. Do not fabricate a Roman date, location, unit, role, shift duration, ration quantity, dialogue, or operational event. Select the episode context only after source review.
 
-## Primary next implementation milestone
+## Workshop stack boundaries
 
-Continue issue [#2 — provider-backed spatial 3D Yuan Host](https://github.com/TrentBest/SingularitySoldiers/issues/2).
+- FSM_API supplies state/transition primitives; the selected host owns the update loop and lifecycle.
+- FSM_COS resolves and composes requested MicroBundles; it is not the game loop.
+- Renderer owns observer-relative representation, Event Horizon and workload selection.
+- Visualize owns supported scene/frame manifestation. Its versioned browser submission path exists, but the current WebGPU backend remains a bounded first slice, not a complete multi-object world host.
+- Physics owns physical state and consequences; visual animation is not proof of physics.
+- GUI owns semantic interaction; its general execution host and spatial manifestation remain incomplete.
+- StoryBuilder owns authored fictional scene/beat identity and continuity, not historical evidence, geometry, or runtime execution.
+- WebPage is the strongest browser-host candidate (.NET 10 Blazor WebAssembly), but SingularitySoldiers is not yet a WebPage-hosted Experience.
+- AnyApp is a desktop/native host candidate; its RuntimeAssembly-to-FSM_Execution handoff remains incomplete.
+- MyVR has Quest 2 OpenXR/Vulkan session foundations but no Vulkan scene draw/projection layer yet.
+- ServerApp owns server roles and remote-compute sessions, not visitor-facing scene rendering.
 
-The current 2D ray-cast scene is an explicitly limited prototype. Do not replace it with a generic third-party renderer or a locally copied rendering stack. Coordinate with Visualize to establish a supported browser/WebGPU scene-content ingestion and host-lifecycle contract for Experience-owned semantic scene data. The existing fixed Soldier Field observer-pose API is not proof of generic scene submission.
+See [Workshop Stack Review](WORKSHOP_STACK_REVIEW.md) for source references and remaining proof obligations.
 
-Preserve a useful non-FPS fallback and accessible keyboard, touch, pause/exit, reduced-motion, and direct-access paths. Keep historical claims source-attributed and separate from StoryBuilder fiction.
+## StoryBuilder coordination
 
-The proposed [Next Shift](EXPERIENCE_THE_NEXT_SHIFT.md) is concept-only. Read the [Workshop Stack Review](WORKSHOP_STACK_REVIEW.md) before implementation. ADP enrollment is deliberately deferred: `.ciai/repository.json` remains `adp: null`. **CiAi can still assist with release preparation, policy/evidence review, and deployment readiness now; ADP participation is not a prerequisite.** See [CiAi and Workflow Integration](CI_AI_INTEGRATION.md). Do not create an observer profile or enroll this repository until the owner confirms ADP is operational and explicitly chooses enrollment.
+StoryBuilder destination ID `singularity-soldiers-archive` is registered, but destination readiness remains unverified, canonical route is null, and source revision is not accepted/frozen. StoryBuilder's authored-scene-beat.v1 read contract exists and can provide stable authored intent/revision references; it does not provide historical facts or a renderer scene graph.
 
-## Upstream blockers and coordination
+The expanded Human Military History Observatory brief and The Next Shift Roman-episode request are posted to [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39). The fetched issue comments currently show only SingularitySoldiers-authored requests; no StoryBuilder-authored response or accepted scene/beat revision has been observed. Do not claim StoryBuilder acceptance or a mapped cinematic.
 
-- raWWar authoritative soldier/event read contract: [raWWar issue #18](https://github.com/TrentBest/raWWar/issues/18).
-- StoryBuilder destination/cinematic/continuity coordination: [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39); destination ID `singularity-soldiers-archive` is registered, but canonical route/readiness and candidate acceptance must be rechecked.
-- SURPS authoritative sourcebook schema/registry/reader contract: [SURPS issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19).
-- Gestures public consumer contract: [Gestures issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44).
-- Branch/Actions administration: [SingularitySoldiers issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1).
+## CiAi Pages integration
 
-## Verification and deployment gates
+CiAi is assisting with Pages deployment now; ADP enrollment is deliberately deferred. The repository's Pages workflow now builds and validates its own static artifact, uploads `site/`, and calls the pinned CiAi reusable deploy workflow at `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`. This is the existing reusable deployment handoff, not the broader planned `WithPages()` declaration/plan API.
 
-On source revision `1c4966916789c2de0778521c472da8a01a4048b6`, exact-head Archive Verification [50433744198](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50433744198) and Sith Policy [50433744155](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50433744155) both completed successfully. The subsequent CiAi documentation clarification requires fresh exact-head checks.
+The workflow remains `workflow_dispatch` only. No Pages dispatch or deployment was performed. The GitHub Pages policy is not being given a speculative extra environment-approval gate; the manual dispatch remains a distinct owner-controlled operational action. See [CiAi and Workflow Integration](CI_AI_INTEGRATION.md) and [CiAi issue #91](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91).
 
-The repository's Pages workflow is manual-only. Browser/mobile, keyboard, screen-reader, historical-source, StoryBuilder acceptance, public-content review, Pages settings, and exact-head CI evidence remain distinct gates. Do not dispatch Pages until the final candidate has passed the required gates and the owner explicitly approves the deployment.
+`.ciai/repository.json` remains `adp: null` and `observerProfile: null`. Do not create an observer profile or enroll this repository until the owner confirms ADP is operational and explicitly chooses enrollment.
+
+## Verification and release gates
+
+The prior exact-head checks passed on `1c4966916789c2de0778521c472da8a01a4048b6`. The current workflow and documentation changes are newer; their exact-head Archive Verification and Sith Policy results must be checked before declaring the new revision green.
+
+Before the first Pages dispatch:
+- inspect the complete staged `site/` artifact;
+- confirm Pages configuration and `github-pages` environment;
+- complete desktop/mobile browser, keyboard, screen-reader, and reduced-motion review;
+- complete historical-source/reconstruction review;
+- recheck StoryBuilder route/readiness and accepted narrative contribution;
+- run exact-head checks on the final candidate;
+- present the exact SHA, workflow run, artifact, target URL, and known limitations for owner review.
+
+A successful build or artifact upload is not a deployment. After dispatch, verify provider deployment identity, result, URL, and live route separately.
 
 ## Immediate sequence
 
-1. Continue issue #2 and the source-backed Visualize provider/host boundary; do not assume the fixed-scene observer API is generic scene submission.
-2. Build a source-backed consumer adapter only after that contract exists; keep Experience semantic scene content independent of renderer internals.
-3. Update Gallery, Pages declaration, architecture, and status alongside implementation.
-4. Add reproducible tests/validation for the adapter and its failure/fallback behavior.
-5. Complete browser/device/accessibility and historical review on the exact candidate.
-6. Recheck raWWar, StoryBuilder, SURPS, and Gestures contracts before claiming any integration.
-7. Normalize existing historical case studies into reconstruction profiles after claim-level source review; develop regional chronology without imposing one universal periodization.
-8. Complete full JSON Schema 2020-12 validation and catalog tests in CI.
-9. Use CiAi to prepare the exact-SHA release evidence and deployment readiness review. Keep ADP null until the owner explicitly chooses later enrollment.
-10. Resolve the bootstrap branch exception through repository administration with the owner; the target is exactly two branches.
+1. Verify the latest exact-head Actions runs after the CiAi workflow/docs commits.
+2. Inspect the workflow diff and confirm the reusable deployer receives the caller's uploaded Pages artifact.
+3. Continue the source-backed WebPage/Visualize/Renderer host and scene-ingestion proof; do not invent a local renderer or competing browser runtime.
+4. Define the versioned episode contract only after reconciling it with the reconstruction profile and StoryBuilder authored-scene-beat contracts.
+5. Obtain StoryBuilder's actual narrative pattern/scene response; keep its fictional material separately attributed from historical claims.
+6. Complete browser/device/accessibility and historical review before any Pages dispatch.
+7. Keep the branch mismatch visible; do not mutate refs or default branch without owner authorization.
