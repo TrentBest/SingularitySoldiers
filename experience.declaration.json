@@ -138,6 +138,7 @@
     "fieldNotesFocusRestoration": true
   },
   "handoffs": [
+    "atlas.html",
     "history.html#eras",
     "imperial-host.html",
     "index.html",
@@ -154,7 +155,9 @@
     "StoryBuilder destination ID singularity-soldiers-archive is registered; StoryBuilder currently records readiness unverified and canonicalRoute null. Declaration/schema acceptance and sourceRevision freeze remain pending.",
     "StoryBuilder authored-scene-beat.v1 is available as a read-only narrative manifest; no authored fictional scene is currently mapped to this real-world historical exhibit.",
     "Exact-head Archive Verification #384 passed on 22c1fd98f83983c9e6f7f9df4b6c80283664fac4, including static archive/documentation validation, JavaScript syntax checks, and Pages artifact staging/inspection without deployment. Sith Policy #382 completed as a read-only report and still identifies the development + main branch deviation. This evidence refresh does not establish browser/device/screen-reader acceptance, historical source review, StoryBuilder declaration/schema acceptance, sourceRevision freeze, or publication readiness.",
-    "Latest candidate 3f00348c2734df0fa7ef19da465a78bb78767895 passed exact-head Archive Verification #49209257891 and Sith Policy #49209257903. Static archive/documentation validation, JavaScript syntax checks, and Pages artifact staging/inspection passed. Sith Policy remains a read-only report with the development + main branch deviation. This does not establish browser/device/screen-reader acceptance, historical source review, StoryBuilder declaration/schema acceptance, sourceRevision freeze, or publication readiness."
+    "Latest candidate 3f00348c2734df0fa7ef19da465a78bb78767895 passed exact-head Archive Verification #49209257891 and Sith Policy #49209257903. Static archive/documentation validation, JavaScript syntax checks, and Pages artifact staging/inspection passed. Sith Policy remains a read-only report with the development + main branch deviation. This does not establish browser/device/screen-reader acceptance, historical source review, StoryBuilder declaration/schema acceptance, sourceRevision freeze, or publication readiness.",
+    "The Human Military History Observatory visitor entrance is source-implemented and loads the current one-profile reconstruction catalog; desktop/mobile browser, keyboard, and screen-reader review remain outstanding.",
+    "The reconstruction catalog currently contains one source-checked Yuan Southern Song campaign profile; this is not comprehensive global history. The profile schema and catalog are research infrastructure, not a StoryBuilder-authored scene or renderer scene graph."
   ],
   "storyBuilder": {
     "contract": "proposed",
