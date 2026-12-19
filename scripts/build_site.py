@@ -14,6 +14,7 @@ PUBLIC_PAGES = (
     "integration.html",
     "consumer-guide.html",
     "history.html",
+    "atlas.html",
     "imperial-host.html",
 )
 
@@ -31,6 +32,11 @@ def main():
     for name in PUBLIC_PAGES:
         shutil.copy2(ROOT / name, SITE / name)
     shutil.copytree(assets, SITE / "assets")
+    for directory in ("data", "contracts"):
+        source = ROOT / directory
+        if not source.is_dir():
+            raise SystemExit(f"Cannot stage Pages; {directory}/ is missing")
+        shutil.copytree(source, SITE / directory)
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
 
     staged = sorted(path.name for path in SITE.iterdir())
