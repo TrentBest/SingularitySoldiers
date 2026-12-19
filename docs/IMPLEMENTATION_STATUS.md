@@ -266,3 +266,12 @@ The current source revision [\`3f00348c2734df0fa7ef19da465a78bb78767895\`](https
 - Opened [issue #3 — Human Military History Observatory and time-specific reconstruction system](https://github.com/TrentBest/SingularitySoldiers/issues/3). Expanded the spatial 3D issue #2 with the historical semantics/provider boundary. Posted an expanded collaboration brief to [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39).
 - Current evidence class: **implemented contract and catalog; source-checked first profile; visitor atlas and authoring tools planned**. The static validator now checks JSON validity, schema version identity, profile/claim uniqueness, claim-to-source references, and that an un-designed scene does not claim geometry evidence. It does not yet execute a full JSON Schema 2020-12 validator.
 - Exact-head CI and full schema validation remain pending for the latest commits. No Pages deployment, package release, branch mutation, or live integration claim was made.
+
+
+### Human Military History Observatory visitor entrance — 2026-12-18
+
+- Added `atlas.html` as the visitor-facing entrance to the historical observatory. It introduces eleven domain lenses, explains why regional chronologies must not be collapsed into one universal timeline, and presents the evidence-before-spectacle methodology.
+- Added `assets/atlas.css` and `assets/atlas.js`. The page loads the versioned reconstruction catalog and renders its claim ledger, source links, learning objectives, and prohibited reconstruction inferences. Search and lens filters operate on catalog data; an empty result is identified as a research gap, not a historical absence.
+- Updated the Personnel Archive and Soldiers Across Time navigation to expose the observatory. Added the page to Pages staging and included the catalog/schema directories in the staged artifact.
+- Extended static validation for atlas metadata, IDs, links, assets, catalog/schema JSON validity, unique IDs, claim/source references, and reconstruction geometry invariants.
+- Evidence class: **source-implemented visitor UI and catalog rendering; browser/device/accessibility review pending**. This is not a comprehensive world-history catalog or a live simulation. No Pages deployment was performed.
