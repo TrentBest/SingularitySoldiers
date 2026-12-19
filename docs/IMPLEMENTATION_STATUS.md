@@ -116,3 +116,14 @@ The next sequence is: complete the historical source review; obtain the raWWar r
 - StoryBuilder issue #39 has no authored response after the formation/maneuver handoff; no scene/revision/beat IDs are accepted.
 - Exact-head Archive Verification [50460837827](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50460837827) and Sith Policy [50460837831](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50460837831) both passed for `ee87b2a3466f33a366b228bea7fa26bb2a8e8282`. The subsequent documentation head `d6bd6289c19ec38f9efb1bdb5800a1734ee83fb3` also passed exact-head Archive Verification [50462944889](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50462944889): HTML/local-link/documentation validation, all visitor JavaScript syntax checks, and Pages artifact build/inspection succeeded; no deployment occurred.
 - Branches remain `development` + `main`; no branch mutation, package publication, ADP enrollment, Pages dispatch, or deployment occurred.
+
+
+## Continuation update — Barracks drill correctness — 2026-12-19
+
+- Corrected the local marching lesson in `assets/barracks.js`: each cadence beat now accepts at most one in-window footfall attempt; a wrong foot consumes that beat; repeated taps cannot produce multiple successful steps from one pulse; and a beat with no attempt records one missed step.
+- Footwork accuracy now uses successful steps and missed footwork beats only. Missed facing calls are tracked separately so a command-response failure is not silently folded into the footwork percentage.
+- Issuing a facing call now changes the displayed command intent without changing the trainee's current facing. The facing indicator changes only after a correct response. An unanswered call is reported as missed rather than incorrectly described as completed.
+- Pause and reset cancel the outstanding beat timeout, preventing a pre-pause beat callback from recording a miss after the lesson resumes.
+- Updated `barracks.html` and `docs/TRAINING_BARRACKS.md` to describe the corrected command/response distinction and scoring behavior. This remains a local teaching simulation: no Gestures provider, raWWar order, Physics outcome, or qualification is claimed.
+- Source commits: `c7b816f3ceddae7a616ffcc281ca1b4d0a8df6e7`, `dbb8c1a05440c206bae382cc4ff70e01e0a7ef24`, `0b57797f48b918e8a28c526c9c884c5af30f93bf`, `8c4029ed1ed957156135879eb3059d941c137160`. Exact-head Archive Verification and Sith Policy checks are pending for the resulting branch head.
+- StoryBuilder issue #39 still has no authored scene/revision proposal after the formation/maneuver and Next Shift handoffs. No scene IDs, route, or acceptance are fabricated. Pages deployment remains owner-authorized but not dispatched; the available GitHub actions do not expose workflow dispatch. No branch mutation, NuGet publication, or ADP enrollment occurred.
