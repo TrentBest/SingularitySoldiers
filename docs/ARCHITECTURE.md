@@ -44,7 +44,7 @@ StoryBuilder owns the fictional world bible, history, characters, campaigns, sce
 
 - SURPS: shared roleplaying ontology, accepted rules, sourcebook registry/content, and composition. SingularitySoldiers consumes it; it does not author a parallel rules layer.
 - FSM_API: finite-state-machine and state/context primitives, if adopted by raWWar.
-- Gestures: reusable behavior foundations; not a reason to move soldier ownership.
+- Gestures: reusable motion procedures, named-transform evaluation, supported variation, and articulated-motion domain contracts. Soldier intent/formation/tactical state remain raWWar / Experience-owned; see [Gestures Motion Integration](GESTURES_MOTION_INTEGRATION.md). No executable consumer adapter is present yet.
 - Physics: physical interaction and consequences.
 - Renderer: rendering responsibilities.
 - Visualize: visual examples and representation.
