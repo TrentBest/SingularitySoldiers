@@ -29,8 +29,8 @@ Update this ledger whenever source, tests, or deployment state changes. Last evi
 | SURPS consumption | Reader integration preview only; canonical SURPS sourcebook schema/registry/consumer contract not yet verified | [Consumer handoff](SURPS_SOURCEBOOKS.md), [Reader preview](../sourcebooks.html), [SURPS issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19); local manuscript is exploratory input, not a registered book |
 | The Next Shift historical game direction | Concept only; Vindolanda remains an unselected research candidate and the Roman episode template is non-playable; host and provider gates remain open | [Workshop Stack Review](WORKSHOP_STACK_REVIEW.md), [experience concept](EXPERIENCE_THE_NEXT_SHIFT.md), [Vindolanda dossier](ROMAN_CONTEXT_CANDIDATE_VINDOLANDA.md), [issue #4](https://github.com/TrentBest/SingularitySoldiers/issues/4) |
 | Living Soldier Experience | Conceptual architecture direction only; no live raWWar adapter, soldier simulation, multi-scale runtime, or provider-backed scene path | [Living Soldier Experience](LIVING_SOLDIER_EXPERIENCE.md); design reference only, not an implementation claim |
-| Automated site validation | Exact-head Archive Verification passed on `13574a711522d186dc549ba2286b1ef99cc029f5` | [Run 50446173948](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50446173948): HTML/local-link/assets/docs validation, JavaScript syntax checks, and Pages staging inspection passed; no deployment occurred |
-| Sith Policy | Exact-head read-only policy report passed; expected branch mismatch warning remains | [Run 50446173945](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50446173945): observed refs are `development` + `main`, not `development` + `master`; no mutation performed |
+| Automated site validation | Exact-head Archive Verification passed on `066847e5149657f8e442996f90217b2f591efbdd` | [Run 50447377809](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50447377809): HTML/local-link/assets/docs validation, all six visitor scripts including `atlas.js`, and complete Pages payload inspection passed; no deployment occurred |
+| Sith Policy | Exact-head read-only policy report passed; expected branch mismatch warning remains | [Run 50447377730](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50447377730): observed refs are `development` + `main`, not `development` + `master`; no mutation performed |
 | CiAi declarations | Implemented; validation pending | [Manifest](../.ciai/repository.json), [progress](../.ciai/progress.json), [integration boundary](CI_AI_INTEGRATION.md); ADP remains null/disabled |
 | GitHub Pages | Not deployed | Manual-only staging/deployment workflow prepared; no dispatch performed |
 
@@ -59,7 +59,7 @@ A workflow file existing is not proof that it passed. A successful site build is
 - SURPS sourcebook schema/registry/reader contract: [issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19)
 - Gestures public consumer contract: [issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44)
 - Actions startup / branch-policy exception: [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1)
-- Pages workflow: manual-only; the owner authorized deployment after readiness gates, but no deployment dispatch has occurred.
+- Pages workflow: manual-only; the owner authorized deployment after readiness gates. Dispatch now requires the exact reviewed commit SHA as `approved_revision`, validates every visitor script, and inspects the complete staged payload. No deployment dispatch has occurred.
 - Spatial 3D Yuan Host consumer milestone: [issue #2](https://github.com/TrentBest/SingularitySoldiers/issues/2); current pseudo-3D prototype remains the honest fallback until a provider-owned scene-submission contract is available.
 - Living-system architecture: [Living Soldier Experience](LIVING_SOLDIER_EXPERIENCE.md) translates the Bunnies pattern into person/team/unit/force observation while preserving raWWar as operational authority.
 
@@ -74,3 +74,13 @@ A workflow file existing is not proof that it passed. A successful site build is
 - No package publication or branch-policy mutation occurred. NuGet publication remains owner-controlled.
 
 The next sequence is: complete the historical source review; obtain the raWWar read contract before any live soldier adapter; prove the WebPage and Visualize host/scene-ingestion seams with their owners; obtain an actual StoryBuilder-authored proposal; then complete artifact, browser/device/accessibility, and exact-head checks before requesting deployment approval.
+
+
+## Continuation update — 2026-12-19
+
+- Current verified source checkpoint: `066847e5149657f8e442996f90217b2f591efbdd` on `development`.
+- Corrected a malformed escaped-newline sequence in `assets/atlas.js`; the file now contains valid JavaScript source. The earlier CI syntax list omitted this visitor script, so Archive Verification now runs `node --check assets/atlas.js` as well.
+- CI Pages-artifact inspection now requires `atlas.html`, `assets/atlas.css`, `assets/atlas.js`, the historical reconstruction catalog, the Next Shift episode template, and both versioned schemas in addition to the existing visitor pages/assets.
+- The manual Pages workflow now requires `approved_revision` to exactly equal `GITHUB_SHA`, checks all six visitor scripts, and inspects the complete staged payload before uploading it to the pinned CiAi deployment handoff.
+- Exact-head Archive Verification [50447377809](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50447377809) and Sith Policy [50447377730](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50447377730) passed. Branch refs remain `development` + `main`; no branch mutation occurred.
+- Browser/device/screen-reader acceptance and StoryBuilder-authored scene acceptance remain outstanding. Pages has not been dispatched or deployed. ADP remains disabled; no NuGet publication occurred.
