@@ -426,6 +426,7 @@ def main():
             ERRORS.append(f"historical atlas dependency is missing: {required_asset}")
 
     # Historical reconstruction profile contract and source-grounded catalog.
+    catalog = {"profiles": []}
     schema_path = ROOT / "contracts" / "historical-reconstruction-profile.v1.schema.json"
     catalog_path = ROOT / "data" / "historical-reconstruction-catalog.v1.json"
     try:
