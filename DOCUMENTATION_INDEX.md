@@ -4,6 +4,8 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 
 ## Start with the experience
 
+0. [Human Military History Observatory](atlas.html) — interactive entry to the historical domain and source-grounded reconstruction catalog.
+
 1. [Soldiers Across Time](history.html) — opening cinematic and source-aware historical archive.
 2. [Kublai's Yuan Host](imperial-host.html) — first-person Kublai Yuan riverine campaign reconstruction (1274–1276).
 3. [Open the Soldier Archive](index.html) — static browser experience; displayed people are illustrative fixtures until live provenance is implemented.
