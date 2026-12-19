@@ -7,7 +7,7 @@ Last refreshed: 2026-12-18
 - Repository: `TrentBest/SingularitySoldiers`
 - Active source branch: `development`
 - Observed refs: `development` + bootstrap `main`; permanent target remains exactly `development` + `master`. `main` remains the default branch and its current tree contains only `README.md`.
-- Latest work in this continuation: CiAi reusable Pages deployment handoff integrated; historical episode schema/template and cross-reference validation added; documentation reconciled. The episode template remains concept-only and unconfigured.
+- Latest work in this continuation: CiAi reusable Pages deployment handoff integrated; historical episode schema/template and cross-reference validation added; WebPage's external Experience registration gap refined from source; and a preliminary Vindolanda Roman-context research candidate documented. The episode template remains concept-only, unselected, and non-playable.
 - No branch rename/deletion, `master` creation, default-branch change, package publication, Pages dispatch, or Pages deployment was performed.
 - Read [Branch Reconciliation](BRANCH_RECONCILIATION.md) before any branch-policy action.
 
@@ -35,7 +35,7 @@ These are not all live integrations. Consult [Implementation Status](IMPLEMENTAT
 
 [Issue #4 — The Next Shift](https://github.com/TrentBest/SingularitySoldiers/issues/4) records the new signature experience: begin in the Singularity Lab, experience a failed historical-context experiment, arrive in a historically bounded Roman soldier's circumstances, and make it through the next shift. It is not a combat-first game; ordinary duty, orientation, fatigue, food/water, equipment, trust, care, interruption, and handover are the learning loop.
 
-The concept is not permission to build a generic browser game. The [Workshop Stack Review](WORKSHOP_STACK_REVIEW.md) is the architecture gate. The selected WebPage host integration and generic Experience-owned scene-ingestion path are not yet proven end-to-end. Do not fabricate a Roman date, location, unit, role, shift duration, ration quantity, dialogue, or operational event. Select the episode context only after source review.
+The concept is not permission to build a generic browser game. The [Workshop Stack Review](WORKSHOP_STACK_REVIEW.md) is the architecture gate. The selected WebPage host integration and generic Experience-owned scene-ingestion path are not yet proven end-to-end. Do not fabricate a Roman date, location, unit, role, shift duration, ration quantity, dialogue, or operational event. The preliminary [Vindolanda candidate dossier](ROMAN_CONTEXT_CANDIDATE_VINDOLANDA.md) identifies primary tablet evidence (154–157), including a promising 7 March construction work-detail report (Tab. Vindol. 156). The site-period/garrison chronology remains under reconciliation, and no individual soldier/worker or shift length is established. Select the episode context only after further source review.
 
 A provider-neutral [historical episode contract](HISTORICAL_EPISODE_CONTRACT.md), [JSON Schema 2020-12](../contracts/historical-episode.v1.schema.json), and [Next Shift concept template](../data/episodes/the-next-shift-roman.v1.json) now separate episode/chapter/player-loop intent from reconstruction profiles, historical claim IDs, StoryBuilder scene revisions, and host/provider proof. The template is intentionally unconfigured and non-playable; it contains no selected Roman context. The site validator checks profile/claim references, unique chapter identity/order, action activation, and the playability gates.
 
@@ -93,7 +93,7 @@ A successful build or artifact upload is not a deployment. After dispatch, verif
 1. Verify the latest exact-head Actions runs after the CiAi workflow/docs commits.
 2. Inspect the workflow diff and confirm the reusable deployer receives the caller's uploaded Pages artifact.
 3. Continue the source-backed WebPage/Visualize/Renderer host and scene-ingestion proof; do not invent a local renderer or competing browser runtime.
-4. Define the versioned episode contract only after reconciling it with the reconstruction profile and StoryBuilder authored-scene-beat contracts.
+4. Continue the Vindolanda source review (Tab. Vindol. 154–157 and related records); reconcile site-period/garrison chronology; determine whether a documented work detail can support a bounded shift without inventing a player identity, duration, or handover. The versioned episode contract already exists; keep the Roman template unselected until this review passes.
 5. Obtain StoryBuilder's actual narrative pattern/scene response; keep its fictional material separately attributed from historical claims.
 6. Complete browser/device/accessibility and historical review before any Pages dispatch.
 7. Keep the branch mismatch visible; do not mutate refs or default branch without owner authorization.
