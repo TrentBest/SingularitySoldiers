@@ -22,6 +22,7 @@ The active branch contains:
 - Kublai Yuan Host first-person pseudo-3D reconstruction.
 - Archive Outpost and searchable personnel dossier prototype.
 - Training Barracks marching/facing lesson.
+- Human Military History Observatory visitor entrance with eleven domain lenses and catalog-backed profile/claim/source display.
 - Workshop Systems Atlas, Consumer Guide, Field Manual, and SURPS reader preview.
 - Domain, architecture, provenance, StoryBuilder, historical research, Pages, Gallery, and UML/use-case documentation.
 - Site validator, staging builder, CI, Sith policy, and manual-only Pages workflow.
@@ -30,9 +31,9 @@ These are not all live integrations. Consult [Implementation Status](IMPLEMENTAT
 
 ## Current historical-domain milestone
 
-The new [Human Military History Observatory domain](HUMAN_MILITARY_HISTORY_ATLAS.md), versioned [reconstruction profile schema](../contracts/historical-reconstruction-profile.v1.schema.json), and [catalog](../data/historical-reconstruction-catalog.v1.json) are committed. The catalog currently contains one source-checked Yuan Southern Song campaign profile with six claim-level assertions. [Issue #3](https://github.com/TrentBest/SingularitySoldiers/issues/3) tracks the atlas and reconstruction system. A StoryBuilder collaboration expansion is posted to [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39).
+The new [Human Military History Observatory page](../atlas.html), [domain charter](HUMAN_MILITARY_HISTORY_ATLAS.md), versioned [reconstruction profile schema](../contracts/historical-reconstruction-profile.v1.schema.json), and [catalog](../data/historical-reconstruction-catalog.v1.json) are committed. The page loads the catalog and exposes its six claim records and two sources. The catalog currently contains one source-checked Yuan Southern Song campaign profile with six claim-level assertions. [Issue #3](https://github.com/TrentBest/SingularitySoldiers/issues/3) tracks the atlas and reconstruction system. A StoryBuilder collaboration expansion is posted to [issue #39](https://github.com/TrentBest/StoryBuilder/issues/39).
 
-The next domain increment is to normalize the existing six history case studies into the profile contract only after claim-level source review, then introduce regional chronology and claim-review workflows. Do not imply complete global coverage from the observatory title.
+The next domain increment is to normalize the existing six history case studies into the profile contract only after claim-level source review, then introduce regional chronology and claim-review workflows. Browser/mobile and assistive-technology review of atlas.html is pending. Do not imply complete global coverage from the observatory title.
 
 ## Primary next implementation milestone
 
