@@ -151,3 +151,19 @@ This document defines the intended consumer seam and acceptance criteria. It doe
 - [Local Gestures motion integration](GESTURES_MOTION_INTEGRATION.md)
 - [Living Soldier Experience](LIVING_SOLDIER_EXPERIENCE.md)
 - [Training Barracks](TRAINING_BARRACKS.md)
+
+
+## Cadence, calls, and ceremonial sound
+
+Cadence is not decorative audio layered over an animation. It is a coordination signal that can make a shared procedure legible: a common beat/phase reference, an expected response window, and an observable relationship between command, individual motion, and cohort progression. Keep the following clocks and facts separate:
+
+- **Command timing:** when the authoritative runtime issues or revises an order.
+- **Procedure timing:** the Gestures phase/time input used to evaluate a requested motion sample.
+- **Physical timing:** host/Physics observations of actual foot contact, root displacement, collision, and achieved alignment.
+- **Acoustic timing:** when a sound cue is scheduled, emitted, spatialized, attenuated, or actually heard by an observer.
+
+A drum cadence or trumpet call can announce a cue, establish a beat, signal a transition, or provide ceremonial punctuation. It does not itself prove that an order was received, that a soldier moved, or that a formation completed a maneuver. A missed, delayed, masked, or unheard call must not silently advance operational state. Keep call identity, source, intended audience, timing, and delivery/observation status explicit.
+
+**SingularitySFX is the intended Workshop-owned audio domain** for calls, cadence, trumpets, drums, spatial sound, and authored sonic punctuation. The experience should request semantic cues from that domain rather than embedding audio playback logic or asset-specific assumptions in the soldier lesson. StoryBuilder may author when a cue belongs in a scene/beat and its dramatic intent; SingularitySoldiers maps only historically supported calls and instruments to evidence-backed labels; SingularitySFX owns sound realization; host/audio output owns actual delivery. The repository's currently discoverable SFX README exposes no usable consumer API or contract, so this is a composition target—not an implemented dependency or playback claim. Do not invent a package ID, API, sound asset, or historical signal convention.
+
+A memorable presentation can build a layered soundscape: a distant muster call, a clearly audible cadence establishing the march, a change cue before a maneuver, a halt call, then a brief ceremonial or debrief flourish. Those are illustrative scene beats only; actual instrument, rhythm, signal meaning, and period use require historical sourcing or explicit fictional labeling. Provide captions/visual indicators and a silent mode so no critical instruction depends on audio.
