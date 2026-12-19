@@ -71,7 +71,7 @@ The workflow remains `workflow_dispatch` only. No Pages dispatch or deployment w
 
 ## Verification and release gates
 
-The prior exact-head checks passed on `1c4966916789c2de0778521c472da8a01a4048b6`. The current workflow and documentation changes are newer; their exact-head Archive Verification and Sith Policy results must be checked before declaring the new revision green.
+Current `development` candidate: `4bb9ea9a3ac26c3ba574de786d5b51b3ed79cc06`. Exact-head Archive Verification [50435569018](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50435569018) and Sith Policy [50435568957](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50435568957) both completed successfully. Archive Verification passed the static validator (including episode schema/template/profile-claim cross-references), JavaScript syntax checks, and Pages artifact staging/inspection without deployment. Sith Policy passed as a read-only inventory report and still records the `development` + `main` deviation. These checks do not establish browser/device/screen-reader acceptance, historical source review, StoryBuilder acceptance, or a public deployment.
 
 Before the first Pages dispatch:
 - inspect the complete staged `site/` artifact;
