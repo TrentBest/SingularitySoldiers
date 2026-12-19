@@ -556,3 +556,28 @@ def main():
                 ERRORS.append(f"reviewed CiAi workstream requires a score and evidence: {item.get('id')}")
     except (OSError, json.JSONDecodeError) as error:
         ERRORS.append(f"CiAi progress declaration is missing or invalid JSON: {error}")
+
+    return report()
+
+def report():
+    if ERRORS:
+        print("SingularitySoldiers validation FAILED")
+        for error in ERRORS:
+            print(f" - {error}")
+        return 1
+    print("SingularitySoldiers validation PASSED")
+    print(" - HTML metadata and IDs")
+    print(" - local links and script assets")
+    print(" - visible fixture warning")
+    print(" - reduced-motion support")
+    print(" - field manual content")
+    print(" - SURPS consumer ownership and reader contract boundary")
+    print(" - Systems Atlas ownership map and consumer composition guide")
+    print(" - StoryBuilder Pages experience contract mapping and registration boundaries")
+    print(" - documentation index coverage")
+    print(" - CiAi manifest and weighted progress declarations")
+    print(" - historical episode schema, template, and evidence links")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
