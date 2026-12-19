@@ -7,7 +7,7 @@ Last refreshed: 2026-12-18
 - Repository: `TrentBest/SingularitySoldiers`
 - Active branch: `development`
 - Observed branch set: `development` + bootstrap `main`; permanent target remains exactly `development` + `master`. `main` is still the default branch, and its current tree contains only README.md.
-- Latest observed development head at checkpoint: `280ab93aeadba395cf842618d86c4588c62ba255` (last exact-head Archive Verification and Sith Policy runs are linked in Implementation Status).
+- Active development head: follow the live GitHub branch reference rather than pinning a stale SHA in this living checkpoint. Last fully validated implementation candidate: `280ab93aeadba395cf842618d86c4588c62ba255` (Archive Verification and Sith Policy runs are linked in Implementation Status). Later documentation/registration commits require their own exact-head checks.
 - No branch rename/deletion, `master` creation, default-branch change, package publication, or Pages deployment was performed in this continuation.
 - Read [Branch Reconciliation](BRANCH_RECONCILIATION.md) before any branch-policy action.
 
