@@ -1,13 +1,13 @@
 # SingularitySoldiers — Pause Point
 
-Last refreshed: 2026-12-18
+Last refreshed: 2026-12-19
 
 ## Active source and repository state
 
 - Repository: `TrentBest/SingularitySoldiers`
 - Active source branch: `development`
 - Observed refs: `development` + bootstrap `main`; permanent target remains exactly `development` + `master`. `main` remains the default branch and its current tree contains only `README.md`.
-- Latest work in this continuation: CiAi reusable Pages deployment handoff integrated; historical episode schema/template and cross-reference validation added; WebPage's external Experience registration gap refined from source; and a preliminary Vindolanda Roman-context research candidate documented. The episode template remains concept-only, unselected, and non-playable.
+- Latest work in this continuation: CiAi reusable Pages deployment handoff integrated; historical episode schema/template and cross-reference validation added; WebPage's external Experience registration gap refined from source; a preliminary Vindolanda Roman-context research candidate documented; and the Bunnies-to-Soldiers living-system architecture translated into a consumer-owned design note. The episode template remains concept-only, unselected, and non-playable.
 - No branch rename/deletion, `master` creation, default-branch change, package publication, Pages dispatch, or Pages deployment was performed.
 - Read [Branch Reconciliation](BRANCH_RECONCILIATION.md) before any branch-policy action.
 
@@ -39,6 +39,10 @@ The concept is not permission to build a generic browser game. The [Workshop Sta
 
 A provider-neutral [historical episode contract](HISTORICAL_EPISODE_CONTRACT.md), [JSON Schema 2020-12](../contracts/historical-episode.v1.schema.json), and [Next Shift concept template](../data/episodes/the-next-shift-roman.v1.json) now separate episode/chapter/player-loop intent from reconstruction profiles, historical claim IDs, StoryBuilder scene revisions, and host/provider proof. The template is intentionally unconfigured and non-playable; it contains no selected Roman context. The site validator checks profile/claim references, unique chapter identity/order, action activation, and the playability gates.
 
+## Living soldier system direction
+
+[Living Soldier Experience](LIVING_SOLDIER_EXPERIENCE.md) applies the useful Bunnies pattern—stable identity, deterministic state observation, snapshots, aggregate telemetry, and observer-relative detail—to the soldier domain without copying rabbit mechanics or moving simulation ownership. raWWar remains authoritative for operational soldier state; SingularitySoldiers remains a read-only consumer. The Roman Next Shift remains a separate source-grounded historical reconstruction, not a raWWar feed. No live population adapter or multi-scale runtime is implemented.
+
 ## Workshop stack boundaries
 
 - FSM_API supplies state/transition primitives; the selected host owns the update loop and lifecycle.
@@ -63,7 +67,7 @@ A direct source pass on WebPage `development` confirms that `IExperience` curren
 
 StoryBuilder destination ID `singularity-soldiers-archive` is registered, but destination readiness remains unverified, canonical route is null, and source revision is not accepted/frozen. StoryBuilder's authored-scene-beat.v1 read contract exists and can provide stable authored intent/revision references; it does not provide historical facts or a renderer scene graph.
 
-The expanded Human Military History Observatory brief and The Next Shift Roman-episode request are posted to [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39). The fetched issue comments currently show only SingularitySoldiers-authored requests; no StoryBuilder-authored response or accepted scene/beat revision has been observed. Do not claim StoryBuilder acceptance or a mapped cinematic.
+The expanded Human Military History Observatory brief and The Next Shift Roman-episode request are posted to [StoryBuilder issue #39](https://github.com/TrentBest/StoryBuilder/issues/39). The latest fetched comments remain SingularitySoldiers-authored requests; no StoryBuilder-authored response or accepted scene/beat revision has been observed. Do not claim StoryBuilder acceptance or a mapped cinematic.
 
 ## CiAi Pages integration
 
@@ -75,7 +79,7 @@ The workflow remains `workflow_dispatch` only. No Pages dispatch or deployment w
 
 ## Verification and release gates
 
-Last fully verified implementation candidate: `adbd5d909b9814019a7cb78be38fb37ca21aa131`; exact-head Archive Verification [50445145677](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50445145677) and Sith Policy [50445145701](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50445145701) both passed. The subsequent `development` commits through `ae52a97cb28bbbc6a8169b0ee0520210aeceb7fe` are documentation-only (stack registration refinement, Vindolanda source memo/spec/index, and pause-point refresh). At `ae52a97`, Sith Policy [50445196248](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50445196248) passed and Archive Verification [50445196246](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50445196246) was still in progress when this checkpoint was written. No Pages deployment occurred. These checks do not establish browser/device/screen-reader acceptance, completed historical source review, StoryBuilder acceptance, or a public deployment. The repository refs remain `development` + `main`, not the target `development` + `master`.
+At `ab9d2485ff53f78c780008c0a0bcdd0acf37b7dc`, exact-head Archive Verification [50445237668](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50445237668) and Sith Policy [50445237666](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50445237666) both passed. The subsequent commits in this continuation add and index the living-soldier architecture note and refresh implementation documentation; new exact-head checks are required for that documentation tip. No Pages deployment occurred. These checks do not establish browser/device/screen-reader acceptance, completed historical source review, StoryBuilder acceptance, or a public deployment. The repository refs remain `development` + `main`, not the target `development` + `master`.
 
 Before the first Pages dispatch:
 - inspect the complete staged `site/` artifact;
@@ -90,10 +94,10 @@ A successful build or artifact upload is not a deployment. After dispatch, verif
 
 ## Immediate sequence
 
-1. Verify the latest exact-head Actions runs after the CiAi workflow/docs commits.
+1. Verify the latest exact-head Actions runs after the living-soldier documentation updates.
 2. Inspect the workflow diff and confirm the reusable deployer receives the caller's uploaded Pages artifact.
 3. Continue the source-backed WebPage/Visualize/Renderer host and scene-ingestion proof; do not invent a local renderer or competing browser runtime.
 4. Continue the Vindolanda source review (Tab. Vindol. 154–157 and related records); reconcile site-period/garrison chronology; determine whether a documented work detail can support a bounded shift without inventing a player identity, duration, or handover. The versioned episode contract already exists; keep the Roman template unselected until this review passes.
-5. Obtain StoryBuilder's actual narrative pattern/scene response; keep its fictional material separately attributed from historical claims.
+5. Obtain StoryBuilder's actual narrative pattern/scene response; keep its fictional material separately attributed from historical claims. No authored response or accepted revision has yet been observed.
 6. Complete browser/device/accessibility and historical review before any Pages dispatch.
 7. Keep the branch mismatch visible; do not mutate refs or default branch without owner authorization.
