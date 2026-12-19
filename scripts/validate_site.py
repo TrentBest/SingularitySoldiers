@@ -177,8 +177,7 @@ def main():
         ERRORS.append("consumer-guide.html is missing")
     else:
         consumer_text = consumer_guide_page.read_text(encoding="utf-8")
-        for marker in ("REFERENCE PATTERN", "DISCOVER", "VALIDATE", "ADAPT", "COMPOSE", "PRESENT", "FAIL VISIBLY"):
-            if marker.lower() not in consumer_text.lower():
+        for marker in ("REFERENCE PATTERN", "DISCOVER", "VALIDATE", "ADAPT", "COMPOSE", "PRESENT", "FAIL VISIBLY"):            if marker.lower() not in consumer_text.lower():
                 ERRORS.append(f"Consumer Guide is missing marker: {marker}")
         consumer_parser = SiteParser()
         consumer_parser.feed(consumer_text)
@@ -357,8 +356,7 @@ def main():
     else:
         try:
             declaration = json.loads(experience_json.read_text(encoding="utf-8"))
-            valid_claim_classes = {"implemented", "verified", "illustrative", "planned", "fictional framing", "source-attributed; passage-level historical review pending"}
-            if "2D ray-cast" not in declaration.get("interactionMode", {}).get("fieldExhibit", ""):
+            valid_claim_classes = {"implemented", "verified", "illustrative", "planned", "fictional framing", "source-attributed; passage-level historical review pending"}            if "2D ray-cast" not in declaration.get("interactionMode", {}).get("fieldExhibit", ""):
                 ERRORS.append("Pages declaration must disclose the current 2D ray-cast field-exhibit limitation")
             if not any("not a spatial 3D runtime" in claim.get("claim", "") for claim in declaration.get("proof", [])):
                 ERRORS.append("Pages declaration must distinguish the current canvas prototype from the spatial 3D target")
@@ -465,6 +463,67 @@ def main():
                     ERRORS.append(f"profile claims geometry evidence while spatial status is not-designed: {profile.get('id')}")
     except (OSError, json.JSONDecodeError) as error:
         ERRORS.append(f"historical reconstruction schema/catalog is missing or invalid JSON: {error}")
+
+    # Historical episode contract: validate structure and cross-domain evidence references.
+    episode_schema_path = ROOT / "contracts" / "historical-episode.v1.schema.json"
+    episode_path = ROOT / "data" / "episodes" / "the-next-shift-roman.v1.json"
+    try:
+        episode_schema = json.loads(episode_schema_path.read_text(encoding="utf-8"))
+        episode = json.loads(episode_path.read_text(encoding="utf-8"))
+        if episode_schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+            ERRORS.append("historical episode schema must declare JSON Schema 2020-12")
+        if episode_schema.get("properties", {}).get("schemaVersion", {}).get("const") != "singularity-soldiers.historical-episode.v1":
+            ERRORS.append("historical episode schema version is invalid")
+        if episode.get("schemaVersion") != "singularity-soldiers.historical-episode.v1":
+            ERRORS.append("Next Shift episode template schema version is invalid")
+        profiles_by_id = {item.get("id"): item for item in catalog.get("profiles", [])}
+        reconstruction = episode.get("reconstruction", {})
+        profile_id = reconstruction.get("profileId")
+        selection_status = reconstruction.get("selectionStatus")
+        if profile_id is None and selection_status != "unselected":
+            ERRORS.append("an episode without a reconstruction profile must remain unselected")
+        if profile_id is not None and profile_id not in profiles_by_id:
+            ERRORS.append(f"episode references an unknown reconstruction profile: {profile_id}")
+        profile_claim_ids = {
+            item.get("id") for item in profiles_by_id.get(profile_id, {}).get("claims", [])
+        } if profile_id in profiles_by_id else set()
+        chapter_ids = [item.get("id") for item in episode.get("chapters", [])]
+        chapter_sequences = [item.get("sequence") for item in episode.get("chapters", [])]
+        if len(chapter_ids) != len(set(chapter_ids)):
+            ERRORS.append("episode chapter IDs must be unique")
+        if len(chapter_sequences) != len(set(chapter_sequences)):
+            ERRORS.append("episode chapter sequence values must be unique")
+        for chapter in episode.get("chapters", []):
+            for link in chapter.get("evidenceLinks", []):
+                if link.get("claimId") not in profile_claim_ids:
+                    ERRORS.append(f"episode evidence link references a missing profile claim: {chapter.get('id')} / {link.get('claimId')}")
+            for action in chapter.get("playerLoop", []):
+                claim_ids = set(action.get("claimIds", []))
+                missing_claims = claim_ids - profile_claim_ids
+                if missing_claims:
+                    ERRORS.append(f"episode action references missing profile claims: {chapter.get('id')} / {', '.join(sorted(missing_claims))}")
+                if action.get("evidenceClass") in {"documented", "scholarly-interpretation", "reconstruction"} and not claim_ids:
+                    ERRORS.append(f"historical/reconstruction action lacks claim links: {chapter.get('id')} / {action.get('action')}")
+                if action.get("activation") == "enabled-after-review" and (not profile_id or selection_status != "source-reviewed"):
+                    ERRORS.append(f"episode action is enabled before its profile is source-reviewed: {chapter.get('id')} / {action.get('action')}")
+        story = episode.get("storyBuilder", {})
+        if story.get("status") == "accepted" and (not story.get("sceneId") or not story.get("sceneRevisionId")):
+            ERRORS.append("accepted StoryBuilder narrative requires stable scene and revision IDs")
+        readiness = episode.get("readiness", {})
+        if readiness.get("playable") is True:
+            if not profile_id or selection_status != "source-reviewed":
+                ERRORS.append("playable episode requires a source-reviewed reconstruction profile")
+            if story.get("status") != "accepted" or not story.get("sceneId") or not story.get("sceneRevisionId"):
+                ERRORS.append("playable episode requires an accepted StoryBuilder scene revision")
+            for gate in ("historicalReview", "providerHost", "narrativeReview", "accessibilityReview"):
+                if readiness.get(gate) != "passed":
+                    ERRORS.append(f"playable episode has an incomplete readiness gate: {gate}")
+            if any(chapter.get("status") != "ready" for chapter in episode.get("chapters", [])):
+                ERRORS.append("playable episode may contain only ready chapters")
+        elif episode.get("status") in {"ready-for-playtest", "reviewed", "published"}:
+            ERRORS.append("episode status claims playtest/review/publication while readiness.playable is false")
+    except (OSError, json.JSONDecodeError) as error:
+        ERRORS.append(f"historical episode schema/template is missing or invalid JSON: {error}")
 
     manifest_path = ROOT / ".ciai" / "repository.json"
     progress_path = ROOT / ".ciai" / "progress.json"
