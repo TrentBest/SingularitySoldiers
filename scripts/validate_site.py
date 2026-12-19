@@ -252,7 +252,7 @@ def main():
         ERRORS.append("assets/barracks.js is missing")
     else:
         source = barracks_js.read_text(encoding="utf-8")
-        for marker in ("function tick", "function step", "function respondFacing", "setInterval", "pendingFacing"):
+        for marker in ("function tick", "function step", "function respondFacing", "setInterval", "pendingFacing", "attemptTakenThisBeat", "clearTimeout(beatTimeout)", "facingMisses++", "Commanded orientation:", "Responded orientation:", "const total=hits+misses"):
             if marker not in source:
                 ERRORS.append(f"marching drill controller is missing marker: {marker}")
 
