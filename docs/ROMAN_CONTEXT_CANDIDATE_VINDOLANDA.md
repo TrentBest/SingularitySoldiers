@@ -7,7 +7,7 @@ Fictional framing owner: StoryBuilder
 
 ## Candidate in one sentence
 
-Vindolanda on the northern frontier of Roman Britain, with the First Cohort of Tungrians during the late first century CE, is a promising research candidate because its wooden-tablet archive includes military reports, accounts, leave applications, and private correspondence. It is not yet a fully resolved playable setting: the site chronology must be reconciled across sources, and the evidence does not identify a particular soldier's shift or watch. A more promising task-level anchor has emerged in Tab. Vindol. 156: a dated report of work parties assigned to construction and material preparation.
+Vindolanda on the northern frontier of Roman Britain, during the late first-century/early second-century occupation represented by its wooden-tablet archive, is a promising research candidate. The strongest task-level lead is a dated report of work parties assigned to construction and material preparation (Tab. Vindol. 156, RIB Site Period 3, AD 97–105). The specific garrison identity for that work-detail episode, the site-period chronology, and the identity/status of an individual worker still require review; no soldier's shift or watch is established.
 
 ## What the sources establish
 
