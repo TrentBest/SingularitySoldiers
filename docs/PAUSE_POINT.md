@@ -79,7 +79,7 @@ The workflow remains `workflow_dispatch` only. No Pages dispatch or deployment w
 
 ## Verification and release gates
 
-At `ab9d2485ff53f78c780008c0a0bcdd0acf37b7dc`, exact-head Archive Verification [50445237668](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50445237668) and Sith Policy [50445237666](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50445237666) both passed. The subsequent commits in this continuation add and index the living-soldier architecture note and refresh implementation documentation; new exact-head checks are required for that documentation tip. No Pages deployment occurred. These checks do not establish browser/device/screen-reader acceptance, completed historical source review, StoryBuilder acceptance, or a public deployment. The repository refs remain `development` + `main`, not the target `development` + `master`.
+At `13574a711522d186dc549ba2286b1ef99cc029f5`, exact-head Archive Verification [50446173948](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50446173948) and Sith Policy [50446173945](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50446173945) both passed. The Archive Verification job validated HTML/local links/assets/docs, JavaScript syntax, and Pages staging inspection without deployment. The subsequent implementation-ledger refresh is documentation-only and requires its own exact-head checks. No Pages deployment occurred. These checks do not establish browser/device/screen-reader acceptance, completed historical source review, StoryBuilder acceptance, or a public deployment. The repository refs remain `development` + `main`, not the target `development` + `master`.
 
 Before the first Pages dispatch:
 - inspect the complete staged `site/` artifact;
