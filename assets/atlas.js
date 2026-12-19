@@ -30,7 +30,10 @@ function matches(profile) {
  const lensMatch=activeLens==="all" || (lensTerms[activeLens]||[]).some(term=>text.includes(term));
  return lensMatch && (!query || text.includes(query));
 }
-function safeUrl(value) {\n try { const url = new URL(String(value), window.location.href); return url.protocol === "https:" ? url.href : "#"; } catch { return "#"; }\n}\nfunction safe(value) {
+function safeUrl(value) {
+ try { const url = new URL(String(value), window.location.href); return url.protocol === "https:" ? url.href : "#"; } catch { return "#"; }
+}
+function safe(value) {
  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 function render() {
