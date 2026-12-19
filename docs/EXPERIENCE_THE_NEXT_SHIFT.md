@@ -14,6 +14,10 @@ The first episode is **The Next Shift: Roman Soldier**. The player begins as a m
 
 This is an educational survival-and-observation game, not a power fantasy, battle simulator, or glorification of military violence. The core challenge is learning how to function inside a historically specific system with incomplete information.
 
+## Preliminary Roman context research
+
+[Roman context candidate: Vindolanda and the First Cohort of Tungrians](ROMAN_CONTEXT_CANDIDATE_VINDOLANDA.md) records a promising source-rich candidate, including Tab. Vindol. 154, while preserving unresolved dating/garrison questions and the absence of a verified individual shift role. This is research reconnaissance only: the episode template remains unselected and non-playable.
+
 ## Machine-readable episode model
 
 The first versioned episode contract is defined in [HISTORICAL_EPISODE_CONTRACT.md](HISTORICAL_EPISODE_CONTRACT.md), with its [JSON Schema 2020-12](../contracts/historical-episode.v1.schema.json) and [concept-only Roman episode template](../data/episodes/the-next-shift-roman.v1.json). The template records the Lab arrival, incident/arrival, and next-shift learning loop without selecting a Roman date, place, unit, role, or duty routine.
