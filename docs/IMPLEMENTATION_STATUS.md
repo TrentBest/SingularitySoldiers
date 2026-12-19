@@ -32,7 +32,7 @@ Update this ledger whenever source, tests, or deployment state changes. Last evi
 | Automated site validation | Exact-head Archive Verification passed on `fbfa639d76b37db59e6d1609595dbb86ba5dddc6` | [Run 50450957285](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50450957285): current source, documentation, local links/assets, visitor-script syntax, and complete Pages payload validation passed; no deployment occurred |
 | Sith Policy | Exact-head read-only policy report passed; expected branch mismatch warning remains | [Run 50450957251](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50450957251): observed refs are `development` + `main`, not `development` + `master`; no mutation performed |
 | CiAi declarations | Implemented; validation pending | [Manifest](../.ciai/repository.json), [progress](../.ciai/progress.json), [integration boundary](CI_AI_INTEGRATION.md); ADP remains null/disabled |
-| GitHub Pages | Not deployed | Manual-only staging/deployment workflow prepared; no dispatch performed |
+| GitHub Pages | Continuous development preview configured | Every push to `development` invokes the pinned CiAi Pages handoff after validation, visitor-script syntax checks, and complete payload inspection; deployment outcome is tracked separately from build success |
 
 ## Evidence rules
 
@@ -60,7 +60,7 @@ A workflow file existing is not proof that it passed. A successful site build is
 - SURPS sourcebook schema/registry/reader contract: [issue #19](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19)
 - Gestures motion-domain and soldier consumer slice: [Motion Domain](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/blob/development/docs/MOTION_DOMAIN_AND_DIVERGENT_RIGS.md), [Rabbit and Soldier Vertical Slices](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/blob/development/docs/RABBIT_AND_SOLDIER_CONSUMER_VERTICAL_SLICES.md), [consumer contract issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44)
 - Actions startup / branch-policy exception: [issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1)
-- Pages workflow: manual-only; the owner authorized deployment after readiness gates. Dispatch now requires the exact reviewed commit SHA as `approved_revision`, validates every visitor script, and inspects the complete staged payload. No deployment dispatch has occurred.
+- Pages workflow: push-triggered on `development`; each push validates the site, checks every visitor script, inspects the complete staged payload, and invokes the pinned CiAi deployment handoff. Manual dispatch still requires exact `approved_revision`.
 - Spatial 3D Yuan Host consumer milestone: [issue #2](https://github.com/TrentBest/SingularitySoldiers/issues/2); current pseudo-3D prototype remains the honest fallback until a provider-owned scene-submission contract is available.
 - Living-system architecture: [Living Soldier Experience](LIVING_SOLDIER_EXPERIENCE.md) translates the Bunnies pattern into person/team/unit/force observation while preserving raWWar as operational authority.
 
@@ -71,7 +71,7 @@ A workflow file existing is not proof that it passed. A successful site build is
 - The new [Living Soldier Experience](LIVING_SOLDIER_EXPERIENCE.md) is an architecture direction only. It does not add a live raWWar adapter, soldier simulation, Renderer/Visualize integration, or a playable game.
 - StoryBuilder destination ID `singularity-soldiers-archive` is registered, but readiness is unverified, `canonicalRoute` is null, and no StoryBuilder-authored response or accepted scene revision has been observed on issue #39.
 - The Vindolanda Roman context remains a research candidate; the episode template is unselected and non-playable. Do not infer a player identity, unit, shift duration, duty sequence, or handover.
-- CiAi reusable Pages deployment handoff is configured and remains `workflow_dispatch` only. No Pages dispatch or deployment occurred. ADP remains unenrolled (`adp: null`, `observerProfile: null`).
+- CiAi reusable Pages deployment handoff is configured for every `development` push. ADP remains unenrolled (`adp: null`, `observerProfile: null`).
 - No package publication or branch-policy mutation occurred. NuGet publication remains owner-controlled.
 
 The next sequence is: complete the historical source review; obtain the raWWar read contract before any live soldier adapter; prove the WebPage and Visualize host/scene-ingestion seams with their owners; obtain an actual StoryBuilder-authored proposal; then complete artifact, browser/device/accessibility, and exact-head checks before requesting deployment approval.
@@ -82,7 +82,7 @@ The next sequence is: complete the historical source review; obtain the raWWar r
 - Current verified source checkpoint: `58e138e720963cd24a23846ef274e5dd5fbc030d` on `development`.
 - Corrected a malformed escaped-newline sequence in `assets/atlas.js`; the file now contains valid JavaScript source. The earlier CI syntax list omitted this visitor script, so Archive Verification now runs `node --check assets/atlas.js` as well.
 - CI Pages-artifact inspection now requires `atlas.html`, `assets/atlas.css`, `assets/atlas.js`, the historical reconstruction catalog, the Next Shift episode template, and both versioned schemas in addition to the existing visitor pages/assets.
-- The manual Pages workflow now requires `approved_revision` to exactly equal `GITHUB_SHA`, checks all six visitor scripts, and inspects the complete staged payload before uploading it to the pinned CiAi deployment handoff.
+- Push-triggered Pages publication uses the pushed `GITHUB_SHA`; manual dispatch remains exact-SHA gated. Both paths check all visitor scripts and inspect the complete staged payload before the pinned CiAi handoff.
 - Exact-head Archive Verification [50447446731](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50447446731) and Sith Policy [50447446761](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50447446761) passed. Branch refs remain `development` + `main`; no branch mutation occurred.
 - Browser/device/screen-reader acceptance and StoryBuilder-authored scene acceptance remain outstanding. Pages has not been dispatched or deployed. ADP remains disabled; no NuGet publication occurred.
 
@@ -141,3 +141,13 @@ The next sequence is: complete the historical source review; obtain the raWWar r
 - Existing cross-reference checks remain in place for profile IDs, claim IDs, source IDs, chapter identity/order, StoryBuilder acceptance metadata, and playability gates; schema validation supplements rather than replaces those domain invariants.
 - The Next Shift template remains intentionally unselected and non-playable. This change strengthens the contract gate without inventing a Roman context or relaxing any historical, provider, narrative, or accessibility requirement.
 - Exact-head Archive Verification [run 50536072034](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50536072034) and Sith Policy [run 50536072012](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50536072012) both passed on `5239c2078939ea94feadcfeab5d5cc72151674d7`. The Archive Verification run installed the pinned validator, passed the full site/schema checks, passed all visitor-script syntax checks, and built/inspected the Pages artifact without deployment. The next documentation-only ledger update requires its own exact-head check.
+
+
+## Continuation update — continuous development preview and portable Experience handoff — 2026-12-19
+
+- The owner explicitly authorized frequent GitHub Pages publication from `development` so the live prototype can be inspected while it evolves. The Pages workflow now runs on every push to `development`; manual dispatch remains available and exact-SHA gated. No NuGet release, `master` mutation, or ADP enrollment is included.
+- Workflow change committed as `30c2efc8f3572f81646ddc27786f57234384d89d`. The first push-triggered Publish Soldier Archive attempt failed in the runner's initial `Set up job` step before any build step ran; the deploy job was skipped. A failed-job retry was requested, and subsequent documentation pushes triggered fresh exact-head preview runs. Deployment is not reported as successful until the reusable CiAi deploy job reports success.
+- Added [Development Preview and Multi-Host Experience](DEVELOPMENT_PREVIEW.md) and indexed it. The document distinguishes canonical portable Experience ownership from host-specific manifestation and preserves the static Pages preview during migration.
+- Reused existing host work rather than creating parallel designs: AnyApp #65/#72, WebApp #14, MyVR #27/#42, ServerApp #5/#29, and FSM_API.ConsoleApp #3.
+- Opened [Experiences #84](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/84) for the canonical SingularitySoldiers portable Experience definition and [SingularitySoldiers #5](https://github.com/TrentBest/SingularitySoldiers/issues/5) for this repository's consumer integration. The existing StoryBuilder destination declaration is not being misrepresented as the canonical portable Experience manifest.
+- Updated README and documentation index to reflect the continuous preview and shared-host direction. Current work remains consumer-side; no live raWWar soldier feed, StoryBuilder-authored scene, spatial 3D provider integration, or SURPS reader contract is claimed.
