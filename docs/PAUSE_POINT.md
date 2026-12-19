@@ -55,6 +55,10 @@ A provider-neutral [historical episode contract](HISTORICAL_EPISODE_CONTRACT.md)
 
 See [Workshop Stack Review](WORKSHOP_STACK_REVIEW.md) for source references and remaining proof obligations.
 
+## Refined WebPage registration finding
+
+A direct source pass on WebPage `development` confirms that `IExperience` currently describes composition metadata rather than owning a generic lifecycle. Its injected `WorkshopExperienceCatalog` currently registers Living GUI only; the separate `WorkshopCompositionCatalog` uses explicit MicroBundle factories; and the heartbeat adapter still delegates to the preserved `PageFSM`. WebPage's Experiences README describes external configured Experiences as an architectural possibility, but the concrete browser-host path for a consumer-owned Experience is not yet demonstrated. See [Workshop Stack Review](WORKSHOP_STACK_REVIEW.md) for the source-level distinction and required extension contract.
+
 ## StoryBuilder coordination
 
 StoryBuilder destination ID `singularity-soldiers-archive` is registered, but destination readiness remains unverified, canonical route is null, and source revision is not accepted/frozen. StoryBuilder's authored-scene-beat.v1 read contract exists and can provide stable authored intent/revision references; it does not provide historical facts or a renderer scene graph.
