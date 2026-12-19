@@ -20,6 +20,9 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 
 ## Understand the system
 
+- [Pause point](docs/PAUSE_POINT.md) — current continuation checkpoint, active milestone, upstream blockers, and verification gates.
+- [Branch reconciliation](docs/BRANCH_RECONCILIATION.md) — canonical branch policy and the documented bootstrap exception.
+
 - [Training Barracks architecture](docs/TRAINING_BARRACKS.md) — training modules, gestures, and VR ownership boundaries.
 - [SURPS sourcebook contract](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/issues/19) — authoritative schema, registration, ownership, and consumer questions.
 - [Architecture and ownership](docs/ARCHITECTURE.md) — which repository owns simulation, presentation, narrative, and shared capabilities.
