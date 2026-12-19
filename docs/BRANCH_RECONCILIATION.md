@@ -1,6 +1,6 @@
 # Branch Reconciliation
 
-Last inspected: 2026-12-18
+Last inspected: 2026-12-18 (after historical observatory implementation)
 
 ## Canonical policy
 
@@ -14,13 +14,14 @@ The repository currently has an administrative bootstrap exception and does not 
 
 | Branch | Observed head | Role / disposition |
 |---|---|---|
-| `development` | `ee9e37fef72f29bf0cd3d98bc465010b6f3cca9d` | Active source; preserve and continue work here. |
-| `main` | `a24ed2b7a79497a770ecea6cd20795c0da725791` | Initial bootstrap README / administrative exception; preserve until owner resolves default-branch and rename constraints. |
+| `development` | `280ab93aeadba395cf842618d86c4588c62ba255` | Active source; contains the historical observatory domain, profile schema/catalog, visitor atlas, validation, and coordination updates. |
+| `main` | `bd1236d9d682d0d23454cac86532661c909d029c` | Default-branch bootstrap exception; current tree contains only README.md. Preserve until owner resolves default-branch and rename constraints. |
 
 ## Reconciliation findings
 
 - The `main` README explicitly points contributors to `development` and documents the intended `development` + `master` policy.
 - The full consumer experience, domain documentation, validation scripts, CI, Sith reporting, and Pages workflow are on `development`.
+- During the historical atlas work, two development files were briefly committed to `main`; both were immediately removed. The current `main` tree has only README.md. The commits remain in main's history, but no active implementation files remain there.
 - No evidence in this inspection supports treating `main` as a second active implementation stream.
 - The previous issue #1 records that the connected GitHub capability did not expose branch rename/delete or default-branch administration. Recheck current repository administration capability before action; do not assume the old limitation remains unchanged.
 - Do not create `master` until the bootstrap `main` exception can be reconciled without temporarily expanding the branch set or losing the intended published baseline.
@@ -39,4 +40,4 @@ The repository currently has an administrative bootstrap exception and does not 
 4. Have the owner perform the rename/default-branch transition and verify exactly `development` and `master` remain.
 5. Re-run Sith Policy and record the resulting evidence.
 
-No branch was created, renamed, force-updated, or deleted during this inspection.
+No branch was created, renamed, force-updated, or deleted during this inspection. The two temporary files on `main` were removed; no source implementation remains on that branch.
