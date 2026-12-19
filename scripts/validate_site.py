@@ -398,7 +398,7 @@ def main():
         ERRORS.append("atlas.html is missing")
     else:
         atlas_text = atlas.read_text(encoding="utf-8")
-        for marker in ("Human Military History Observatory", "data-historical", "profile-search", "profile-list", "prefers-reduced-motion"):
+        for marker in ("Human Military History Observatory", "data-lens", "profile-search", "profile-list"):
             if marker.lower() not in atlas_text.lower():
                 ERRORS.append(f"historical atlas page is missing marker: {marker}")
         atlas_parser = SiteParser()
@@ -407,6 +407,9 @@ def main():
             ERRORS.append("historical atlas requires language and description metadata")
         if "assets/atlas.css" not in atlas_text or "assets/atlas.js" not in atlas_text:
             ERRORS.append("historical atlas stylesheet or script is not linked")
+        atlas_css = ROOT / "assets" / "atlas.css"
+        if atlas_css.is_file() and "prefers-reduced-motion" not in atlas_css.read_text(encoding="utf-8"):
+            ERRORS.append("historical atlas CSS must include prefers-reduced-motion treatment")
         if len(atlas_parser.ids) != len(set(atlas_parser.ids)):
             ERRORS.append("historical atlas contains duplicate HTML IDs")
         for tag, href in atlas_parser.links:
