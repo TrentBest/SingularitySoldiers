@@ -6,7 +6,7 @@
   const lights = ["beat-a","beat-b","beat-c","beat-d"].map($);
   const callSequence = ["left","right","front","about","right","front","left","about"];
   const arrows = {front:"↑",left:"←",right:"→",about:"↓"};
-  let active=false, timer=null, beat=0, expected="left", steps=0, hits=0, misses=0, streak=0, best=0, callCount=0, pendingFacing=null, lastBeatAt=0, interval=60000/80, beatWindow=210, facingIndex="front", attemptTakenThisBeat=false;
+  let active=false, timer=null, beatTimeout=null, beat=0, expected="left", steps=0, hits=0, misses=0, streak=0, best=0, callCount=0, pendingFacing=null, lastBeatAt=0, interval=60000/80, beatWindow=210, facingIndex="front", attemptTakenThisBeat=false, facingMisses=0;
   function setFeedback(message){$("feedback").textContent=message;}
   function updateMetrics(){ $("steps").textContent=steps; $("streak").textContent=streak; const total=hits+misses; $("accuracy").textContent=total?Math.round(hits/total*100)+"%":"—"; }
   function enableControls(on){left.disabled=!on;right.disabled=!on;facingButtons.forEach(button=>button.disabled=!on);}
@@ -15,12 +15,12 @@
   function face(direction){facingIndex=direction;$("facing-indicator").textContent=arrows[direction];$("formation-hint").textContent="Responded orientation: "+direction.toUpperCase()+". Hold your interval.";}
   function issueFacingCall(){pendingFacing=callSequence[callCount%callSequence.length];callCount++;$("call-title").textContent="FACE "+pendingFacing.toUpperCase()+"!";$("call-copy").textContent="Respond to the instructor's facing call. Select the matching direction before the next call."; $("facing-prompt").textContent="COMMAND ACTIVE: FACE "+pendingFacing.toUpperCase();$("formation-hint").textContent="Commanded orientation: "+pendingFacing.toUpperCase()+". Current facing remains "+facingIndex.toUpperCase()+" until you respond.";setFeedback("Facing call issued: "+pendingFacing.toUpperCase()+". Respond using the command controls.");}
   function tick(){
-    beat++;lastBeatAt=performance.now();attemptTakenThisBeat=false;setTimeout(()=>{if(active&&!attemptTakenThisBeat){misses++;streak=0;updateMetrics();setFeedback("Missed "+expected+" foot. Rejoin the next beat; keep alternating.");}},beatWindow);lights.forEach((light,index)=>light.classList.toggle("on",index===((beat-1)%4)));
+    beat++;lastBeatAt=performance.now();attemptTakenThisBeat=false;clearTimeout(beatTimeout);beatTimeout=setTimeout(()=>{if(active&&!attemptTakenThisBeat){misses++;streak=0;updateMetrics();setFeedback("Missed "+expected+" foot. Rejoin the next beat; keep alternating.");}},beatWindow);lights.forEach((light,index)=>light.classList.toggle("on",index===((beat-1)%4)));
     $("pulse").classList.remove("tick");void $("pulse").offsetWidth;$("pulse").classList.add("tick");
     $("phase").textContent="DRILL ACTIVE / BEAT "+beat;
     if(beat%4===1){$("call-title").textContent="Keep the cadence."; $("call-copy").textContent="Alternate feet on each pulse. Watch the ghost foot cue and maintain a steady interval.";}
     if(beat%8===1&&beat>1)issueFacingCall();
-    if(beat%8===0&&pendingFacing){const missed=pendingFacing;pendingFacing=null;misses++;streak=0;$("call-title").textContent="No response recorded.";$("facing-prompt").textContent="Facing call missed. Await the next instruction.";updateMetrics();setFeedback("No response to FACE "+missed.toUpperCase()+". The commanded orientation was not achieved.");}
+    if(beat%8===0&&pendingFacing){const missed=pendingFacing;pendingFacing=null;facingMisses++;$("call-title").textContent="No response recorded.";$("facing-prompt").textContent="Facing call missed. Await the next instruction.";updateMetrics();setFeedback("No response to FACE "+missed.toUpperCase()+". The commanded orientation was not achieved.");}
     cueFoot();
   }
   function step(foot){
@@ -42,9 +42,9 @@
     else{setFeedback("Not that direction. Instructor called "+pendingFacing.toUpperCase()+".");}
   }
   function begin(){
-    if(active){active=false;clearInterval(timer);timer=null;start.textContent="RESUME DRILL ↗";$("phase").textContent="PAUSED";enableControls(false);setFeedback("Drill paused. Resume when ready.");return;}
+    if(active){active=false;clearInterval(timer);clearTimeout(beatTimeout);timer=null;beatTimeout=null;start.textContent="RESUME DRILL ↗";$("phase").textContent="PAUSED";enableControls(false);setFeedback("Drill paused. Resume when ready.");return;}
     active=true;enableControls(true);start.textContent="PAUSE DRILL";$("phase").textContent="DRILL ACTIVE";$("call-title").textContent="Step off."; $("call-copy").textContent="Left foot first. Match the pulse, then alternate.";lastBeatAt=performance.now();timer=setInterval(tick,interval);tick();setFeedback("Drill underway. Lead with your left foot.");}
-  function restart(){active=false;clearInterval(timer);timer=null;beat=steps=hits=misses=streak=best=callCount=0;expected="left";pendingFacing=null;lastBeatAt=0;facingIndex="front";attemptTakenThisBeat=false;enableControls(false);start.textContent="BEGIN DRILL ↗";$("phase").textContent="STANDBY";$("call-title").textContent="At ease.";$("call-copy").textContent="Press Begin Drill when you are ready. Watch the cadence indicator before taking your first step.";$("facing-prompt").textContent="When a facing call is issued, respond with the matching direction. The formation ghost will show the target orientation.";lights.forEach(x=>x.classList.remove("on"));$("player-ghost").style.transform="translate(-50%,-50%)";$("facing-indicator").textContent=arrows.front;$("formation-hint").textContent="Stand on the marked position, facing forward.";cueFoot();updateMetrics();setFeedback("Instructor standing by. This exercise uses a visual metronome; no sound or motion sensor is required.");}
+  function restart(){active=false;clearInterval(timer);clearTimeout(beatTimeout);timer=null;beatTimeout=null;beat=steps=hits=misses=streak=best=callCount=facingMisses=0;expected="left";pendingFacing=null;lastBeatAt=0;facingIndex="front";attemptTakenThisBeat=false;enableControls(false);start.textContent="BEGIN DRILL ↗";$("phase").textContent="STANDBY";$("call-title").textContent="At ease.";$("call-copy").textContent="Press Begin Drill when you are ready. Watch the cadence indicator before taking your first step.";$("facing-prompt").textContent="When a facing call is issued, respond with the matching direction. The formation ghost will show the target orientation.";lights.forEach(x=>x.classList.remove("on"));$("player-ghost").style.transform="translate(-50%,-50%)";$("facing-indicator").textContent=arrows.front;$("formation-hint").textContent="Stand on the marked position, facing forward.";cueFoot();updateMetrics();setFeedback("Instructor standing by. This exercise uses a visual metronome; no sound or motion sensor is required.");}
   left.addEventListener("click",()=>step("left"));right.addEventListener("click",()=>step("right"));
   facingButtons.forEach(button=>button.addEventListener("click",()=>respondFacing(button.dataset.facing)));
   start.addEventListener("click",begin);reset.addEventListener("click",restart);
