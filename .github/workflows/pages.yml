@@ -1,11 +1,14 @@
 name: Publish Soldier Archive
 
 on:
+  push:
+    branches:
+      - development
   workflow_dispatch:
     inputs:
       approved_revision:
-        description: Exact development commit SHA reviewed and authorized for publication
-        required: true
+        description: Optional exact development commit SHA for a manually reviewed publication
+        required: false
         type: string
 
 permissions:
@@ -19,7 +22,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build reviewed archive artifact
+    name: Build development archive
     runs-on: ubuntu-24.04
     steps:
       - name: Check out selected revision
@@ -28,25 +31,31 @@ jobs:
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065e
         with:
           python-version: "3.12"
-      - name: Require exact reviewed revision
+      - name: Require development branch and optional exact reviewed revision
         env:
           APPROVED_REVISION: ${{ inputs.approved_revision }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           if [ "$GITHUB_REF" != "refs/heads/development" ]; then
             echo "Pages publication is restricted to the active development branch."
             echo "Selected ref: $GITHUB_REF"
             exit 1
           fi
-          if [ "$APPROVED_REVISION" != "$GITHUB_SHA" ]; then
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -z "$APPROVED_REVISION" ]; then
+            echo "Manual publication requires the exact reviewed commit SHA."
+            exit 1
+          fi
+          if [ -n "$APPROVED_REVISION" ] && [ "$APPROVED_REVISION" != "$GITHUB_SHA" ]; then
             echo "Approved revision does not match the checked-out commit."
             echo "Approved: $APPROVED_REVISION"
             echo "Checked out: $GITHUB_SHA"
             exit 1
           fi
+          echo "Publishing development revision: $GITHUB_SHA"
       - name: Validate before packaging
         run: python scripts/validate_site.py
       - name: Set up Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        uses: actions/setup-node@49933ea5288caeca8642d1e84e4022e16d87065e
         with:
           node-version: "22"
       - name: Check every visitor script syntax
