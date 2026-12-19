@@ -1,0 +1,223 @@
+{
+  "catalogVersion": "singularity-soldiers.historical-reconstruction-catalog.v1",
+  "schema": "../contracts/historical-reconstruction-profile.v1.schema.json",
+  "profiles": [
+    {
+      "schemaVersion": "singularity-soldiers.historical-reconstruction-profile.v1",
+      "id": "yuan-southern-song-1274-1276",
+      "title": "Kublai Khan's Southern Song Campaign — Opening Phase",
+      "kind": "campaign",
+      "status": "source-checked",
+      "temporalScope": {
+        "label": "Opening phase of the Yuan Southern Song conquest",
+        "start": 1274,
+        "end": 1276,
+        "calendar": "Gregorian-equivalent year labels used for orientation; source chronology should be retained at claim level",
+        "precision": "year",
+        "notes": "The conquest was completed in 1279. This profile addresses the opening campaign phase only and must not be merged with Genghis Khan's earlier Khwarazmian campaign."
+      },
+      "geography": {
+        "label": "Southern Song China and the Yangtze riverine theatre",
+        "regions": [
+          "Southern Song China",
+          "Yangtze river system"
+        ],
+        "siteStatus": "approximate-region",
+        "notes": "No surveyed camp plan, precise landmark coordinates, or measured formation layout is established by this profile."
+      },
+      "summary": "A bounded historical learning profile for the opening phase of Kublai Khan's campaign against the Southern Song. It examines command, intelligence, riverine mobility, naval construction, specialist labor, mixed imperial participation, and campaign sustainment while keeping source-attributed claims separate from schematic spatial choices.",
+      "scopeAndExclusions": [
+        "Does not describe the entire Yuan military establishment.",
+        "Does not claim a complete ethnic or unit roster.",
+        "Does not establish exact troop counts at a specific camp or battle.",
+        "Does not provide camp coordinates, vessel dimensions, formation geometry, or individual biographies.",
+        "Does not claim that the campaign force was the largest army ever assembled."
+      ],
+      "themes": [
+        "command-and-coordination",
+        "intelligence",
+        "riverine-mobility",
+        "naval-construction",
+        "specialist-labor",
+        "mixed-imperial-participation",
+        "campaign-sustainment",
+        "historical-uncertainty"
+      ],
+      "claims": [
+        {
+          "id": "1274-campaign-levy",
+          "statement": "Christopher P. Atwood reports that Qubilai launched a full-scale offensive in March 1274 with 100,000 men.",
+          "evidenceClass": "secondary-source",
+          "sourceIds": [
+            "atwood-encyclopedia-2004"
+          ],
+          "scope": "A source-attributed campaign levy for the 1274 offensive; not an empire-wide census or a count at a particular camp or battle.",
+          "uncertainty": "Retain Atwood's attribution and campaign scope; do not convert this figure into visible population geometry or an unqualified superlative.",
+          "passage": "Song dynasty entry, printed page 511."
+        },
+        {
+          "id": "campaign-command",
+          "statement": "Atwood's account names Bayan Chingsang as commander after Aju reported weakened Song defenses.",
+          "evidenceClass": "secondary-source",
+          "sourceIds": [
+            "atwood-encyclopedia-2004"
+          ],
+          "scope": "The command and intelligence context described in the Song dynasty entry.",
+          "uncertainty": "The source does not establish a reconstructed command tent, dialogue, or precise decision sequence.",
+          "passage": "Song dynasty entry, printed page 511."
+        },
+        {
+          "id": "ariq-qaya-participation",
+          "statement": "Atwood identifies Uighur general Ariq-Qaya as operating in the campaign.",
+          "evidenceClass": "secondary-source",
+          "sourceIds": [
+            "atwood-encyclopedia-2004"
+          ],
+          "scope": "A named general in the campaign account; not a complete contingent roster.",
+          "uncertainty": "Do not infer unit strength, uniform, personal biography, or the composition of all forces.",
+          "passage": "Song dynasty entry, printed page 511."
+        },
+        {
+          "id": "naval-construction-initiative",
+          "statement": "Atwood's Aju entry credits Song defector Liu Zheng with initiating Mongol navy construction.",
+          "evidenceClass": "secondary-source",
+          "sourceIds": [
+            "atwood-encyclopedia-2004"
+          ],
+          "scope": "Initiative to establish naval construction capability.",
+          "uncertainty": "Keep this distinct from the specialist shipwright labor that built the navy.",
+          "passage": "Aju entry, printed page 6."
+        },
+        {
+          "id": "shipwright-specialists",
+          "statement": "Atwood describes Korean and Jurchen shipwrights as builders of the Yuan navy used in the Song conquest.",
+          "evidenceClass": "secondary-source",
+          "sourceIds": [
+            "atwood-encyclopedia-2004"
+          ],
+          "scope": "Specialist shipbuilding labor supporting the campaign's naval capability.",
+          "uncertainty": "This does not establish a complete ethnic roster, individual shipwright identities, workshop locations, or vessel specifications.",
+          "passage": "Song dynasty entry, printed page 511; Korea entry, printed page 320."
+        },
+        {
+          "id": "riverine-operations",
+          "statement": "Atwood describes Yuan naval operations on the Yangtze and fighting against Song flotillas during the campaign.",
+          "evidenceClass": "secondary-source",
+          "sourceIds": [
+            "atwood-encyclopedia-2004"
+          ],
+          "scope": "Riverine operations within the campaign narrative.",
+          "uncertainty": "Do not infer exact vessel types, fleet counts, battle positions, or shoreline geometry from this summary alone.",
+          "passage": "Song dynasty entry, printed page 511."
+        }
+      ],
+      "sources": [
+        {
+          "id": "atwood-encyclopedia-2004",
+          "citation": "Christopher P. Atwood, Encyclopedia of Mongolia and the Mongol Empire (2004).",
+          "kind": "secondary",
+          "url": "https://turkistanilibrary.com/sites/default/files/encyclopedia_of_mongolia_and_the_mongol.pdf",
+          "locator": "Song dynasty, printed p. 511; Aju, printed p. 6; Korea and the Mongol Empire, printed p. 320.",
+          "notes": "The cited passages are recorded as checked in the repository's Historical Experience research brief and Yuan Host semantic scene model."
+        },
+        {
+          "id": "ha-dissertation-2024",
+          "citation": "Yiming Ha, Taming the Army: Military Mobilization, Empire-building, and the Mongol Transformation of China, 1264–1644 CE (UCLA PhD dissertation, 2024).",
+          "kind": "scholarly-study",
+          "url": "https://escholarship.org/content/qt4p79j55k/qt4p79j55k_noSplash_586799fc4f8f1fcd67cfb95513e4296d.pdf",
+          "locator": "Dissertation, 2024.",
+          "notes": "Broader institutional context for Yuan military mobilization, military households, garrisons, and adaptation; not the direct source for the specific command and shipbuilding claims above."
+        }
+      ],
+      "actorsAndInstitutions": [
+        {
+          "label": "Qubilai / Kublai Khan",
+          "role": "Yuan ruler associated with the 1274 offensive in the cited account.",
+          "evidenceStatus": "documented",
+          "sourceIds": [
+            "atwood-encyclopedia-2004"
+          ]
+        },
+        {
+          "label": "Bayan Chingsang",
+          "role": "Named commander in Atwood's account.",
+          "evidenceStatus": "documented",
+          "sourceIds": [
+            "atwood-encyclopedia-2004"
+          ]
+        },
+        {
+          "label": "Aju",
+          "role": "Associated with intelligence about weakened Song defenses in Atwood's account.",
+          "evidenceStatus": "documented",
+          "sourceIds": [
+            "atwood-encyclopedia-2004"
+          ]
+        },
+        {
+          "label": "Ariq-Qaya",
+          "role": "Uighur general identified as operating in the campaign.",
+          "evidenceStatus": "documented",
+          "sourceIds": [
+            "atwood-encyclopedia-2004"
+          ]
+        },
+        {
+          "label": "Liu Zheng",
+          "role": "Song defector credited with initiating Mongol navy construction.",
+          "evidenceStatus": "documented",
+          "sourceIds": [
+            "atwood-encyclopedia-2004"
+          ]
+        },
+        {
+          "label": "Korean and Jurchen shipwrights",
+          "role": "Specialist labor identified as building the Yuan navy.",
+          "evidenceStatus": "documented",
+          "sourceIds": [
+            "atwood-encyclopedia-2004"
+          ]
+        }
+      ],
+      "reconstruction": {
+        "mode": "interpretive-reconstruction",
+        "spatialStatus": "not-designed",
+        "visualConfidence": "mixed",
+        "geometryEvidence": [],
+        "prohibitedInferences": [
+          "Do not depict the 100,000 levy as a crowd count at the reconstructed camp.",
+          "Do not invent camp coordinates, dimensions, shoreline shape, or building footprints.",
+          "Do not present schematic formations as measured historical deployment.",
+          "Do not invent vessel designs, dimensions, fleet counts, or shipyard layouts.",
+          "Do not imply a complete ethnic roster or standardized uniform.",
+          "Do not invent historical dialogue or personal biographies."
+        ],
+        "notes": "The current browser exhibit is a schematic 2D ray-cast prototype. A future spatial realization requires a separate reviewed scene brief and a supported Renderer/Visualize consumer contract."
+      },
+      "learningObjectives": [
+        "Distinguish a campaign levy from an empire-wide military census or a battle-specific troop count.",
+        "Understand how command and intelligence relate to a multi-domain campaign.",
+        "Recognize riverine mobility and naval construction as strategic capabilities.",
+        "Distinguish the initiative to build naval capability from the specialist labor that constructed the fleet.",
+        "Identify the limits of the cited evidence and the difference between historical claims and visual reconstruction."
+      ],
+      "interactionModes": [
+        "read",
+        "timeline",
+        "inspect",
+        "navigate"
+      ],
+      "storyBuilderReferences": [],
+      "provenance": {
+        "researchRevision": "development:docs/HISTORICAL_EXPERIENCE.md + docs/YUAN_HOST_SCENE_MODEL.md (checked source passages; catalog profile revision 1)",
+        "reviewState": "source-checked",
+        "notes": "Not yet independently scholarly-reviewed. Profile content is not a surveyed site plan or a complete campaign history."
+      }
+    }
+  ],
+  "coverageNotes": [
+    "This catalog currently contains one source-checked campaign profile, not a comprehensive history.",
+    "The six historical soldier case studies in history.html are separate source-linked exhibit references and are not yet normalized into this profile contract.",
+    "Regional chronologies and coverage gaps must be developed independently; the global orientation spine must not impose one periodization on every region."
+  ]
+}
