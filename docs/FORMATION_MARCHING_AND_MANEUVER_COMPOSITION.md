@@ -51,7 +51,7 @@ Do not overstate the current implementation. The latest Gestures development upd
 - crowd-flow scenario vocabulary;
 - Extremus deterministic population-instance baking.
 
-The Gestures provider architecture document still lists a public provider runtime interface, concrete rig mapping adapter, registration lifecycle store, role qualification ledger, station-capacity allocator, and provider-driven multi-actor execution coordinator as not yet implemented. The new SoldierGestureCatalog is therefore an individual-rig procedure/evaluation seam, not proof that one provider can presently register and control an entire squad. Extremus is a CPU population-layout reference: it does not evaluate crowd pose sequences, resolve providers, solve paths or spacing, perform collision physics, or create render resources. Treat the broad provider vision as an architecture direction, and each primitive according to its actual tests.
+The current `GestureSequencePlayback` sequences one participant's ordered gesture sessions; `GesturePhaseSynchronization` measures phase concentration from host observations but does not drive a shared clock; and `MarchingCohesionProgression` tightens individual variation at completed-step boundaries without coordinating actors. These primitives support a more precise future proof (host clock → per-rig phase/evaluation → measured cohort phase spread), but they are not a squad execution engine. The Gestures provider architecture document still lists a public provider runtime interface, concrete rig mapping adapter, registration lifecycle store, role qualification ledger, station-capacity allocator, and provider-driven multi-actor execution coordinator as not yet implemented. The new SoldierGestureCatalog is therefore an individual-rig procedure/evaluation seam, not proof that one provider can presently register and control an entire squad. Extremus is a CPU population-layout reference: it does not evaluate crowd pose sequences, resolve providers, solve paths or spacing, perform collision physics, or create render resources. Treat the broad provider vision as an architecture direction, and each primitive according to its actual tests.
 
 ## Formation and maneuver vocabulary
 
@@ -107,7 +107,7 @@ This is a target composition, not a presently verified end-to-end pipeline. The 
 
 ## Requirements for the Gestures collaboration
 
-The useful next consumer proof is now a narrow, source-verified individual-rig march/halt procedure sample using the new catalog, followed by a separately gated provider-controlled multi-rig proof when Gestures publishes that runtime contract. Do not skip directly from the catalog to a claimed squad coordinator.
+The useful next consumer proof is a narrow, source-verified individual-rig march/halt sample, then a separate deterministic phase-observation experiment that measures (but does not control) a synthetic cohort's cadence spread. Provider-controlled multi-rig execution remains a later gate until Gestures publishes that runtime contract. Do not skip directly from the catalog to a claimed squad coordinator.
 
 Please establish, using public types and tests:
 
