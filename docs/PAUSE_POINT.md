@@ -101,3 +101,12 @@ A successful build or artifact upload is not a deployment. After dispatch, verif
 5. Obtain StoryBuilder's actual narrative pattern/scene response; keep its fictional material separately attributed from historical claims. No authored response or accepted revision has yet been observed.
 6. Complete browser/device/accessibility and historical review before any Pages dispatch.
 7. Keep the branch mismatch visible; do not mutate refs or default branch without owner authorization.
+
+
+## Continuation checkpoint — 2026-12-19
+
+- Latest exact-head source checkpoint: `066847e5149657f8e442996f90217b2f591efbdd` on `development`.
+- Fixed `assets/atlas.js` escaped-newline syntax defect and expanded CI so all six visitor scripts are syntax-checked and the complete Pages payload (including the atlas, catalog, episode template, and schemas) is inspected.
+- Pages dispatch now requires the exact reviewed source SHA through `approved_revision`; the manual workflow repeats syntax and payload checks before the pinned CiAi deploy handoff.
+- Exact-head Archive Verification [50447377809](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50447377809) and Sith Policy [50447377730](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50447377730) passed.
+- StoryBuilder destination identity remains registered, but no StoryBuilder-authored scene/revision has been accepted. Browser/device/screen-reader review remains pending. No Pages dispatch/deployment, branch mutation, ADP enrollment, or package publication occurred.
