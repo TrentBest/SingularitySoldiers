@@ -174,9 +174,9 @@ In particular:
 - Do not implement the Lab, historical camp, or shift simulation as a standalone JavaScript game engine or introduce a third-party renderer.
 - FSM_API owns state-machine primitives; the selected host owns the update loop and lifecycle. FSM_COS composes capabilities only when dynamic MicroBundle composition is actually needed.
 - Renderer owns observer-relative representation and visual work policy; Visualize owns image/scene manifestation; Physics owns physical consequences. Renderer refresh cadence must not become authoritative gameplay cadence.
-- GUI owns semantic controls and interaction intent; its in-world manifestation must be proven through the selected host and supported GUI/spatial contracts.
+- GUI.Core provides the semantic tree and Hub root, with partial Blazor/WPF manifestations. GUI's intended execution-host / Gui.Execute contract is not yet implemented; do not assume it can host the game today. Its in-world manifestation must be proven through the selected concrete host and supported GUI/spatial contracts.
 - StoryBuilder authored beats supply narrative intent and identity, not historical evidence, geometry, or runtime execution.
-- The exact host and generic scene-ingestion path remain unresolved. Resolve SingularitySoldiers issue #2 and inspect actual host/provider source and tests before implementing a spatial scene.
+- Visualize already has a versioned browser frame envelope and an initial WebGPU backend, but the backend is currently limited to one indexed non-instanced draw. The exact host and complete Experience-owned multi-object scene-ingestion/lifecycle path remain unresolved. Resolve SingularitySoldiers issue #2 against the existing contract and inspect provider source/tests before implementing a spatial scene.
 - CiAi integration is not declared for this repository: .ciai/repository.json currently has adp: null, observerProfile: null, and no declared dependencies. Do not assume ADP orchestration.
 - Pages remains manual-only, undeployed, and gated by exact-head validation, browser/device/accessibility review, historical review, StoryBuilder acceptance, and explicit owner authorization.
 
