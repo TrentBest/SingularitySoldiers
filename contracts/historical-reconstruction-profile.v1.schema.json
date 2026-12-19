@@ -1,0 +1,437 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TrentBest/SingularitySoldiers/blob/development/contracts/historical-reconstruction-profile.v1.schema.json",
+  "title": "SingularitySoldiers Historical Reconstruction Profile v1",
+  "description": "A source-grounded, time- and place-bounded description for historical learning exhibits and explicitly qualified reconstructions. Not a renderer scene graph or operational simulation contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "kind",
+    "status",
+    "temporalScope",
+    "geography",
+    "summary",
+    "claims",
+    "sources",
+    "reconstruction",
+    "learningObjectives",
+    "provenance"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "singularity-soldiers.historical-reconstruction-profile.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "kind": {
+      "enum": [
+        "historical-window",
+        "campaign",
+        "institution",
+        "personnel-case-study",
+        "technology-study",
+        "training-scenario"
+      ]
+    },
+    "status": {
+      "enum": [
+        "template",
+        "researching",
+        "source-checked",
+        "reviewed",
+        "published",
+        "withdrawn"
+      ]
+    },
+    "temporalScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "start",
+        "end",
+        "calendar",
+        "precision"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "start": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "end": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "calendar": {
+          "type": "string"
+        },
+        "precision": {
+          "enum": [
+            "exact-day",
+            "month",
+            "year",
+            "decade",
+            "century",
+            "approximate",
+            "disputed",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "geography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "regions",
+        "siteStatus"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "siteStatus": {
+          "enum": [
+            "identified",
+            "approximate-region",
+            "composite",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20
+    },
+    "scopeAndExclusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "themes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 1
+    },
+    "actorsAndInstitutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "evidenceStatus"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "evidenceStatus": {
+            "enum": [
+              "documented",
+              "interpreted",
+              "contested",
+              "unknown"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "reconstruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "spatialStatus",
+        "visualConfidence",
+        "prohibitedInferences"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "evidence-exhibit",
+            "interpretive-reconstruction",
+            "operational-model",
+            "educational-scenario",
+            "counterfactual"
+          ]
+        },
+        "spatialStatus": {
+          "enum": [
+            "not-designed",
+            "schematic",
+            "partially-evidenced",
+            "surveyed",
+            "not-applicable"
+          ]
+        },
+        "visualConfidence": {
+          "enum": [
+            "high",
+            "mixed",
+            "low",
+            "not-assessed"
+          ]
+        },
+        "geometryEvidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "prohibitedInferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "learningObjectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "interactionModes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "read",
+          "timeline",
+          "map",
+          "compare",
+          "inspect",
+          "navigate",
+          "rehearse",
+          "simulate"
+        ]
+      }
+    },
+    "storyBuilderReferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "referenceId",
+          "fictionStatus"
+        ],
+        "properties": {
+          "referenceId": {
+            "type": "string"
+          },
+          "fictionStatus": {
+            "enum": [
+              "fictional-framing",
+              "fictional-scene",
+              "not-fictional",
+              "pending-review"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "researchRevision",
+        "reviewState"
+      ],
+      "properties": {
+        "researchRevision": {
+          "type": "string"
+        },
+        "reviewState": {
+          "enum": [
+            "unreviewed",
+            "source-checked",
+            "editorially-reviewed",
+            "scholarly-reviewed",
+            "withdrawn"
+          ]
+        },
+        "reviewedOn": {
+          "type": "string",
+          "format": "date"
+        },
+        "correctionOf": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "statement",
+        "evidenceClass",
+        "sourceIds",
+        "scope",
+        "uncertainty"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 10
+        },
+        "evidenceClass": {
+          "enum": [
+            "primary-source",
+            "secondary-source",
+            "scholarly-interpretation",
+            "contested",
+            "unknown",
+            "reconstruction-choice",
+            "fictional-framing"
+          ]
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "type": "string"
+        },
+        "uncertainty": {
+          "type": "string"
+        },
+        "passage": {
+          "type": "string"
+        },
+        "counterEvidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "citation",
+        "kind",
+        "url"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "citation": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "primary",
+            "secondary",
+            "scholarly-study",
+            "museum-collection",
+            "archive",
+            "oral-history",
+            "other"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
