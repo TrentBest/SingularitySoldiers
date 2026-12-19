@@ -7,8 +7,8 @@ Last refreshed: 2026-12-19
 - Repository: `TrentBest/SingularitySoldiers`
 - Active source branch: `development`
 - Observed refs: `development` + bootstrap `main`; permanent target remains exactly `development` + `master`. `main` remains the default branch and its current tree contains only `README.md`.
-- Latest work in this continuation: CiAi reusable Pages deployment handoff integrated; historical episode schema/template and cross-reference validation added; WebPage's external Experience registration gap refined from source; a preliminary Vindolanda Roman-context research candidate documented; and the Bunnies-to-Soldiers living-system architecture translated into a consumer-owned design note. The episode template remains concept-only, unselected, and non-playable.
-- No branch rename/deletion, `master` creation, default-branch change, package publication, Pages dispatch, or Pages deployment was performed.
+- Latest work in this continuation: historical profile/catalog/episode schemas are enforced in CI; the Pages workflow now publishes on every `development` push; a development-preview architecture note is indexed; and the portable multi-host Experience handoff is opened in Experiences #84 and SingularitySoldiers #5. The episode template remains concept-only, unselected, and non-playable.
+- No branch rename/deletion, `master` creation, default-branch change, NuGet publication, or ADP enrollment was performed. Push-triggered Pages publication is now active; each run's deploy result is verified separately.
 - Read [Branch Reconciliation](BRANCH_RECONCILIATION.md) before any branch-policy action.
 
 ## Product identity
@@ -73,7 +73,7 @@ The expanded Human Military History Observatory brief and The Next Shift Roman-e
 
 CiAi is assisting with Pages deployment now; ADP enrollment is deliberately deferred. The repository's Pages workflow now builds and validates its own static artifact, uploads `site/`, and calls the pinned CiAi reusable deploy workflow at `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`. This is the existing reusable deployment handoff, not the broader planned `WithPages()` declaration/plan API.
 
-The workflow remains `workflow_dispatch` only. No Pages dispatch or deployment was performed. The GitHub Pages policy is not being given a speculative extra environment-approval gate; the manual dispatch remains a distinct owner-controlled operational action. See [CiAi and Workflow Integration](CI_AI_INTEGRATION.md) and [CiAi issue #91](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91).
+The workflow now runs on every push to `development`; manual dispatch remains available and requires an exact reviewed SHA. Each push validates and stages the site before calling the pinned CiAi deployer. This is a continuously published development preview, not a production release. See [Development Preview](DEVELOPMENT_PREVIEW.md), [CiAi and Workflow Integration](CI_AI_INTEGRATION.md), and [CiAi issue #91](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91).
 
 `.ciai/repository.json` remains `adp: null` and `observerProfile: null`. Do not create an observer profile or enroll this repository until the owner confirms ADP is operational and explicitly chooses enrollment.
 
@@ -81,25 +81,25 @@ The workflow remains `workflow_dispatch` only. No Pages dispatch or deployment w
 
 At `13574a711522d186dc549ba2286b1ef99cc029f5`, exact-head Archive Verification [50446173948](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50446173948) and Sith Policy [50446173945](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50446173945) both passed. The Archive Verification job validated HTML/local links/assets/docs, JavaScript syntax, and Pages staging inspection without deployment. The subsequent implementation-ledger refresh is documentation-only and requires its own exact-head checks. No Pages deployment occurred. These checks do not establish browser/device/screen-reader acceptance, completed historical source review, StoryBuilder acceptance, or a public deployment. The repository refs remain `development` + `main`, not the target `development` + `master`.
 
-Before the first Pages dispatch:
-- inspect the complete staged `site/` artifact;
+For every development preview publication:
+- inspect the complete staged `site/` artifact (automated in CI and again in the Pages workflow);
 - confirm Pages configuration and `github-pages` environment;
-- complete desktop/mobile browser, keyboard, screen-reader, and reduced-motion review;
-- complete historical-source/reconstruction review;
+- continue desktop/mobile browser, keyboard, screen-reader, and reduced-motion review;
+- continue historical-source/reconstruction review;
 - recheck StoryBuilder route/readiness and accepted narrative contribution;
-- run exact-head checks on the final candidate;
-- present the exact SHA, workflow run, artifact, target URL, and known limitations for owner review.
+- run exact-head checks on each source candidate;
+- publish the evolving preview with exact SHA/run evidence and keep known limitations visible.
 
-A successful build or artifact upload is not a deployment. After dispatch, verify provider deployment identity, result, URL, and live route separately.
+A successful build or artifact upload is not a deployment. Verify provider deployment identity, result, URL, and live route separately for every attempted publication. The preview is allowed to be incomplete; it is not allowed to misrepresent what is implemented.
 
 ## Immediate sequence
 
-1. Verify the latest exact-head Actions runs after the living-soldier documentation updates.
+1. Verify the latest exact-head Archive Verification, Sith Policy, and Pages publication runs after each push.
 2. Inspect the workflow diff and confirm the reusable deployer receives the caller's uploaded Pages artifact.
 3. Continue the source-backed WebPage/Visualize/Renderer host and scene-ingestion proof; do not invent a local renderer or competing browser runtime.
 4. Continue the Vindolanda source review (Tab. Vindol. 154–157 and related records); reconcile site-period/garrison chronology; determine whether a documented work detail can support a bounded shift without inventing a player identity, duration, or handover. The versioned episode contract already exists; keep the Roman template unselected until this review passes.
 5. Obtain StoryBuilder's actual narrative pattern/scene response; keep its fictional material separately attributed from historical claims. No authored response or accepted revision has yet been observed.
-6. Complete browser/device/accessibility and historical review before any Pages dispatch.
+6. Continue browser/device/accessibility and historical review while the development preview is published.
 7. Keep the branch mismatch visible; do not mutate refs or default branch without owner authorization.
 
 
@@ -110,3 +110,13 @@ A successful build or artifact upload is not a deployment. After dispatch, verif
 - Pages dispatch now requires the exact reviewed source SHA through `approved_revision`; the manual workflow repeats syntax and payload checks before the pinned CiAi deploy handoff.
 - Exact-head Archive Verification [50447446731](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50447446731) and Sith Policy [50447446761](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50447446761) passed.
 - StoryBuilder destination identity remains registered, but no StoryBuilder-authored scene/revision has been accepted. Browser/device/screen-reader review remains pending. No Pages dispatch/deployment, branch mutation, ADP enrollment, or package publication occurred.
+
+
+## Continuation checkpoint — continuous preview and portable multi-host Experience — 2026-12-19
+
+- The owner authorized frequent GitHub Pages publication from `development`. `.github/workflows/pages.yml` now triggers on every push to `development`; manual dispatch remains exact-SHA gated. The pinned CiAi reusable deployer remains the deployment authority.
+- The first push-triggered publish attempt failed during runner setup before any build step, and its deploy job was skipped. A failed-job retry was requested; subsequent pending runs were superseded by newer pushes because the workflow uses a single Pages concurrency group. Do not claim a successful deployment until the latest run's deploy job and live URL are verified.
+- Latest code/documentation commits: `30c2efc8f3572f81646ddc27786f57234384d89d` (push-triggered Pages), `cfd75262f260f7f0ecf53158b549e497ff2514f5` (development preview/host architecture), `0e2ce13071a44985118fc89f3183cf0f3d74d9e2` (documentation index), `10c5ed8eb5215cb5f00a3203ccc7cfed43797694` (README), and `d41587f831dd2119ceda5b4243ffb81de5519db3` (implementation ledger).
+- Canonical portable Experience definition is owned by [Experiences #84](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/84); SingularitySoldiers consumer integration is tracked in [issue #5](https://github.com/TrentBest/SingularitySoldiers/issues/5). Existing AnyApp #65/#72, WebApp #14, MyVR #27/#42, ServerApp #5/#29, and ConsoleApp #3 are reused.
+- The current `experience.declaration.json` remains the StoryBuilder destination declaration; it is not a replacement for the canonical portable Experience manifest. No host-local numeric IDs or repository-local handles are to be embedded in the portable artifact.
+- NuGet remains frozen; no package release, `master` mutation, branch deletion, or ADP enrollment occurred. The observed bootstrap branch discrepancy remains `development` + `main`; do not silently rename or delete either branch.
