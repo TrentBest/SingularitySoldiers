@@ -391,6 +391,48 @@ def main():
         except (OSError, json.JSONDecodeError) as error:
             ERRORS.append(f"experience.declaration.json is missing or invalid JSON: {error}")
 
+
+    # Historical reconstruction profile contract and source-grounded catalog.
+    schema_path = ROOT / "contracts" / "historical-reconstruction-profile.v1.schema.json"
+    catalog_path = ROOT / "data" / "historical-reconstruction-catalog.v1.json"
+    try:
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+            ERRORS.append("historical reconstruction profile schema must declare JSON Schema 2020-12")
+        if schema.get("properties", {}).get("schemaVersion", {}).get("const") != "singularity-soldiers.historical-reconstruction-profile.v1":
+            ERRORS.append("historical reconstruction profile schema version is invalid")
+        if catalog.get("catalogVersion") != "singularity-soldiers.historical-reconstruction-catalog.v1":
+            ERRORS.append("historical reconstruction catalog version is invalid")
+        profiles = catalog.get("profiles")
+        if not isinstance(profiles, list) or not profiles:
+            ERRORS.append("historical reconstruction catalog must contain at least one profile")
+        else:
+            profile_ids = [item.get("id") for item in profiles]
+            if len(profile_ids) != len(set(profile_ids)):
+                ERRORS.append("historical reconstruction profile IDs must be unique")
+            for profile in profiles:
+                if profile.get("schemaVersion") != "singularity-soldiers.historical-reconstruction-profile.v1":
+                    ERRORS.append(f"invalid reconstruction profile schema version: {profile.get('id')}")
+                sources = profile.get("sources", [])
+                source_ids = {item.get("id") for item in sources}
+                if not sources:
+                    ERRORS.append(f"reconstruction profile has no sources: {profile.get('id')}")
+                claim_ids = [item.get("id") for item in profile.get("claims", [])]
+                if len(claim_ids) != len(set(claim_ids)):
+                    ERRORS.append(f"reconstruction claim IDs must be unique: {profile.get('id')}")
+                for claim in profile.get("claims", []):
+                    if claim.get("evidenceClass") not in {"unknown", "contested"} and not claim.get("sourceIds"):
+                        ERRORS.append(f"historical claim lacks source references: {profile.get('id')} / {claim.get('id')}")
+                    missing_sources = set(claim.get("sourceIds", [])) - source_ids
+                    if missing_sources:
+                        ERRORS.append(f"historical claim references missing source IDs: {profile.get('id')} / {claim.get('id')}")
+                reconstruction = profile.get("reconstruction", {})
+                if reconstruction.get("spatialStatus") == "not-designed" and reconstruction.get("geometryEvidence"):
+                    ERRORS.append(f"profile claims geometry evidence while spatial status is not-designed: {profile.get('id')}")
+    except (OSError, json.JSONDecodeError) as error:
+        ERRORS.append(f"historical reconstruction schema/catalog is missing or invalid JSON: {error}")
+
     manifest_path = ROOT / ".ciai" / "repository.json"
     progress_path = ROOT / ".ciai" / "progress.json"
     try:
