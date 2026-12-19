@@ -34,7 +34,7 @@ A requested pose is not achieved movement. A completed evaluator sample is not p
 
 The existing `assets/barracks.js` is a local browser lesson. It owns a visual metronome, alternating left/right button checks, facing-call sequence, local scoring/streak feedback, and keyboard input. It does not consume Gestures, FSM_API, raWWar, Physics, MyVR, Renderer, or Visualize. Its current marching cadence is therefore a teaching fixture, not an authoritative soldier gait or shared motion procedure.
 
-Gestures' current source-backed direction includes a rig-independent soldier fixture named `soldier.tactical-advance`, demonstrating named-transform interpolation and deterministic evaluation. The upstream consumer plan explicitly proposes extending this into small procedures such as fall-in/march/halt, salute/acknowledge, paired hand placement, equipment handling, and interruption boundaries. These are candidate vertical slices, not a ready-made external package contract for this consumer.
+Gestures now documents and tests a public `SoldierGestureCatalog` containing four reusable procedures: `soldier.tactical-advance`, `soldier.march`, `soldier.controlled-halt`, and `soldier.salute`. The tactical-advance procedure exposes provider-defined `weapon-support` and `weapon-control` semantic anchors; march uses alternating foot phases with reciprocal arm swing; controlled halt decelerates into a stable feet-together pose; salute raises, holds, and returns the right hand. `SoldierGestureCatalogTests` covers procedure identity, anchors, phase intent, return-to-rest behavior, and stable identity-seeded variation. This is now more than a proposed fixture: it is source-documented and test-backed upstream motion vocabulary. It still does not establish a released package contract or an executable SingularitySoldiers dependency.
 
 ## Proposed soldier motion progression
 
@@ -69,7 +69,7 @@ Gestures' current source-backed direction includes a rig-independent soldier fix
 
 ## Consumer contract gate
 
-Gestures issue #44 requests the minimum external contract needed before this repository adds a dependency or adapter:
+Gestures issue #44 remains the external-consumer contract gate. The new catalog is a source-backed procedure contract, but the consumer must still verify the exact public source types, package/version and dependency path, time/phase sampling semantics, lifecycle/cancellation boundaries, coordinate conventions, and rig mapping before adding an adapter. The minimum consumer gate is:
 
 1. Stable public procedure/gesture identity and version.
 2. Typed inputs, context, coordinate/time basis, constraints, anchors, and declared outputs.
@@ -79,7 +79,7 @@ Gestures issue #44 requests the minimum external contract needed before this rep
 6. Public source types, tests, and a minimal external consumer example.
 7. Exact package/source version and a reproducible build/test path.
 
-The upstream repository has added a Rabbit and Soldier consumer vertical-slice plan and documented the existing soldier fixture. Its latest issue #44 comment explicitly says the next extension is a small procedure/phase example with supported lifecycle boundaries, and that no new public API or package contract is claimed yet. This is progress, not permission to invent the missing API.
+The latest upstream issue #44 update now reports the four-procedure `SoldierGestureCatalog` and tests. That supersedes the earlier status that only the tactical-advance fixture existed. It does not supersede the provider-runtime gap: Gestures still does not claim a public provider-controlled multi-rig execution coordinator, registration lifecycle store, or end-to-end formation controller. SingularitySoldiers will consume the catalog only through the exact source/package contract and tests, not by guessing namespaces or constructing a parallel evaluator.
 
 ## Integration sequence
 
