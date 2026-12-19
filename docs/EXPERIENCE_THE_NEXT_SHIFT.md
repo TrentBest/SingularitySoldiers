@@ -191,3 +191,10 @@ In particular:
 - Pages remains manual-only, undeployed, and gated by exact-head validation, browser/device/accessibility review, historical review, StoryBuilder acceptance, and explicit owner authorization.
 
 The first implementation milestone is therefore **architecture and provider-contract proof**, not the Roman shift itself. Once the Workshop scene, host, state, GUI, physics, and evidence paths are source-verified, the first playable vertical slice can be designed against those real contracts.
+
+
+---
+
+## Living-system design reference
+
+The wider soldier observatory should feel like a living, inspectable system rather than a static character gallery. The comparative design is recorded in [Living Soldier Experience](LIVING_SOLDIER_EXPERIENCE.md), using SingularityBunnies as a pattern reference while preserving the critical distinction: raWWar owns operational soldier simulation; SingularitySoldiers is a read-only consumer and historical interpreter. The Roman Next Shift remains a separate, source-grounded reconstruction track and must not be represented as a live raWWar population.
