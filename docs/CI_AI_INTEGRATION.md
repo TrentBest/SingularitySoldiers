@@ -1,57 +1,73 @@
 # CiAi and Workflow Integration
 
-**Status: repository-local static validation is the first gate. Full CiAi autonomous-pipeline integration is not yet configured.**
+**Status:** CiAi-assisted release preparation is in scope now. ADP enrollment is explicitly deferred until the owner has the ADP system working and chooses to enroll this repository.
 
-## Repository-local gate
+## Repository-local evidence gate
 
-SingularitySoldiers is a static archive and documentation repository, not a NuGet library or .NET runtime. Its first gate validates the artifacts it actually ships: HTML structure and unique IDs; local asset/document links; accessibility labels and reduced-motion support; JavaScript syntax and fixture schema; documentation links/evidence labels; and a complete Pages artifact build without publishing it.
+SingularitySoldiers is a static historical archive and Experience repository, not a NuGet library or .NET runtime. Its local gate validates the artifacts it actually ships: HTML structure and unique IDs; local asset/document links; accessibility labels and reduced-motion support; JavaScript syntax and fixture schema; documentation links/evidence labels; and a complete Pages artifact build without publishing it.
 
-A passing static-site check is not proof of raWWar integration, simulation behavior, narrative canon, or production deployment.
+A passing static-site check is not proof of raWWar integration, simulation behavior, narrative canon, browser/device acceptance, or production deployment.
 
-## CiAi relationship
+## CiAi's role now: release preparation, not ADP enrollment
 
-The Workshop's CiAi repository contains its own .NET contract-verification workflow and an advisory Sith Policy workflow. The package-specific build/pack gate is not directly applicable to this static site. Do not copy a NuGet pipeline or manufacture a package merely to claim CiAi adoption.
+Use CiAi as the Workshop's policy/evidence and deployment-readiness assistant without pretending this repository is an ADP participant.
 
-The repository has a read-only Sith Policy workflow based on CiAi's advisory branch inventory approach. It does not mutate refs or publish generated files. The observed branch inventory is `development` + `main`, so it correctly reports a deviation from the permanent `development` + `master` policy. No branch mutation is automated.
+For this repository, the immediate CiAi-assisted workflow is:
 
-The intended next integration path is:
-1. retain a small repository-local validation workflow;
-2. adopt CiAi's repository/branch policy reporting in read-only mode;
-3. register this repository with the Workshop's autonomous development pipeline when its actual profile/approval contract is available;
-4. require immutable target-SHA evidence for automated gates;
-5. keep publication, release, branch deletion, and Pages deployment behind their own explicit gates.
+1. Identify the exact candidate commit on `development`.
+2. Read the repository's declared workflows and required checks; verify the exact-SHA Archive Verification and Sith Policy results.
+3. Confirm that the Pages workflow builds and validates the complete static artifact, and inspect the staged artifact contents.
+4. Check repository policy and report branch/configuration deviations without silently mutating refs or settings.
+5. Collect the remaining human acceptance evidence: desktop/mobile browser review, keyboard and screen-reader review, historical-source review, StoryBuilder readiness/continuity, and public-content review.
+6. Present the exact candidate SHA, evidence, known gaps, and intended Pages target for owner review.
+7. Only after the owner approves the candidate and deployment, invoke the manual Pages workflow through the authorized GitHub Actions path and verify the resulting public route.
+
+GitHub Actions remains the execution/evidence authority for workflow runs. CiAi can coordinate and interpret those gates; it does not replace Actions, make a green build equivalent to a deployment, or grant itself publication authority.
+
+The current repository declaration has `adp: null`, `observerProfile: null`, and empty dependency/relationship/extension lists. Leave that state unchanged for now. **Do not register this repository for ADP, create an observer profile, or add speculative dependencies as a prerequisite for CiAi-assisted Pages preparation.** ADP enrollment is a later, explicit owner decision once ADP itself is operational.
+
+## Current Pages workflow
+
+`.github/workflows/pages.yml` is `workflow_dispatch` only. It:
+
+- validates the source with `scripts/validate_site.py`;
+- stages the visitor-facing site with `scripts/build_site.py`;
+- uploads the `site/` artifact;
+- deploys through the GitHub Pages environment.
+
+There is no push/PR auto-deployment. Keep it that way until an explicitly reviewed deployment design says otherwise. A successful build or artifact upload is not a public deployment.
+
+No Pages deployment is claimed by this document. Do not dispatch the workflow merely because CI is green. The owner must review the exact candidate and explicitly authorize the deployment action.
 
 ## Branch policy
 
-The Workshop's stated long-term policy is exactly `development` and `master`. This repository was created with an empty default `main` branch. Its initial bootstrap commit is on `main`, and `development` was created from that commit. The available GitHub connector does not expose branch rename/delete or default-branch administration. Do not claim compliance or delete/rename refs through an unsupported path.
+The permanent target remains exactly `development` and `master`. The observed repository refs are currently `development` and bootstrap `main`; the latter remains the default branch and its tree contains only `README.md`. The read-only Sith Policy workflow reports this deviation. Do not rename/delete branches or change the default branch through an unsupported or unapproved path.
 
-A read-only policy report should expose the observed branch inventory. Resolve the initial `main` bootstrap branch through an explicit repository-administration step before claiming permanent Sith compliance. No branch deletion is automated.
+## ADP — deliberately deferred
 
-## Deployment gate
+When the owner later confirms that ADP is working and wants SingularitySoldiers enrolled, define the approved profile, observer configuration, dependency relationships, immutable workflow approval SHA where required, allowed repository scope, validation/evidence contract, and excluded actions. Until then, `adp: null` is intentional, not a blocker to the release-preparation work described above.
 
-The Pages workflow is intentionally manual-only. It validates and stages the complete visitor-facing experience into a `site/` artifact: the personnel archive, first-person outpost, Training Barracks, Field Manual, and their shared assets. It does not stage maintainer Markdown documentation, workflow files, scripts, or repository metadata. It is not triggered by push or pull request.
+## Current exact-head evidence
 
-The workflow may build and deploy only when a maintainer deliberately dispatches it from the intended revision after reviewing the artifact. The repository owner has now authorized a first deployment after readiness gates pass. This integration has not dispatched the workflow; no deployment is claimed.
+On commit `1c4966916789c2de0778521c472da8a01a4048b6`:
 
-## Future ADP contract
+- Sith Policy run [50433744155](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50433744155) completed successfully.
+- Archive Verification run [50433744198](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50433744198) completed successfully.
 
-Before connecting this repository to the autonomous pipeline, record the selected CiAi profile and exact configuration entry point; immutable approved workflow SHA where required; allowed paths and repository scope; validation commands/evidence outputs; actions explicitly excluded from automation; and who authorizes Pages deployment and release operations.
+These are exact-head workflow results for that revision only. They do not establish browser/device/accessibility acceptance, StoryBuilder acceptance, Pages configuration readiness, or deployment.
 
-The pipeline must not infer authorization to publish, release, deploy, or delete a branch from a successful test run.
+## Remaining deployment acceptance
 
-## Open operational follow-up
+Before asking the owner to approve dispatch:
 
-[SingularitySoldiers issue #1](https://github.com/TrentBest/SingularitySoldiers/issues/1) tracks the historical Actions startup failure and initial branch-policy exception. Runner assignment is now working. Exact-head Archive Verification [49043490127](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49043490127) passed the validator, JavaScript syntax checks, and Pages staging inspection; Sith Policy [49043490302](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49043490302) also passed its read-only branch inventory. Earlier runner_id 0 failures are historical. The Pages deployment workflow remains manual-only and has not been dispatched.
+- confirm GitHub Pages settings and the `github-pages` environment;
+- inspect every file staged into `site/` for public release;
+- complete desktop/mobile and keyboard/screen-reader review;
+- complete historical-source and reconstruction review;
+- recheck StoryBuilder's current destination route/readiness and narrative contribution;
+- run both required checks against the exact final candidate SHA;
+- present the candidate SHA, artifact evidence, public URL target, and known limitations.
 
-## GitHub Pages visibility and eligibility
+## Operational boundaries
 
-The repository is now public. GitHub Pages is available for public repositories on GitHub Free. The public source repository and any deployed Pages site should be treated as publicly accessible. See [GitHub's Pages availability and publishing guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
-
-Before the first deployment:
-- confirm the repository's Pages source/environment settings and public-site expectations;
-- confirm the Pages site should be public;
-- review every staged file for sensitive or private content;
-- enable/configure Pages in repository settings;
-- only then dispatch the manual workflow from the reviewed revision.
-
-The repository visibility is now public by owner action. Pages deployment settings must still be verified independently; no deployment has yet occurred.
+CiAi and GitHub Actions must not infer permission to publish, deploy, release packages, delete branches, or change repository settings from a successful validation run. NuGet release control remains separate. The Pages deployment is a distinct, manually authorized operation.
