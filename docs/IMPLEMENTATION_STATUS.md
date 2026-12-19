@@ -275,3 +275,11 @@ The current source revision [\`3f00348c2734df0fa7ef19da465a78bb78767895\`](https
 - Updated the Personnel Archive and Soldiers Across Time navigation to expose the observatory. Added the page to Pages staging and included the catalog/schema directories in the staged artifact.
 - Extended static validation for atlas metadata, IDs, links, assets, catalog/schema JSON validity, unique IDs, claim/source references, and reconstruction geometry invariants.
 - Evidence class: **source-implemented visitor UI and catalog rendering; browser/device/accessibility review pending**. This is not a comprehensive world-history catalog or a live simulation. No Pages deployment was performed.
+
+
+### Exact-head historical atlas validation — 2026-12-18
+
+- Exact-head Archive Verification [run 50429376883](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50429376883) **passed** on `280ab93aeadba395cf842618d86c4588c62ba255`. It executed the static archive/documentation validator, JavaScript syntax checks, and Pages artifact staging/inspection without deployment.
+- Exact-head Sith Policy [run 50429376842](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50429376842) **completed successfully** as a read-only branch inventory. The expected `development` + `main` exception remains; the required permanent target is `development` + `master`.
+- The atlas page, catalog JSON, schema JSON, JavaScript, and CSS are staged as part of the visitor artifact. Browser/device/screen-reader review remains outstanding. Full JSON Schema 2020-12 validation is not yet part of CI; the repository validator currently checks structural invariants and claim/source links.
+- Two temporary files were inadvertently written to `main` during an update and immediately deleted. The current `main` tree contains only README.md; see [Branch Reconciliation](BRANCH_RECONCILIATION.md). No branch was created, renamed, or deleted.
