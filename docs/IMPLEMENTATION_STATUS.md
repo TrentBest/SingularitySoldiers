@@ -134,3 +134,10 @@ The next sequence is: complete the historical source review; obtain the raWWar r
 - Extended `scripts/validate_site.py` so the Archive Verification gate checks for the one-attempt-per-beat guard, beat-timeout cleanup, separate facing-miss tracking, distinct commanded/responded orientation labels, and the footwork-only accuracy denominator.
 - Reconciled the Barracks reset instruction with the implemented command/response distinction. The training guide and visitor copy now describe the same behavior as the controller.
 - The changes are committed directly to `development`; no feature branch was created. Exact-head Archive Verification and Sith Policy are expected from the push and must pass before this revision is treated as validated.
+
+## Continuation update — historical contract schema enforcement — 2026-12-19
+
+- Archive Verification now installs a pinned jsonschema validator and validates the historical reconstruction profile schema, every catalog profile, the reconstruction catalog envelope, and the Next Shift episode template against JSON Schema 2020-12.
+- Existing cross-reference checks remain in place for profile IDs, claim IDs, source IDs, chapter identity/order, StoryBuilder acceptance metadata, and playability gates; schema validation supplements rather than replaces those domain invariants.
+- The Next Shift template remains intentionally unselected and non-playable. This change strengthens the contract gate without inventing a Roman context or relaxing any historical, provider, narrative, or accessibility requirement.
+- Exact-head CI for the resulting development revision must pass before this validation improvement is treated as verified.
