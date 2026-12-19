@@ -11,11 +11,15 @@ The first module is marching. It gives the trainee two explicit foot inputs, a c
 ## Current browser implementation
 
 - barracks.html hosts the training experience.
-- assets/barracks.js owns the local drill loop, cadence clock, alternating-foot check, facing-call sequence, simple accuracy/streak feedback, and keyboard bindings.
+- assets/barracks.js owns the local drill loop, cadence clock, one-attempt-per-beat alternating-foot check, facing-call sequence, separate footwork accuracy and facing-call outcomes, pause/reset timer cleanup, and keyboard bindings.
 - assets/barracks.css renders the parade-ground stage, translucent formation guides, player ghost, foot cues, and responsive controls.
 - Left and right foot inputs are available as buttons and F/J keys.
 - Facing responses are LEFT, RIGHT, FRONT, and ABOUT.
 - The cadence control spans 60–120 BPM; the visual beat is the timing reference.
+- A beat accepts at most one in-window footfall attempt; a wrong foot consumes that beat, while a beat with no attempt records one missed step. Repeated inputs cannot manufacture multiple successful steps from one pulse.
+- The facing indicator changes only after a correct response. An issued command is displayed separately as intent; it does not silently change the trainee's represented orientation. An unanswered call is recorded as missed, not completed.
+- Footwork accuracy excludes missed facing calls so unlike outcomes are not mixed into one percentage.
+- Pausing and resetting cancel the outstanding beat timeout so an old beat cannot score a miss after a resume.
 - Training content and scoring are illustrative, not formal drill instruction or a certification system.
 
 ## Ownership boundaries
