@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "singularity-soldiers.historical-episode.v1",
+  "id": "the-next-shift-roman",
+  "title": "The Next Shift — Roman Soldier (unconfigured episode template)",
+  "status": "concept",
+  "reconstruction": {
+    "profileId": null,
+    "selectionStatus": "unselected",
+    "scopeNote": "No Roman date, place, unit, role, or duty routine has been selected or source-reviewed. This record captures reusable episode intent only; it is not a historical Roman scenario.",
+    "openQuestions": [
+      "Which specific Roman period, region, institution/unit, and role can be supported by adequate sources?",
+      "What ordinary duty cycle and handover practices are documented for that exact context?",
+      "Which material, environmental, social, and care details can be represented without false precision?"
+    ]
+  },
+  "chapters": [
+    {
+      "id": "laboratory-arrival",
+      "sequence": 1,
+      "title": "Singularity Lab arrival",
+      "status": "concept",
+      "learningObjective": "Establish the visitor's role as an observer before the experiment begins.",
+      "playerLoop": [
+        {
+          "action": "orient",
+          "intent": "Let the visitor understand the laboratory space and available non-audio interaction paths.",
+          "evidenceClass": "gameplay-abstraction",
+          "claimIds": [],
+          "activation": "concept-only"
+        },
+        {
+          "action": "inspect",
+          "intent": "Invite inspection of the experiment apparatus and its declared target profile.",
+          "evidenceClass": "gameplay-abstraction",
+          "claimIds": [],
+          "activation": "concept-only"
+        }
+      ],
+      "evidenceLinks": []
+    },
+    {
+      "id": "incident-and-arrival",
+      "sequence": 2,
+      "title": "Experiment incident and historical arrival",
+      "status": "concept",
+      "learningObjective": "Make the transition from observer to historical participant understandable without presenting fictional connective material as evidence.",
+      "playerLoop": [
+        {
+          "action": "observe",
+          "intent": "Communicate the experiment failure through authored sensory and spatial cues.",
+          "evidenceClass": "fictional-framing",
+          "claimIds": [],
+          "activation": "concept-only"
+        },
+        {
+          "action": "orient",
+          "intent": "Provide a safe, accessible orientation path after arrival in the selected historical context.",
+          "evidenceClass": "gameplay-abstraction",
+          "claimIds": [],
+          "activation": "blocked-pending-source-review"
+        }
+      ],
+      "evidenceLinks": []
+    },
+    {
+      "id": "complete-the-shift",
+      "sequence": 3,
+      "title": "Make it through the next shift",
+      "status": "concept",
+      "learningObjective": "Teach how a historically specific role operates within its documented institutional, material, social, and environmental constraints.",
+      "playerLoop": [
+        {
+          "action": "inspect",
+          "intent": "Inspect equipment, provisions, shelter, tools, and other context-specific objects only after their evidence is reviewed.",
+          "evidenceClass": "reconstruction",
+          "claimIds": [],
+          "activation": "blocked-pending-source-review"
+        },
+        {
+          "action": "ask",
+          "intent": "Learn routines and relationships through clearly labeled reconstructed dialogue rather than fabricated historical quotations.",
+          "evidenceClass": "reconstruction",
+          "claimIds": [],
+          "activation": "blocked-pending-source-review"
+        },
+        {
+          "action": "prepare",
+          "intent": "Prepare for duties and needs that are supported by the selected profile.",
+          "evidenceClass": "reconstruction",
+          "claimIds": [],
+          "activation": "blocked-pending-source-review"
+        },
+        {
+          "action": "perform",
+          "intent": "Complete a bounded duty routine without inventing a universal shift duration or unsupported numerical penalties.",
+          "evidenceClass": "gameplay-abstraction",
+          "claimIds": [],
+          "activation": "blocked-pending-source-review"
+        },
+        {
+          "action": "respond",
+          "intent": "Respond to a small number of interruptions selected only after context-specific source review.",
+          "evidenceClass": "reconstruction",
+          "claimIds": [],
+          "activation": "blocked-pending-source-review"
+        },
+        {
+          "action": "handover",
+          "intent": "Transfer the state of the post and responsibility to the next shift using a context-appropriate routine.",
+          "evidenceClass": "reconstruction",
+          "claimIds": [],
+          "activation": "blocked-pending-source-review"
+        },
+        {
+          "action": "debrief",
+          "intent": "Return to the Lab and distinguish documented claims, interpretation, reconstruction, unknowns, and gameplay abstractions.",
+          "evidenceClass": "gameplay-abstraction",
+          "claimIds": [],
+          "activation": "concept-only"
+        }
+      ],
+      "evidenceLinks": []
+    }
+  ],
+  "storyBuilder": {
+    "manifestSchema": "storybuilder.authored-scene-beat.v1",
+    "sceneId": null,
+    "sceneRevisionId": null,
+    "status": "not-authored",
+    "fictionBoundary": "StoryBuilder may author the fictional Lab framing and transition. It does not supply Roman historical evidence, episode facts, geometry, or proof of runtime execution."
+  },
+  "accessibility": {
+    "inputPaths": ["keyboard", "touch", "direct-access", "audio-independent"],
+    "audioIndependent": true,
+    "reducedMotion": true,
+    "pauseResume": true,
+    "restart": true
+  },
+  "readiness": {
+    "playable": false,
+    "historicalReview": "not-started",
+    "providerHost": "not-started",
+    "narrativeReview": "not-started",
+    "accessibilityReview": "not-started"
+  },
+  "provenance": {
+    "episodeRevision": "1",
+    "researchStatus": "not-started",
+    "notes": "Concept template only. No Roman context, source claims, playable mechanics, StoryBuilder scene revision, or provider runtime has been accepted."
+  }
+}
