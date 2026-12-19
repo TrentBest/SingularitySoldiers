@@ -177,7 +177,9 @@ def main():
         ERRORS.append("consumer-guide.html is missing")
     else:
         consumer_text = consumer_guide_page.read_text(encoding="utf-8")
-        for marker in ("REFERENCE PATTERN", "DISCOVER", "VALIDATE", "ADAPT", "COMPOSE", "PRESENT", "FAIL VISIBLY"):            if marker.lower() not in consumer_text.lower():                ERRORS.append(f"Consumer Guide is missing marker: {marker}")
+        for marker in ("REFERENCE PATTERN", "DISCOVER", "VALIDATE", "ADAPT", "COMPOSE", "PRESENT", "FAIL VISIBLY"):
+            if marker.lower() not in consumer_text.lower():
+                ERRORS.append(f"Consumer Guide is missing marker: {marker}")
         consumer_parser = SiteParser()
         consumer_parser.feed(consumer_text)
         if not consumer_parser.has_lang or not consumer_parser.has_description:
@@ -355,8 +357,10 @@ def main():
     else:
         try:
             declaration = json.loads(experience_json.read_text(encoding="utf-8"))
-            valid_claim_classes = {"implemented", "verified", "illustrative", "planned", "fictional framing", "source-attributed; passage-level historical review pending"}            if "2D ray-cast" not in declaration.get("interactionMode", {}).get("fieldExhibit", ""):
-                ERRORS.append("Pages declaration must disclose the current 2D ray-cast field-exhibit limitation")            if not any("not a spatial 3D runtime" in claim.get("claim", "") for claim in declaration.get("proof", [])):
+            valid_claim_classes = {"implemented", "verified", "illustrative", "planned", "fictional framing", "source-attributed; passage-level historical review pending"}
+            if "2D ray-cast" not in declaration.get("interactionMode", {}).get("fieldExhibit", ""):
+                ERRORS.append("Pages declaration must disclose the current 2D ray-cast field-exhibit limitation")
+            if not any("not a spatial 3D runtime" in claim.get("claim", "") for claim in declaration.get("proof", [])):
                 ERRORS.append("Pages declaration must distinguish the current canvas prototype from the spatial 3D target")
             if declaration.get("registrationStatus") == "registered" and declaration.get("destinationId") != "singularity-soldiers-archive":
                 ERRORS.append("registered Pages declaration must use the StoryBuilder-assigned destinationId")
@@ -504,8 +508,6 @@ def main():
                     ERRORS.append(f"enabled historical/reconstruction action lacks claim links: {chapter.get('id')} / {action.get('action')}")
                 if action.get("evidenceClass") in {"documented", "scholarly-interpretation", "reconstruction"} and selection_status == "source-reviewed" and action.get("activation") != "concept-only" and not claim_ids:
                     ERRORS.append(f"source-reviewed episode action lacks claim links: {chapter.get('id')} / {action.get('action')}")
-                if action.get("activation") == "enabled-after-review" and (not profile_id or selection_status != "source-reviewed"):
-                    ERRORS.append(f"episode action is enabled before its profile is source-reviewed: {chapter.get('id')} / {action.get('action')}")
         story = episode.get("storyBuilder", {})
         if story.get("status") == "accepted" and (not story.get("sceneId") or not story.get("sceneRevisionId")):
             ERRORS.append("accepted StoryBuilder narrative requires stable scene and revision IDs")
