@@ -1,0 +1,115 @@
+# Gestures Motion System — Soldier Consumer Integration
+
+> **Status: source-checked integration design.** This document aligns the soldier training consumer with Gestures' current motion-domain direction. It does not claim that SingularitySoldiers currently references a Gestures package, executes its evaluator, recognizes live body/controller input, or drives a physical soldier.
+
+## Why Gestures is the motion provider
+
+Gestures defines the reusable domain of motion: reference procedures, local transform trajectories, articulation, temporal phases, bounded variation, and coordination across articulated targets and populations. Its domain explicitly includes segmented bodies, quadrupeds, humanoids, mechanisms, vehicles, and multi-agent movement. That is a much stronger and more reusable abstraction than a soldier-only animation or marching controller.
+
+The relevant upstream design and consumer evidence is:
+
+- [Motion Domain and Divergent Rigs](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/blob/development/docs/MOTION_DOMAIN_AND_DIVERGENT_RIGS.md) — domain scope, layered motion model, ownership boundaries, and current implementation limits.
+- [Rabbit and Soldier Consumer Vertical Slices](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/blob/development/docs/RABBIT_AND_SOLDIER_CONSUMER_VERTICAL_SLICES.md) — the explicit soldier consumer direction and the existing `soldier.tactical-advance` fixture.
+- [Spatial Affordance Evaluation](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/blob/development/docs/SPATIAL_AFFORDANCE_EVALUATION.md) — implemented deterministic CPU evaluation contract; not device acquisition, coordinate conversion, ghost rendering, physical contact, or multi-effector synchronization.
+- [Procedure to Physical Action](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/blob/development/docs/PROCEDURE_TO_PHYSICAL_ACTION.md) — intended boundary between procedure/intent, physical realization, outcomes, and presentation.
+- [Gestures issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44) — public external-consumer contract and acceptance evidence requested by this consumer.
+- [Gestures issue #41](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/41) — guided procedures, articulated dynamics handoff, and skill-conditioned accuracy.
+
+## Authority and data flow
+
+| Concern | Owner |
+|---|---|
+| Soldier identity, orders, intent, formation membership/state, operational lifecycle, qualification, equipment and service consequences | raWWar / consuming Experience |
+| Reusable procedure definitions, normalized keyframes, named local-transform evaluation, supported deterministic variation and motion-domain contracts | Gestures |
+| Target rig topology, rest pose, asset-specific mapping, semantic anchor resolution and compatibility diagnostics | Soldier/asset consumer adapter |
+| Physical forces, contact, collision, balance, achieved locomotion and weapon/projectile outcomes | Physics / authoritative simulation |
+| Device input, tracking, calibration, coordinate conversion and session timestamps | Host / MyVR |
+| Observer-relative representation and visual manifestation | Renderer / Visualize |
+| Lesson flow, training objectives, local fixtures and visitor feedback | SingularitySoldiers |
+| Narrative canon, instructor identity, authored scenes and continuity | StoryBuilder |
+
+A requested pose is not achieved movement. A completed evaluator sample is not proof of an action. A visible ghost is not a physical contact result. A training score is not an operational qualification.
+
+## What the current Barracks actually does
+
+The existing `assets/barracks.js` is a local browser lesson. It owns a visual metronome, alternating left/right button checks, facing-call sequence, local scoring/streak feedback, and keyboard input. It does not consume Gestures, FSM_API, raWWar, Physics, MyVR, Renderer, or Visualize. Its current marching cadence is therefore a teaching fixture, not an authoritative soldier gait or shared motion procedure.
+
+Gestures' current source-backed direction includes a rig-independent soldier fixture named `soldier.tactical-advance`, demonstrating named-transform interpolation and deterministic evaluation. The upstream consumer plan explicitly proposes extending this into small procedures such as fall-in/march/halt, salute/acknowledge, paired hand placement, equipment handling, and interruption boundaries. These are candidate vertical slices, not a ready-made external package contract for this consumer.
+
+## Proposed soldier motion progression
+
+### 1. Marching and controlled halt
+
+- Use a reusable procedure definition and named local-transform reference samples from Gestures when the supported consumer contract is published.
+- Keep cadence policy, lesson timing, expected foot order, and feedback in the Barracks lesson.
+- Keep operational march orders, formation membership, leader intent, and soldier state in raWWar.
+- Map semantic channels to the selected soldier rig through a consumer-owned adapter; never assume a universal bone list.
+- Treat foot placement and root trajectory as requested/evaluated motion until Physics or raWWar reports achieved state.
+
+### 2. Facing and formation response
+
+- Model facing as a procedure/phase only where the upstream contract supports it.
+- Keep the instructor's local teaching prompt separate from a real command/order.
+- Keep formation geometry, spacing, cohesion, unit membership, and command authority outside Gestures.
+- Use stable identity-derived bounded variation only when the source contract and tests support it; do not randomize individual soldiers independently of formation policy.
+
+### 3. Salute, acknowledge, and equipment handling
+
+- Reuse procedure/anchor concepts for hand placement and articulated reference motion.
+- Resolve anchors against the actual equipment/rig provider.
+- Do not infer grip, contact, weapon readiness, weapon state, or successful operation from a target transform.
+- Physics and the authoritative runtime own contact and achieved outcomes.
+
+### 4. Squad and population motion
+
+- Share procedure identity and phase where supported, while preserving each actor's stable identity and bounded variation.
+- Keep role, order, tactical choice, interruption, and recovery state in raWWar / the consuming Experience.
+- Renderer owns observer-relative detail selection; representation tier must not silently alter behavioral state or simulation cadence.
+- Never claim 100k/1M actor performance without exact benchmark evidence.
+
+## Consumer contract gate
+
+Gestures issue #44 requests the minimum external contract needed before this repository adds a dependency or adapter:
+
+1. Stable public procedure/gesture identity and version.
+2. Typed inputs, context, coordinate/time basis, constraints, anchors, and declared outputs.
+3. Supported lifecycle and cancellation/interruption semantics.
+4. Deterministic evaluation and variation rules, including seed/profile inputs where applicable.
+5. Compatibility, invalid/unsupported-target behavior, and diagnostics.
+6. Public source types, tests, and a minimal external consumer example.
+7. Exact package/source version and a reproducible build/test path.
+
+The upstream repository has added a Rabbit and Soldier consumer vertical-slice plan and documented the existing soldier fixture. Its latest issue #44 comment explicitly says the next extension is a small procedure/phase example with supported lifecycle boundaries, and that no new public API or package contract is claimed yet. This is progress, not permission to invent the missing API.
+
+## Integration sequence
+
+1. Gestures lands and tests the small soldier procedure/phase example and publishes the supported external-consumer contract.
+2. SingularitySoldiers builds a narrow read-only adapter against the exact upstream contract/version and adds deterministic consumer tests.
+3. The Barracks lesson supplies local lesson context and input observations; it does not reimplement the reusable evaluator.
+4. A later host adapter maps supported observations/targets and keeps device timing/frame conversion explicit.
+5. Physics/raWWar hand back authoritative achieved state and consequences.
+6. Renderer/Visualize present requested versus achieved motion and observer-appropriate detail.
+7. StoryBuilder supplies accepted scene/beat identity and authored narrative continuity; it does not supply historical or operational evidence.
+
+## Evidence labels
+
+| Label | Meaning |
+|---|---|
+| Implemented upstream | Exists in Gestures source and is covered by its tests |
+| Source-checked | Inspected in upstream source/docs; not executed by this consumer |
+| Consumer prototype | Local illustrative browser behavior |
+| Planned integration | Contract or adapter work remains |
+| Runtime-verified | Exact consumer build/run demonstrates the integration |
+| Hardware-verified | Named device/host run demonstrates input and presentation behavior |
+
+## Non-goals
+
+- No second soldier movement engine in SingularitySoldiers.
+- No universal humanoid skeleton or guessed transform mapping.
+- No local physics, IK, collision, balance, contact, or weapon simulation.
+- No synthetic live tracking or implied Quest 2 integration.
+- No false qualification, command acknowledgement, or operational state mutation from a lesson.
+- No dependency/package version guess, package publication, or API invention.
+- No StoryBuilder canon or scene identity authored by the consumer.
+
+The governing rule: **Gestures describes and evaluates reusable motion; the soldier runtime chooses and owns behavior; Physics establishes physical consequence; the consumer teaches and presents the evidence.**
