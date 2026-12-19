@@ -92,6 +92,7 @@ The atlas is not yet a comprehensive global history or a complete authoring/reco
 Start here:
 
 - [Documentation index](DOCUMENTATION_INDEX.md)
+- [Living Soldier Experience](docs/LIVING_SOLDIER_EXPERIENCE.md)
 - [Domain model](docs/DOMAIN.md)
 - [Architecture and ownership](docs/ARCHITECTURE.md)
 - [Record and event provenance](docs/RECORD_PROVENANCE.md)
