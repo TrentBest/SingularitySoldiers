@@ -1,79 +1,66 @@
 # CiAi and Workflow Integration
 
-**Status:** CiAi-assisted release preparation is in scope now. ADP enrollment is explicitly deferred until the owner has the ADP system working and chooses to enroll this repository.
+**Status:** CiAi-assisted Pages deployment handoff is now integrated on `development`. ADP enrollment remains explicitly deferred until the owner has ADP working and chooses to enroll this repository.
 
-## Repository-local evidence gate
+## Repository-local build and evidence
 
 SingularitySoldiers is a static historical archive and Experience repository, not a NuGet library or .NET runtime. Its local gate validates the artifacts it actually ships: HTML structure and unique IDs; local asset/document links; accessibility labels and reduced-motion support; JavaScript syntax and fixture schema; documentation links/evidence labels; and a complete Pages artifact build without publishing it.
 
-A passing static-site check is not proof of raWWar integration, simulation behavior, narrative canon, browser/device acceptance, or production deployment.
+A passing static-site check is not proof of raWWar integration, simulation behavior, narrative canon, browser/device acceptance, historical review, or production deployment.
 
-## CiAi's role now: release preparation, not ADP enrollment
+## CiAi's role now: reusable deployment handoff, not ADP enrollment
 
-Use CiAi as the Workshop's policy/evidence and deployment-readiness assistant without pretending this repository is an ADP participant.
+The repository now delegates the final Pages deployment job to CiAi's reusable workflow:
 
-For this repository, the immediate CiAi-assisted workflow is:
+```yaml
+uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
+```
 
-1. Identify the exact candidate commit on `development`.
-2. Read the repository's declared workflows and required checks; verify the exact-SHA Archive Verification and Sith Policy results.
-3. Confirm that the Pages workflow builds and validates the complete static artifact, and inspect the staged artifact contents.
-4. Check repository policy and report branch/configuration deviations without silently mutating refs or settings.
-5. Collect the remaining human acceptance evidence: desktop/mobile browser review, keyboard and screen-reader review, historical-source review, StoryBuilder readiness/continuity, and public-content review.
-6. Present the exact candidate SHA, evidence, known gaps, and intended Pages target for owner review.
-7. Only after the owner approves the candidate and deployment, invoke the manual Pages workflow through the authorized GitHub Actions path and verify the resulting public route.
+The reference is pinned to a full commit SHA. This is the same reusable deployment handoff used by ConstructorBots; its successful consumer run is recorded in [CiAi issue #91](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91). The handoff owns only the final deployment action. SingularitySoldiers still owns its site-specific validation, build, artifact staging, and upload.
 
-GitHub Actions remains the execution/evidence authority for workflow runs. CiAi can coordinate and interpret those gates; it does not replace Actions, make a green build equivalent to a deployment, or grant itself publication authority.
+The current integration is deliberately narrower than the planned CiAi `WithPages()` declaration/plan/workflow-generation capability. Do not claim that the broader fluent builder or deterministic plan API has shipped, and do not add a CiAi NuGet dependency to this static-site repository.
 
-The current repository declaration has `adp: null`, `observerProfile: null`, and empty dependency/relationship/extension lists. Leave that state unchanged for now. **Do not register this repository for ADP, create an observer profile, or add speculative dependencies as a prerequisite for CiAi-assisted Pages preparation.** ADP enrollment is a later, explicit owner decision once ADP itself is operational.
+## Current workflow contract
 
-## CiAi capability coordination
+`.github/workflows/pages.yml` remains `workflow_dispatch` only. Its jobs are:
 
-The reusable Pages capability is already tracked in [CiAi issue #91](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91), with related extraction/pilot work in [#63](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/63), provider diagnostics in [#42](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/42), and read-only consumer pilots in [#64](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/64). SingularitySoldiers requirements were handed to #91; do not create a parallel deployment engine or duplicate those workstreams.
+1. **Build:** check out the selected revision, validate with `scripts/validate_site.py`, stage with `scripts/build_site.py`, configure Pages, and upload the `site/` artifact.
+2. **Deploy:** after the build succeeds, call the pinned CiAi reusable workflow, which deploys the caller's uploaded Pages artifact into the `github-pages` environment.
 
-CiAi's reusable capability is not yet proven as a consumer integration here. Until it is ready and accepted, keep the current repository-owned Pages workflow intact. The immediate collaboration target is a read-only/dry-run readiness report bound to the exact source SHA, workflow, artifact, and deployment evidence. No CiAi package dependency or ADP enrollment is required for this coordination.
+The reusable workflow is a deployer, not a site builder, historical reviewer, StoryBuilder author, or ADP participant. GitHub Actions remains the execution and provider-evidence authority. The GitHub Pages deployment policy in CiAi is `Automatic + None`: do not invent an additional environment-approval gate as part of this integration. The repository's current `workflow_dispatch` trigger remains the explicit operational entry point; dispatch is still a separate owner-controlled action and is not performed by a successful build or by this documentation change.
 
-## Current Pages workflow
+## Readiness and publication
 
-`.github/workflows/pages.yml` is `workflow_dispatch` only. It:
+Before dispatching the final candidate:
 
-- validates the source with `scripts/validate_site.py`;
-- stages the visitor-facing site with `scripts/build_site.py`;
-- uploads the `site/` artifact;
-- deploys through the GitHub Pages environment.
+- identify the exact `development` SHA and confirm both Archive Verification and Sith Policy on that exact SHA;
+- inspect the complete staged `site/` artifact for public release;
+- confirm repository Pages configuration and the `github-pages` environment;
+- complete desktop/mobile browser, keyboard, screen-reader, and reduced-motion review;
+- complete historical-source and reconstruction review;
+- recheck StoryBuilder's current destination route/readiness and any authored narrative contribution;
+- present the exact SHA, workflow run, artifact evidence, target route, and known limitations for owner review.
 
-There is no push/PR auto-deployment. Keep it that way until an explicitly reviewed deployment design says otherwise. A successful build or artifact upload is not a public deployment.
-
-No Pages deployment is claimed by this document. Do not dispatch the workflow merely because CI is green. The owner must review the exact candidate and explicitly authorize the deployment action.
-
-## Branch policy
-
-The permanent target remains exactly `development` and `master`. The observed repository refs are currently `development` and bootstrap `main`; the latter remains the default branch and its tree contains only `README.md`. The read-only Sith Policy workflow reports this deviation. Do not rename/delete branches or change the default branch through an unsupported or unapproved path.
+A successful build or artifact upload is not a public deployment. After an authorized dispatch, verify the provider deployment identity, result, URL, and live route separately. No Pages dispatch or deployment is claimed here.
 
 ## ADP — deliberately deferred
 
-When the owner later confirms that ADP is working and wants SingularitySoldiers enrolled, define the approved profile, observer configuration, dependency relationships, immutable workflow approval SHA where required, allowed repository scope, validation/evidence contract, and excluded actions. Until then, `adp: null` is intentional, not a blocker to the release-preparation work described above.
+The current `.ciai/repository.json` declaration intentionally retains `adp: null` and `observerProfile: null`. Leave those values unchanged. Do not register this repository for ADP, create an observer profile, or add speculative dependencies as a prerequisite for CiAi-assisted Pages deployment. ADP enrollment is a later, explicit owner decision once ADP is operational.
 
-## Current exact-head evidence
+## CiAi coordination
 
-On commit `1c4966916789c2de0778521c472da8a01a4048b6`:
+The reusable Pages capability and its consumer requirements are tracked in [CiAi issue #91](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91), with related extraction and consumer work in [#63](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/63), provider diagnostics in [#42](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/42), and read-only consumer pilots in [#64](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/64). SingularitySoldiers consumes the existing deployer; it does not create a parallel deployment engine.
 
-- Sith Policy run [50433744155](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50433744155) completed successfully.
-- Archive Verification run [50433744198](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50433744198) completed successfully.
+The reusable deployer is now integrated, but the broader `WithPages()` plan-generation and evidence-observation capability is not thereby proven as a consumer integration. Keep those claims separate.
 
-These are exact-head workflow results for that revision only. They do not establish browser/device/accessibility acceptance, StoryBuilder acceptance, Pages configuration readiness, or deployment.
+## Branch policy
 
-## Remaining deployment acceptance
-
-Before asking the owner to approve dispatch:
-
-- confirm GitHub Pages settings and the `github-pages` environment;
-- inspect every file staged into `site/` for public release;
-- complete desktop/mobile and keyboard/screen-reader review;
-- complete historical-source and reconstruction review;
-- recheck StoryBuilder's current destination route/readiness and narrative contribution;
-- run both required checks against the exact final candidate SHA;
-- present the candidate SHA, artifact evidence, public URL target, and known limitations.
+The permanent target remains exactly `development` and `master`. The observed repository refs are currently `development` and bootstrap `main`; `main` remains the default branch and its tree contains only `README.md`. The read-only Sith Policy workflow reports this deviation. Do not rename/delete branches or change the default branch through an unsupported or unapproved path.
 
 ## Operational boundaries
 
-CiAi and GitHub Actions must not infer permission to publish, deploy, release packages, delete branches, or change repository settings from a successful validation run. NuGet release control remains separate. The Pages deployment is a distinct, manually authorized operation.
+- No ADP enrollment or observer profile.
+- No NuGet package dependency or publication.
+- No automatic merge, release, branch mutation, default-branch change, or branch deletion.
+- No Pages dispatch or deployment as a side effect of validation, artifact upload, or CiAi coordination.
+- Keep the public declaration and documentation honest about the current 2D ray-cast prototype and all unverified integrations.
