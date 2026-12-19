@@ -107,6 +107,18 @@ The host question is no longer “which repository might do this?” The reposit
 - **TheSingularityWorkshop.WebApp** has only a minimal README in the inspected repository; the concrete browser-host implementation is in WebPage.
 - **GUI.Core's GuiHub** and **WebPage's SingularityHub/HubRuntime** are distinct concepts and implementations. Do not conflate them. WebPage's current host architecture describes its Hub as the runtime owner, while GUI's own status ledger says its general GUI execution host / Gui.Execute contract is not implemented.
 
+### WebPage host source inspection — concrete integration boundary
+
+A follow-up inspection of WebPage's development source narrows the host question further:
+
+- `WorkshopExperienceService` loads a relative host manifest from `Workshop/Forge/StreamingAssets/Experiences/webpage-host.manifest.json`, requires at least one startup and one running entry, and selects the first of each.
+- The primary manifest entry's declared MicroBundle IDs are matched against the injected `WorkshopExperienceCatalog.Experiences` collection. Activation requires exactly one registered `IExperience` match; a manifest entry by itself does not register new executable behavior.
+- The service constructs FSM_COS with WebPage's `WorkshopCompositionCatalog`. That catalog uses explicit factories for the current Moniker, Living GUI, Rendering, ProtocolAi, GrammarAi, and AI Exchange bundles. It is not a general arbitrary-content or third-party plugin loader.
+- `ExperienceExecutionRuntime` remains a compatibility adapter that delegates ticking and lifecycle calls to the preserved `PageFSM`. The source explicitly describes this as transitional; it is not yet a direct FSM_Execution runtime.
+- The WebPage project references the Workshop's current packages and optional sibling source projects, including Renderer and Visualize in repository-source mode. It does not currently reference or register a SingularitySoldiers Experience/MicroBundle.
+
+**Result:** WebPage is still the strongest browser host candidate, but the integration is not “drop an episode JSON into Pages.” A SingularitySoldiers-owned executable Experience must be represented through a supported MicroBundle/Experience registration and lifecycle contract in the host, with its semantic content delivered through the existing Renderer/Visualize path. The exact package/registration boundary and any required WebPage catalog extension remain to be designed and tested. Do not modify WebPage's catalog or add a speculative package reference until that contract is agreed.
+
 ### Implication for SingularitySoldiers Pages
 
 The likely architecture to investigate is a SingularitySoldiers-owned Experience/artifact consumed by the existing WebPage browser host, with the current SingularitySoldiers GitHub Pages site serving as its domain/evidence destination or launch surface only if the WebPage artifact/host contract supports that handoff. The Lab, historical episodes, and debrief must remain Experience-owned content/state, not hard-coded into a duplicate browser runtime.
