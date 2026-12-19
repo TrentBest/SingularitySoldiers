@@ -1,6 +1,6 @@
 # Training Barracks Architecture
 
-**Status: local browser teaching prototype; Gestures and VR integration are not implemented. The upstream consumer contract is tracked in [Gestures issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44).**
+**Status: local browser teaching prototype; no Gestures package/API adapter or VR integration is implemented. Gestures now documents a source-backed motion domain and a soldier consumer fixture/vertical-slice plan; its external-consumer contract remains open in [issue #44](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/issues/44). See [Gestures Motion Integration](GESTURES_MOTION_INTEGRATION.md).**
 
 ## Purpose
 
@@ -31,11 +31,15 @@ The first module is marching. It gives the trainee two explicit foot inputs, a c
 
 A ghost is a visual teaching cue, not a soldier entity. A facing call in this prototype is a local scripted instruction, not an authoritative order. A successful button press is not proof that a real soldier moved or that a qualification was awarded.
 
-## Gestures integration discovery
+## Gestures motion-system direction
 
-The connected public repository TrentBest/TheSingularityWorkshop.Gestures was inspected on master. Its current repository tree contains only a README, license, policy workflow, and policy assets. No source implementation, tests, package metadata, or documented API contract was available to consume.
+Gestures is the Workshop's reusable motion domain, not merely a marching-animation library. Its documented scope includes reference procedures, normalized keyframes, named local transforms, articulation, deterministic variation, and coordination across humanoids, quadrupeds, segmented bodies, mechanisms, vehicles, and populations.
 
-Do not invent a Gesture, GesturePlayer, command bus, or animation API in this repository. When Gestures has a source-backed contract, map its actual abstractions to training modules and document the exact dependency/version. Until then, the marching module is a self-contained interaction prototype.
+The Gestures development branch documents an existing rig-independent `soldier.tactical-advance` fixture and a proposed soldier vertical slice covering march/halt, salute/acknowledge, paired hand placement, equipment handling, and interruption boundaries. It also explicitly keeps soldier intent, formation state, tactical choice, qualification, weapon state, and consequences with raWWar / the consuming Experience.
+
+The current Barracks JavaScript does not consume those upstream capabilities. Its cadence, foot inputs, facing sequence, and scoring remain a local teaching prototype. Do not invent a Gesture API or copy reusable motion evaluation into this repository. Gestures issue #44 remains the gate for stable public types, lifecycle, versioning, tests, and a minimal external consumer example.
+
+See [Gestures Motion Integration](GESTURES_MOTION_INTEGRATION.md) for the source-checked mapping, proposed training progression, ownership boundaries, and exact integration sequence. Upstream references: [Motion Domain and Divergent Rigs](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/blob/development/docs/MOTION_DOMAIN_AND_DIVERGENT_RIGS.md) and [Rabbit and Soldier Consumer Vertical Slices](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/blob/development/docs/RABBIT_AND_SOLDIER_CONSUMER_VERTICAL_SLICES.md).
 
 ## VR progression
 
