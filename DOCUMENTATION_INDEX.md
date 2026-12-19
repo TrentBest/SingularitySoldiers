@@ -7,6 +7,7 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 - [Workshop Stack Review](docs/WORKSHOP_STACK_REVIEW.md) — source-checked ownership map and required provider/host integration gates for the next immersive experience.
 - [The Next Shift](docs/EXPERIENCE_THE_NEXT_SHIFT.md) — playable historical immersion concept; implementation is explicitly gated on the stack review.
 - [Living Soldier Experience](docs/LIVING_SOLDIER_EXPERIENCE.md) — applies the Bunnies living-system pattern to soldiers without duplicating raWWar simulation ownership.
+- [Formation, Marching, and Maneuver Composition](docs/FORMATION_MARCHING_AND_MANEUVER_COMPOSITION.md) — formation semantics, maneuver vocabulary, Gestures crowd/provider coordination requirements, and honest implementation boundaries.
 - [Vindolanda Roman context candidate](docs/ROMAN_CONTEXT_CANDIDATE_VINDOLANDA.md) — preliminary primary-source research; not a selected or playable episode context.
 
 0. [Human Military History Observatory](atlas.html) — interactive entry to the historical domain and source-grounded reconstruction catalog.
