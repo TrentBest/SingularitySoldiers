@@ -7,7 +7,7 @@ Last refreshed: 2026-12-18
 - Repository: `TrentBest/SingularitySoldiers`
 - Active source branch: `development`
 - Observed refs: `development` + bootstrap `main`; permanent target remains exactly `development` + `master`. `main` remains the default branch and its current tree contains only `README.md`.
-- Latest work in this continuation: CiAi reusable Pages deployment handoff integrated and its documentation reconciled. Exact-head checks for the new commits must be confirmed before treating this revision as verified.
+- Latest work in this continuation: CiAi reusable Pages deployment handoff integrated; historical episode schema/template and cross-reference validation added; documentation reconciled. The episode template remains concept-only and unconfigured.
 - No branch rename/deletion, `master` creation, default-branch change, package publication, Pages dispatch, or Pages deployment was performed.
 - Read [Branch Reconciliation](BRANCH_RECONCILIATION.md) before any branch-policy action.
 
