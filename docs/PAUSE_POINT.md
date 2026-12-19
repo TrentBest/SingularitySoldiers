@@ -37,6 +37,8 @@ These are not all live integrations. Consult [Implementation Status](IMPLEMENTAT
 
 The concept is not permission to build a generic browser game. The [Workshop Stack Review](WORKSHOP_STACK_REVIEW.md) is the architecture gate. The selected WebPage host integration and generic Experience-owned scene-ingestion path are not yet proven end-to-end. Do not fabricate a Roman date, location, unit, role, shift duration, ration quantity, dialogue, or operational event. Select the episode context only after source review.
 
+A provider-neutral [historical episode contract](HISTORICAL_EPISODE_CONTRACT.md), [JSON Schema 2020-12](../contracts/historical-episode.v1.schema.json), and [Next Shift concept template](../data/episodes/the-next-shift-roman.v1.json) now separate episode/chapter/player-loop intent from reconstruction profiles, historical claim IDs, StoryBuilder scene revisions, and host/provider proof. The template is intentionally unconfigured and non-playable; it contains no selected Roman context. The site validator checks profile/claim references, unique chapter identity/order, action activation, and the playability gates.
+
 ## Workshop stack boundaries
 
 - FSM_API supplies state/transition primitives; the selected host owns the update loop and lifecycle.
