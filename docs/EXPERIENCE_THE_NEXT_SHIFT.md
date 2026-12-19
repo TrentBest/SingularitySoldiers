@@ -14,6 +14,12 @@ The first episode is **The Next Shift: Roman Soldier**. The player begins as a m
 
 This is an educational survival-and-observation game, not a power fantasy, battle simulator, or glorification of military violence. The core challenge is learning how to function inside a historically specific system with incomplete information.
 
+## Machine-readable episode model
+
+The first versioned episode contract is defined in [HISTORICAL_EPISODE_CONTRACT.md](HISTORICAL_EPISODE_CONTRACT.md), with its [JSON Schema 2020-12](../contracts/historical-episode.v1.schema.json) and [concept-only Roman episode template](../data/episodes/the-next-shift-roman.v1.json). The template records the Lab arrival, incident/arrival, and next-shift learning loop without selecting a Roman date, place, unit, role, or duty routine.
+
+The episode references a source-grounded reconstruction profile and claim IDs rather than duplicating historical assertions. StoryBuilder scene/revision identity is a separate authored input. The template remains non-playable until historical review, StoryBuilder acceptance, provider/host proof, and accessibility review all pass. This is data-contract groundwork, not a running game or Pages deployment.
+
 ## Experience pillars
 
 1. **Embodied context.** The player learns by looking, listening, moving, handling, asking, and making decisions in a place—not by reading a wall of exposition.
