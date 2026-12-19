@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TrentBest/SingularitySoldiers/blob/development/contracts/historical-episode.v1.schema.json",
+  "title": "SingularitySoldiers Historical Episode v1",
+  "description": "A playable-learning episode definition linked to a source-grounded reconstruction profile. It separates episode/gameplay intent from historical claims, StoryBuilder narrative, and host/provider execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "status",
+    "reconstruction",
+    "chapters",
+    "storyBuilder",
+    "accessibility",
+    "readiness",
+    "provenance"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "singularity-soldiers.historical-episode.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "status": {
+      "enum": ["concept", "research-pending", "source-review", "ready-for-playtest", "reviewed", "published", "withdrawn"]
+    },
+    "reconstruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profileId", "selectionStatus", "scopeNote", "openQuestions"],
+      "properties": {
+        "profileId": {
+          "type": ["string", "null"],
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "selectionStatus": {
+          "enum": ["unselected", "selected", "source-reviewed", "withdrawn"]
+        },
+        "scopeNote": {
+          "type": "string",
+          "minLength": 10
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/chapter" }
+    },
+    "storyBuilder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifestSchema", "sceneId", "sceneRevisionId", "status", "fictionBoundary"],
+      "properties": {
+        "manifestSchema": {
+          "const": "storybuilder.authored-scene-beat.v1"
+        },
+        "sceneId": { "type": ["string", "null"] },
+        "sceneRevisionId": { "type": ["string", "null"] },
+        "status": {
+          "enum": ["not-authored", "proposed", "accepted", "withdrawn"]
+        },
+        "fictionBoundary": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inputPaths", "audioIndependent", "reducedMotion", "pauseResume", "restart"],
+      "properties": {
+        "inputPaths": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "enum": ["keyboard", "touch", "controller", "direct-access", "audio-independent"]
+          }
+        },
+        "audioIndependent": { "type": "boolean" },
+        "reducedMotion": { "type": "boolean" },
+        "pauseResume": { "type": "boolean" },
+        "restart": { "type": "boolean" }
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["playable", "historicalReview", "providerHost", "narrativeReview", "accessibilityReview"],
+      "properties": {
+        "playable": { "type": "boolean" },
+        "historicalReview": { "$ref": "#/$defs/gate" },
+        "providerHost": { "$ref": "#/$defs/gate" },
+        "narrativeReview": { "$ref": "#/$defs/gate" },
+        "accessibilityReview": { "$ref": "#/$defs/gate" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["episodeRevision", "researchStatus", "notes"],
+      "properties": {
+        "episodeRevision": { "type": "string", "minLength": 1 },
+        "researchStatus": {
+          "enum": ["not-started", "in-progress", "source-checked", "reviewed", "withdrawn"]
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "gate": {
+      "enum": ["not-started", "in-progress", "passed", "blocked"]
+    },
+    "chapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sequence", "title", "status", "learningObjective", "playerLoop", "evidenceLinks"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "sequence": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 3 },
+        "status": { "enum": ["concept", "draft", "ready", "withdrawn"] },
+        "learningObjective": { "type": "string", "minLength": 10 },
+        "playerLoop": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/playerAction" }
+        },
+        "evidenceLinks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/evidenceLink" }
+        }
+      }
+    },
+    "playerAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "intent", "evidenceClass", "claimIds", "activation"],
+      "properties": {
+        "action": {
+          "enum": ["orient", "observe", "inspect", "ask", "prepare", "perform", "respond", "handover", "debrief"]
+        },
+        "intent": { "type": "string", "minLength": 10 },
+        "evidenceClass": {
+          "enum": ["documented", "scholarly-interpretation", "reconstruction", "gameplay-abstraction", "fictional-framing", "unknown"]
+        },
+        "claimIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "activation": {
+          "enum": ["concept-only", "blocked-pending-source-review", "enabled-after-review"]
+        }
+      }
+    },
+    "evidenceLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claimId", "purpose"],
+      "properties": {
+        "claimId": { "type": "string" },
+        "purpose": { "type": "string", "minLength": 5 }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "readiness": { "properties": { "playable": { "const": true } }, "required": ["playable"] } } },
+      "then": {
+        "properties": {
+          "reconstruction": {
+            "properties": {
+              "profileId": { "type": "string" },
+              "selectionStatus": { "const": "source-reviewed" }
+            }
+          },
+          "storyBuilder": {
+            "properties": {
+              "sceneId": { "type": "string" },
+              "sceneRevisionId": { "type": "string" },
+              "status": { "const": "accepted" }
+            }
+          },
+          "readiness": {
+            "properties": {
+              "historicalReview": { "const": "passed" },
+              "providerHost": { "const": "passed" },
+              "narrativeReview": { "const": "passed" },
+              "accessibilityReview": { "const": "passed" }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
