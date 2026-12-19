@@ -7,6 +7,8 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 - [Workshop Stack Review](docs/WORKSHOP_STACK_REVIEW.md) — source-checked ownership map and required provider/host integration gates for the next immersive experience.
 - [The Next Shift](docs/EXPERIENCE_THE_NEXT_SHIFT.md) — playable historical immersion concept; implementation is explicitly gated on the stack review.
 - [Living Soldier Experience](docs/LIVING_SOLDIER_EXPERIENCE.md) — applies the Bunnies living-system pattern to soldiers without duplicating raWWar simulation ownership.
+- [Development Preview and Multi-Host Experience](docs/DEVELOPMENT_PREVIEW.md) — continuous `development` Pages preview and the portable Experience → AnyApp/WebApp/MyVR host model.
+- [Canonical portable Experience work](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/84) — Experiences-owned identity, manifest, and immutable artifact handoff.
 - [Historical reconstruction and episode contracts](contracts/historical-reconstruction-profile.v1.schema.json) and [Next Shift episode contract](contracts/historical-episode.v1.schema.json) — versioned JSON Schema 2020-12 contracts, catalog/profile validation, and playability gates enforced by Archive Verification.
 - [Formation, Marching, and Maneuver Composition](docs/FORMATION_MARCHING_AND_MANEUVER_COMPOSITION.md) — formation semantics, maneuver vocabulary, Gestures crowd/provider coordination requirements, and honest implementation boundaries.
 - [Vindolanda Roman context candidate](docs/ROMAN_CONTEXT_CANDIDATE_VINDOLANDA.md) — preliminary primary-source research; not a selected or playable episode context.
