@@ -75,7 +75,17 @@ The initial exhibit uses clearly labeled fictional fixtures to demonstrate the s
 
 The historical cinematic, Yuan Host field reconstruction, first-person outpost, archive, Barracks lesson, field manual, validation script, and manual-only Pages workflow now live in this public repository. The three Yuan Host landmarks can be opened directly through keyboard-focusable Field Notes; closing a note restores focus to its originating control. These are source-level behaviors awaiting browser and assistive-technology review. Exact-head CI now passes the site validator, JavaScript syntax checks, and Pages staging inspection. **Pages deployment has not been run.** The owner has authorized the first deployment once the runner, artifact, browser/accessibility, historical-source, and StoryBuilder readiness gates are satisfied; deployment remains manual and review-gated.
 
-## 🟪 05 — Documentation and evidence
+## 🟧 05 — Human Military History Observatory
+
+The long-term destination is a source-grounded historical observatory, not merely a battle gallery or a single-era simulator. It connects regional chronologies, people, institutions, service, material culture, logistics, medicine, geography, civilian experience, and consequences. Each time-specific experience is defined by a versioned reconstruction profile that separates historical claims from interpretation, visual reconstruction, fiction, and simulation. The first catalog profile is the source-checked Yuan Southern Song campaign window; it deliberately does not invent camp geometry or troop placement.
+
+- [Human Military History Observatory domain](docs/HUMAN_MILITARY_HISTORY_ATLAS.md)
+- [Reconstruction profile contract](contracts/historical-reconstruction-profile.v1.schema.json)
+- [Reconstruction catalog](data/historical-reconstruction-catalog.v1.json)
+
+The atlas is not yet a comprehensive global history or a complete authoring/reconstruction tool. The current catalog contains one profile; broader regional coverage and reusable visitor tooling remain planned.
+
+## 🟪 06 — Documentation and evidence
 
 Start here:
 
