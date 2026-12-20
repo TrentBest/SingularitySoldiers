@@ -145,3 +145,12 @@ A successful build or artifact upload is not a deployment. Verify provider deplo
 - Historical contexts remain unselected and source-gated; support-training concepts remain expert-review-gated; fictional futures are labeled. No proposal is a playable release or canonical Experiences manifest entry.
 - Exact-head Archive Verification, Sith Policy, and push-triggered Pages deployment must pass before calling this revision published.
 - NuGet remains frozen; no branch administration or `master` mutation.
+
+## Current published checkpoint — 2026-12-20
+
+- `development` is at [`678f48027dd1cedeeaa41f928f902ef4edf13d0f`](https://github.com/TrentBest/SingularitySoldiers/commit/678f48027dd1cedeeaa41f928f902ef4edf13d0f). The 31-concept Experience Constellation is published at https://trentbest.github.io/SingularitySoldiers/experiences.html.
+- Exact-head Archive Verification #618, Sith Policy #616, and Publish Soldier Archive #95 all passed: [Archive](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50602269606), [Sith](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50602269576), [Pages](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50602269845). The Pages workflow completed its CiAi reusable deployment handoff.
+- This proves the static proposal portfolio was deployed; it does not prove browser/device/accessibility acceptance, historical approval, canonical Experience publication, or runtime playability.
+- Continue the portable Experience handoff through Experiences #84 and SingularitySoldiers #5. Experiences #74 (immutable identity/canonical bytes) and #55 (verified Repository closure/FSM_COS binding) remain upstream gates. Reuse the existing canonical schema and host work; do not add a parallel manifest or invent identity/digests.
+- Candidate selection: Orbital Rescue is explicitly fictional; The Next Shift remains source-gated. No historical episode is promoted to playable until its evidence and narrative gates pass.
+- NuGet remains frozen; no `master` mutation, branch administration, or package publication. The known `development` + `main` branch discrepancy remains unchanged.
