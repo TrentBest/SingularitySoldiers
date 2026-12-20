@@ -160,3 +160,12 @@ The next sequence is: complete the historical source review; obtain the raWWar r
 - The resulting exact-head runs are queued; no successful Pages deployment has yet been observed.
 - Inspected Experiences' current manifest schema and composition model. Manifest v1 already carries canonical artifact ontology/version/SHA-256 roots and semantic requirements, but the complete Experience immutable identity/hash boundary remains open in Experiences #74; repository-byte/FSM_COS binding remains in #55. Added explicit sequencing notes to Experiences #84 and SingularitySoldiers #5 and coordinated with FSM_COS #51. Do not invent an Experience ID, artifact hash, or local duplicate manifest.
 - NuGet remains frozen; no package release, `master` mutation, branch deletion, or ADP enrollment occurred.
+
+
+## Living formation preview slice — 2026-12-19
+
+The Barracks preview now contains an eight-actor, two-rank formation that marches on the drill's shared beat. Starting the lesson animates the cohort; cadence and facing calls are delivered in an on-stage text callout; pause/reset return the squad to standing by. Reduced-motion preferences suppress articulation animation without hiding command state.
+
+This is a deliberately modest first visual proof: lightweight CSS stand-ins, not rigged soldier models or the Workshop spatial renderer. It does not claim Gestures runtime execution, raWWar operational orders, Physics movement outcomes, Renderer/Visualize integration, or SingularitySFX playback. The existing spatial 3D provider milestone remains issue #2; this slice gives that work a concrete moving formation behavior to replace/host, rather than introducing a parallel renderer.
+
+Next integration seam: preserve the shared cadence/call event vocabulary while replacing stand-ins with a supported Workshop rig/scene submission path; route audio through SingularitySFX only after its production consumer API is available.
