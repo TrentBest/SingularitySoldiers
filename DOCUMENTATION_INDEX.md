@@ -18,7 +18,7 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 0. [3D Soldier Arrival](arrival.html) — four synthetic soldier situations manifested through the pinned Visualize WebGPU provider and Renderer-generated representation policy.
 1. [Soldiers Across Time](history.html) — opening cinematic and source-aware historical archive.
 2. [Kublai's Yuan Host](imperial-host.html) — first-person Kublai Yuan riverine campaign reconstruction (1274–1276).
-3. [Open the Soldier Archive](index.html) — static browser experience; displayed people are illustrative fixtures until live provenance is implemented.
+3. [Open the Soldier Archive](archive.html) — static browser experience; displayed people are illustrative fixtures until live provenance is implemented.
 4. [Gallery](docs/GALLERY.md) — what each exhibit demonstrates and how to verify it.
 5. [Training Barracks](barracks.html) — practice marching cadence, facing calls, and formation alignment.
 6. [Training architecture](docs/TRAINING_BARRACKS.md) — module boundaries and the Gestures/VR integration path.
