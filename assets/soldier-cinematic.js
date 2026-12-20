@@ -1,0 +1,168 @@
+const VISUALIZE_REVISION = "8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e";
+const PROVIDER_ROOT = "https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/" + VISUALIZE_REVISION + "/samples/ArrayFirstWorkload/WebGpuRunner/";
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas = document.querySelector("#cinematic-view");
+const status = document.querySelector("#cinematic-status");
+const title = document.querySelector("#scene-title");
+const subtitle = document.querySelector("#scene-subtitle");
+const caption = document.querySelector("#scene-caption");
+const progress = document.querySelector("#scene-progress");
+const policyLabel = document.querySelector("#renderer-policy");
+const nextButton = document.querySelector("#next-scene");
+const pauseButton = document.querySelector("#pause-sequence");
+const replayButton = document.querySelector("#replay-sequence");
+const skipButton = document.querySelector("#skip-sequence");
+const enterLinks = document.querySelector("#enter-links");
+const DURATION_MS = 8500;
+let scenes = [];
+let policy = null;
+let sceneIndex = 0;
+let sceneStarted = 0;
+let paused = false;
+let pausedAt = 0;
+let device = null;
+let context = null;
+let backend = null;
+let parseSubmission = null;
+let renderBackend = null;
+let frameHandle = 0;
+let lastPolicyDecision = null;
+let disposed = false;
+
+function normalize(v) { const length = Math.hypot(...v) || 1; return v.map(value => value / length); }
+function dot(a,b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+function cross(a,b) { return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+function lookAt(eye,target) {
+  const z=normalize(eye.map((v,i)=>v-target[i]));
+  const x=normalize(cross([0,1,0],z));
+  const y=cross(z,x);
+  return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1];
+}
+function perspective(width,height) {
+  const f=1/Math.tan(54*Math.PI/360), aspect=Math.max(1,width)/Math.max(1,height), near=.1, far=120;
+  return [f/aspect,0,0,0,0,f,0,0,0,0,far/(near-far),-1,0,0,near*far/(near-far),0];
+}
+function nearestRendererDecision(distance) {
+  const probe = policy.selectionProbes.reduce((best,item) => Math.abs(item.distance-distance)<Math.abs(best.distance-distance)?item:best);
+  return policy.selectionMatrix.find(item => item.distance===probe.distance && item.minimumRepresentation==="Semantic");
+}
+function commandsAtRepresentation(scene, decision) {
+  const state = decision.fsmState;
+  const allowedParts = state==="Interactive" || state==="Near" ? null :
+    state==="Distant" ? new Set([1,2,5,6,7]) :
+    state==="Aggregate" ? new Set([1,2]) : new Set([1]);
+  const representation = state==="Interactive" ? "interactive" : state==="Near" ? "near" : "distant";
+  const commands = scene.submission.commands
+    .filter(command => !allowedParts || allowedParts.has(command.partId))
+    .map(command => ({...command, representation}));
+  return commands;
+}
+function currentScene() { return scenes[sceneIndex]; }
+function setScene(index, now=performance.now()) {
+  sceneIndex = (index + scenes.length) % scenes.length;
+  sceneStarted = now;
+  const scene = currentScene();
+  title.textContent = scene.title;
+  subtitle.textContent = scene.subtitle;
+  caption.textContent = scene.caption;
+  progress.textContent = String(sceneIndex+1).padStart(2,"0") + " / " + String(scenes.length).padStart(2,"0");
+  nextButton.textContent = sceneIndex===scenes.length-1 ? "Enter the archive" : "Next situation";
+  enterLinks.hidden = sceneIndex!==scenes.length-1;
+}
+function cameraFor(scene, elapsed) {
+  const base=scene.observer.position, target=scene.observer.target;
+  const orbit=reducedMotion?0:Math.sin(elapsed/8500*Math.PI*2)*.42;
+  const eye=[base[0]+orbit,base[1]+Math.sin(elapsed/8500*Math.PI)*.10,base[2]];
+  return {eye,target};
+}
+function renderFrame(now) {
+  if (disposed || !backend || !scenes.length) return;
+  if (!paused) {
+    const elapsed=now-sceneStarted;
+    const scene=currentScene();
+    const camera=cameraFor(scene,elapsed);
+    const dx=camera.eye[0]-camera.target[0],dy=camera.eye[1]-camera.target[1],dz=camera.eye[2]-camera.target[2];
+    const distance=Math.hypot(dx,dy,dz);
+    const decision=nearestRendererDecision(distance);
+    const input=JSON.parse(JSON.stringify(scene.submission));
+    input.commands=commandsAtRepresentation(scene,decision);
+    input.view.observerPosition=camera.eye;
+    input.view.viewMatrix=lookAt(camera.eye,camera.target);
+    input.view.projectionMatrix=perspective(canvas.width,canvas.height);
+    const snapshot=parseSubmission(input);
+    backend.render(snapshot);
+    if (!lastPolicyDecision || lastPolicyDecision.horizonId!==decision.horizonId) {
+      policyLabel.textContent="Renderer-generated policy · "+decision.horizon+" · "+decision.representation+" · "+decision.updatesPerSecond+" Hz";
+      lastPolicyDecision=decision;
+    }
+    const fill=Math.min(1,elapsed/DURATION_MS);
+    progress.style.setProperty("--scene-fill",String(fill));
+    if (!reducedMotion && elapsed>=DURATION_MS) setScene(sceneIndex+1,now);
+  }
+  frameHandle=requestAnimationFrame(renderFrame);
+}
+async function initialize() {
+  try {
+    status.textContent="Loading pinned Visualize provider modules…";
+    const [parserModule,backendModule] = await Promise.all([
+      import(PROVIDER_ROOT+"browser-submission.mjs"),
+      import(PROVIDER_ROOT+"browser-webgpu-backend.mjs")
+    ]);
+    parseSubmission=parserModule.parseVisualizerBrowserSubmission;
+    renderBackend=backendModule.createVisualizerWebGpuBackend;
+    const [sceneResponse,policyResponse]=await Promise.all([
+      fetch("data/soldier-cinematic.v1.json"),
+      fetch("data/renderer-policy.v1.json")
+    ]);
+    if(!sceneResponse.ok||!policyResponse.ok) throw new Error("Scene or Renderer policy artifact unavailable.");
+    const sceneDocument=await sceneResponse.json();
+    policy=await policyResponse.json();
+    if(sceneDocument.schema!=="singularity-soldiers.cinematic-scenes.v1"||sceneDocument.evidenceClass!=="ILLUSTRATIVE_SYNTHETIC_SCENES_NOT_LIVE_RAWWAR_OR_HISTORICAL_RECONSTRUCTION") throw new Error("Unsupported or unlabelled scene manifest.");
+    if(policy.generatedBy!=="TheSingularityWorkshop.Renderer.ObserverRepresentationPolicy+RendererComputationMachine"||policy.selectionMatrix.length!==45) throw new Error("Renderer policy manifest failed validation.");
+    scenes=sceneDocument.scenes;
+    if(!Array.isArray(scenes)||scenes.length<3) throw new Error("At least three scene snapshots are required.");
+    if(!navigator.gpu) throw new Error("WebGPU is unavailable in this browser. Use the accessible archive links below.");
+    const adapter=await navigator.gpu.requestAdapter();
+    if(!adapter) throw new Error("No compatible WebGPU adapter was returned.");
+    device=await adapter.requestDevice();
+    context=canvas.getContext("webgpu");
+    if(!context) throw new Error("Could not acquire the WebGPU canvas context.");
+    const format=navigator.gpu.getPreferredCanvasFormat();
+    context.configure({device,format,alphaMode:"opaque"});
+    backend=renderBackend({device,context,format});
+    device.lost.then(info=>{backend?.dispose();backend=null;status.textContent="WebGPU device lost: "+info.message+". Use the archive links or reload.";});
+    resize();
+    setScene(0);
+    status.textContent="Visualize WebGPU backend active · "+scenes.length+" synthetic soldier situations · "+VISUALIZE_REVISION.slice(0,12);
+    if(reducedMotion) {
+      status.textContent+=" · Reduced motion: automatic scene transitions disabled.";
+      pauseButton.disabled=true;
+    }
+    frameHandle=requestAnimationFrame(renderFrame);
+  } catch(error) {
+    status.textContent="3D presentation unavailable: "+(error?.message||String(error))+". The scene is not replaced by SVG or a second renderer; use the direct-access destinations below.";
+    canvas.setAttribute("hidden","");
+  }
+}
+function resize() {
+  const rect=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+  const width=Math.max(1,Math.round(rect.width*dpr)),height=Math.max(1,Math.round(rect.height*dpr));
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+}
+function nextScene() {
+  if(sceneIndex===scenes.length-1){enterLinks.hidden=false;window.location.href="index.html";return;}
+  setScene(sceneIndex+1);
+}
+nextButton.addEventListener("click",nextScene);
+pauseButton.addEventListener("click",()=>{
+  if(reducedMotion)return;
+  paused=!paused;
+  if(paused){pausedAt=performance.now();pauseButton.textContent="Resume sequence";}
+  else{sceneStarted+=performance.now()-pausedAt;pauseButton.textContent="Pause";}
+});
+replayButton.addEventListener("click",()=>{paused=false;pauseButton.textContent="Pause";setScene(0);});
+skipButton.addEventListener("click",()=>{window.location.href="index.html";});
+window.addEventListener("resize",resize);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&!paused){paused=true;pausedAt=performance.now();pauseButton.textContent="Resume sequence";}});
+window.addEventListener("pagehide",()=>{disposed=true;if(frameHandle)cancelAnimationFrame(frameHandle);backend?.dispose();context?.unconfigure();device?.destroy();},{once:true});
+initialize();
