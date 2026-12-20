@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="SingularitySoldiers — explore the people, systems, and histories behind the raWWar campaign.">
+  <title>SingularitySoldiers | Personnel Archive</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/archive.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#archive-content">SKIP TO ARCHIVE CONTENT</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="SingularitySoldiers home">
+      <span class="brand-mark">SS</span>
+      <span><strong>SINGULARITY</strong><small>SOLDIER ARCHIVE</small></span>
+    </a>
+    <nav class="topnav" aria-label="Primary navigation">
+      <a href="index.html">Arrival</a>
+      <a href="atlas.html">History Observatory</a>
+      <a href="history.html">Across Time</a>
+      <a href="imperial-host.html">Yuan Host</a>
+      <a href="outpost.html">Outpost</a>
+      <a href="integration.html">Systems Atlas</a>
+      <a href="consumer-guide.html">Consumer Guide</a>
+      <a href="barracks.html">Training</a>
+      <a href="sourcebooks.html">SURPS Books</a>
+      <a href="#personnel">Personnel</a>
+      <a href="#organization">Organization</a>
+      <a href="#systems">Systems</a>
+      <a href="#stories">Stories</a>
+    </nav>
+    <div class="top-status"><span class="status-dot"></span> ARCHIVE ONLINE <span class="status-divider"></span> RAWWAR COMPANION</div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="archive-content" tabindex="-1">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE HUMAN RECORD OF A LIVING WAR</p>
+        <h1>A war is never<br><em>just a map.</em></h1>
+        <p class="hero-lede">Behind every order is a person. Behind every person is a history of training, choices, capability, sacrifice, and consequence.</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="index.html">Begin the immersive arrival <span aria-hidden="true">↗</span></a>
+          <a class="primary-action" href="atlas.html">Explore the Human History Observatory <span aria-hidden="true">↗</span></a>
+          <a class="quiet-action" href="history.html">Begin Soldiers Across Time <span aria-hidden="true">↗</span></a>
+          <a class="quiet-action" href="imperial-host.html">Enter the Yuan Host field reconstruction <span aria-hidden="true">↗</span></a>
+          <a class="quiet-action" href="outpost.html">Enter archive outpost <span aria-hidden="true">↗</span></a>
+          <a class="quiet-action" href="#personnel">Browse personnel records <span aria-hidden="true">↓</span></a>
+          <a class="quiet-action" href="barracks.html">Enter training barracks <span aria-hidden="true">↗</span></a>
+          <a class="quiet-action" href="sourcebooks.html">Explore SURPS sourcebooks <span aria-hidden="true">↗</span></a>
+          <a class="quiet-action" href="integration.html">Explore the Systems Atlas <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta"><span>01 / PERSONNEL ARCHIVE</span><span>DOMAIN COMPANION TO <b>raWWar</b></span></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract orbital personnel archive visualization">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="orbit-core"><span class="core-cross">✳</span><span class="core-label">PERSON<br>BEHIND THE<br>CALLSIGN</span></div>
+        <div class="orbit-node node-a"><span>IDENTITY</span><b>01</b></div>
+        <div class="orbit-node node-b"><span>CAPABILITY</span><b>02</b></div>
+        <div class="orbit-node node-c"><span>HISTORY</span><b>03</b></div>
+        <div class="art-caption">EVERY RECORD HAS A SOURCE<br><span>EVERY LIFE HAS A CONTEXT</span></div>
+      </div>
+    </section>
+
+    <section class="notice" role="note">
+      <span class="notice-icon">!</span>
+      <div><strong>ILLUSTRATIVE ARCHIVE — NOT LIVE raWWar DATA</strong><p>These fictional dossiers demonstrate the domain and interface. Live soldier records will appear only after an authoritative raWWar data contract exists.</p></div>
+      <span class="notice-code">FIXTURE SET / 001</span>
+    </section>
+
+    <section class="section-block" id="personnel">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / THE PEOPLE</p><h2>Personnel <em>records</em></h2></div>
+        <p class="section-intro">A soldier is more than a role or loadout. Inspect the identity, assignment, qualifications, readiness, and service record that give each individual context.</p>
+      </div>
+      <div class="archive-toolbar">
+        <div class="filter-tabs" role="group" aria-label="Filter personnel">
+          <button class="filter-tab active" data-filter="all" type="button">All personnel <span>03</span></button>
+          <button class="filter-tab" data-filter="field" type="button">Field <span>02</span></button>
+          <button class="filter-tab" data-filter="support" type="button">Support <span>01</span></button>
+        </div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="person-search" type="search" placeholder="Search name, role, unit…" autocomplete="off"><kbd>/</kbd></label>
+      </div>
+      <div class="personnel-layout">
+        <div class="personnel-list" id="personnel-list" aria-live="polite"></div>
+        <aside class="dossier-panel" id="dossier-panel" aria-live="polite" aria-label="Selected soldier dossier">
+          <div class="panel-empty"><span class="empty-symbol">◎</span><p>SELECT A PERSONNEL RECORD</p><small>Choose a dossier to inspect its record and context.</small></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-block organization-section" id="organization">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / WHERE THEY BELONG</p><h2>One person. <em>A larger whole.</em></h2></div>
+        <p class="section-intro">Organizational context explains who a soldier serves with, who they answer to, and how an individual assignment fits into a larger structure.</p>
+      </div>
+      <div class="org-visual">
+        <div class="org-level"><span class="org-index">01</span><div><b>FACTION</b><small>Strategic identity and allegiance</small></div><span class="org-count">ROOT</span></div>
+        <div class="org-connector"></div>
+        <div class="org-level"><span class="org-index">02</span><div><b>SUB-FACTION</b><small>Doctrine, culture, and strategic branch</small></div><span class="org-count">BRANCH</span></div>
+        <div class="org-connector"></div>
+        <div class="org-level"><span class="org-index">03</span><div><b>ORGANIZATION</b><small>Command, service, and operational responsibility</small></div><span class="org-count">STRUCTURE</span></div>
+        <div class="org-connector"></div>
+        <div class="org-level"><span class="org-index">04</span><div><b>FACILITY / UNIT</b><small>Where people train, serve, and operate</small></div><span class="org-count">FORMATION</span></div>
+        <div class="org-connector"></div>
+        <div class="org-level org-individual"><span class="org-index">05</span><div><b>INDIVIDUAL</b><small>A unique person with a persistent record</small></div><span class="org-count">YOU ARE HERE</span></div>
+        <p class="org-footnote">Conceptual hierarchy. Temporary attachments, task forces, and command relationships require explicit relationship records rather than being forced into this single chain.</p>
+      </div>
+    </section>
+
+    <section class="section-block systems-section" id="systems">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / WHAT MAKES A SOLDIER</p><h2>Capability is <em>earned.</em></h2></div>
+        <p class="section-intro">The archive separates concepts that are often collapsed into a single character statistic. Each answers a different question.</p>
+      </div>
+      <div class="systems-grid">
+        <article class="system-card"><span class="system-number">SYS / 01</span><div class="system-glyph">⌁</div><h3>Qualification</h3><p>What has this person demonstrated, under which standard, and who recognized it?</p><span class="system-question">EVIDENCE OF CAPABILITY</span></article>
+        <article class="system-card"><span class="system-number">SYS / 02</span><div class="system-glyph">⊙</div><h3>Authorization</h3><p>What are they permitted to do in this role, under these orders and constraints?</p><span class="system-question">PERMISSION TO ACT</span></article>
+        <article class="system-card"><span class="system-number">SYS / 03</span><div class="system-glyph">◷</div><h3>Readiness</h3><p>Are the person, equipment, support, and assignment ready at this moment?</p><span class="system-question">CONTEXTUAL AVAILABILITY</span></article>
+        <article class="system-card"><span class="system-number">SYS / 04</span><div class="system-glyph">⌬</div><h3>Equipment state</h3><p>What is assigned, serviceable, damaged, expended, or awaiting maintenance?</p><span class="system-question">MATERIAL CONDITION</span></article>
+        <article class="system-card"><span class="system-number">SYS / 05</span><div class="system-glyph">⟲</div><h3>Behavior</h3><p>How do state, intent, context, orders, shared behavior, and physical limits interact?</p><span class="system-question">DECISION IN CONTEXT</span></article>
+        <article class="system-card"><span class="system-number">SYS / 06</span><div class="system-glyph">⌖</div><h3>Service record</h3><p>Which activities and outcomes shaped this person's experience and history?</p><span class="system-question">PERSISTENT CONSEQUENCE</span></article>
+      </div>
+    </section>
+
+    <section class="section-block stories-section" id="stories">
+      <div class="section-heading">
+        <div><p class="eyebrow">04 / HISTORY HAS MANY WITNESSES</p><h2>Stories across <em>generations.</em></h2></div>
+        <p class="section-intro">A campaign is not just a sequence of battles. It is a chain of people, institutions, logistics, choices, and memories. StoryBuilder owns the canon and chronology.</p>
+      </div>
+      <div class="story-rail">
+        <article class="story-stop"><span class="story-era">PROPOSED WINDOW 01</span><h3>Before the fracture</h3><p>Service traditions, institutions, and the lives that will inherit the future.</p><span class="story-status">PROPOSAL · NOT CANON</span></article>
+        <article class="story-stop"><span class="story-era">PROPOSED WINDOW 02</span><h3>Rupture & aftermath</h3><p>How military institutions change when the old order fails.</p><span class="story-status">PROPOSAL · NOT CANON</span></article>
+        <article class="story-stop"><span class="story-era">PROPOSED WINDOW 03</span><h3>Reconstruction</h3><p>New responsibilities, new safeguards, and the cost of rebuilding trust.</p><span class="story-status">PROPOSAL · NOT CANON</span></article>
+        <article class="story-stop"><span class="story-era">PROPOSED WINDOW 04</span><h3>Frontier generations</h3><p>Distance, logistics, and service across a civilization of worlds.</p><span class="story-status">PROPOSAL · NOT CANON</span></article>
+      </div>
+      <p class="story-note">These are editorial prompts derived from StoryBuilder's working historical scale. They are not accepted events, dates, factions, or raWWar campaign history.</p>
+    </section>
+
+    <section class="closing-panel">
+      <div><p class="eyebrow">THE ARCHIVE PRINCIPLE</p><h2>Never lose the person<br>inside the <em>system.</em></h2></div>
+      <p>One operational truth. Many perspectives. Every record with a source. Every story with its own provenance.</p>
+      <a href="field-manual.html" class="text-link">Open the field manual <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer"><span>THE SINGULARITY WORKSHOP</span><span>SINGULARITYSOLDIERS / PERSONNEL ARCHIVE</span><span>ILLUSTRATIVE BUILD · NOT LIVE DATA</span></footer>
+</body>
+</html>
