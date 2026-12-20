@@ -589,6 +589,77 @@ def main():
     except (OSError, json.JSONDecodeError) as error:
         ERRORS.append(f"CiAi progress declaration is missing or invalid JSON: {error}")
 
+    # Pinned Visualize/Renderer arrival cinematic consumer.
+    arrival = ROOT / "arrival.html"
+    if not arrival.is_file():
+        ERRORS.append("arrival.html is missing")
+    else:
+        arrival_text = arrival.read_text(encoding="utf-8")
+        for marker in ('id="cinematic-view"', 'id="cinematic-status"', 'id="next-scene"', 'id="skip-sequence"', 'assets/soldier-cinematic.css', 'assets/soldier-cinematic.js', 'Visualize WebGPU'):
+            if marker.lower() not in arrival_text.lower():
+                ERRORS.append(f"3D arrival page is missing marker: {marker}")
+        arrival_parser = SiteParser()
+        arrival_parser.feed(arrival_text)
+        if not arrival_parser.has_lang or not arrival_parser.has_description:
+            ERRORS.append("3D arrival page requires language and description metadata")
+        if len(arrival_parser.ids) != len(set(arrival_parser.ids)):
+            ERRORS.append("3D arrival page contains duplicate HTML IDs")
+        for tag, href in arrival_parser.links:
+            if href.startswith(("https://", "http://", "mailto:", "tel:", "data:")):
+                continue
+            target = href.split("#", 1)[0]
+            if target and not (ROOT / target).resolve().is_file():
+                ERRORS.append(f"broken arrival {tag} link: {href}")
+        for src in arrival_parser.scripts:
+            if src.startswith(("https://", "http://")) or not (ROOT / src).is_file():
+                ERRORS.append(f"missing or external arrival script: {src}")
+    cinematic_js = ROOT / "assets" / "soldier-cinematic.js"
+    cinematic_css = ROOT / "assets" / "soldier-cinematic.css"
+    for path in (cinematic_js, cinematic_css):
+        if not path.is_file():
+            ERRORS.append(f"arrival dependency is missing: {path.relative_to(ROOT)}")
+    if cinematic_js.is_file():
+        source = cinematic_js.read_text(encoding="utf-8")
+        for marker in ("createVisualizerWebGpuBackend", "parseVisualizerBrowserSubmission", "visualize.browser-submission.v1", "selectionMatrix", "prefers-reduced-motion", "WebGPU"):
+            if marker.lower() not in source.lower():
+                ERRORS.append(f"arrival host is missing provider/accessibility marker: {marker}")
+        if "three.js" in source.lower() or "three.module" in source.lower():
+            ERRORS.append("arrival host must not introduce an external renderer")
+    if cinematic_css.is_file() and "prefers-reduced-motion" not in cinematic_css.read_text(encoding="utf-8"):
+        ERRORS.append("arrival CSS must honor reduced-motion preferences")
+    scene_path = ROOT / "data" / "soldier-cinematic.v1.json"
+    policy_path = ROOT / "data" / "renderer-policy.v1.json"
+    try:
+        scene_doc = json.loads(scene_path.read_text(encoding="utf-8"))
+        policy_doc = json.loads(policy_path.read_text(encoding="utf-8"))
+        if scene_doc.get("schema") != "singularity-soldiers.cinematic-scenes.v1":
+            ERRORS.append("soldier cinematic scene schema is invalid")
+        if scene_doc.get("evidenceClass") != "ILLUSTRATIVE_SYNTHETIC_SCENES_NOT_LIVE_RAWWAR_OR_HISTORICAL_RECONSTRUCTION":
+            ERRORS.append("soldier cinematic must disclose its synthetic/non-authoritative status")
+        if scene_doc.get("visualizerProvider", {}).get("revision") != "8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e":
+            ERRORS.append("soldier cinematic Visualize provider revision is not the reviewed pin")
+        scenes = scene_doc.get("scenes", [])
+        if len(scenes) != 4:
+            ERRORS.append("soldier cinematic must contain four ordered situations")
+        for scene in scenes:
+            submission = scene.get("submission", {})
+            if submission.get("schema") != "visualize.browser-submission.v1":
+                ERRORS.append(f"scene has an unsupported Visualize submission: {scene.get('id')}")
+            if not submission.get("commands") or not submission.get("geometries") or not submission.get("materials"):
+                ERRORS.append(f"scene is missing drawable resources: {scene.get('id')}")
+            if submission.get("instances") != [] or submission.get("imageCompositions") != []:
+                ERRORS.append(f"scene uses unsupported Visualize v1 resources: {scene.get('id')}")
+            for command in submission.get("commands", []):
+                if command.get("instanceResourceId") is not None or command.get("instanceCount") != 1:
+                    ERRORS.append(f"scene contains unsupported instanced draw: {scene.get('id')}")
+                    break
+        if policy_doc.get("generatedBy") != "TheSingularityWorkshop.Renderer.ObserverRepresentationPolicy+RendererComputationMachine":
+            ERRORS.append("arrival policy artifact is not Renderer-generated")
+        if len(policy_doc.get("horizons", [])) != 8 or len(policy_doc.get("selectionMatrix", [])) != 45:
+            ERRORS.append("arrival Renderer policy manifest is incomplete")
+    except (OSError, json.JSONDecodeError) as error:
+        ERRORS.append(f"arrival scene or Renderer policy artifact is missing/invalid: {error}")
+
     return report()
 
 def report():
@@ -608,6 +679,7 @@ def report():
     print(" - StoryBuilder Pages experience contract mapping and registration boundaries")
     print(" - documentation index coverage")
     print(" - CiAi manifest and weighted progress declarations")
+    print(" - pinned Visualize WebGPU arrival and Renderer policy consumer")
     print(" - historical episode schema, template, and evidence links")
     return 0
 
