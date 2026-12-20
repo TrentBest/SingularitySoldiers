@@ -595,6 +595,8 @@ def main():
         ERRORS.append("arrival.html is missing")
     else:
         arrival_text = arrival.read_text(encoding="utf-8")
+        if "<svg" in arrival_text.lower():
+            ERRORS.append("3D arrival must use Visualize geometry, not SVG concept artwork")
         for marker in ('id="cinematic-view"', 'id="cinematic-status"', 'id="next-scene"', 'id="skip-sequence"', 'assets/soldier-cinematic.css', 'assets/soldier-cinematic.js', 'Visualize WebGPU'):
             if marker.lower() not in arrival_text.lower():
                 ERRORS.append(f"3D arrival page is missing marker: {marker}")
