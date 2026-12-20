@@ -150,7 +150,7 @@ jobs:
           NODE
       - name: Check every visitor script syntax
         run: |
-          for script in assets/archive.js assets/outpost.js assets/barracks.js assets/history.js assets/imperial-host.js assets/atlas.js assets/soldier-cinematic.js; do
+          for script in assets/archive.js assets/outpost.js assets/barracks.js assets/history.js assets/imperial-host.js assets/atlas.js assets/experiences.js assets/soldier-cinematic.js; do
             node --check "$script"
           done
       - name: Stage public site files
