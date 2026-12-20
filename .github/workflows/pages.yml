@@ -102,6 +102,7 @@ jobs:
           assert scenes["gesturesProvider"]["revision"] == "ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1"
           assert scenes["gestureRigMap"]["sourceFrame"] == "gesture.local"
           assert scenes["gestureRigMap"]["targetFrame"] == scenes["coordinateSpace"]["id"]
+          assert "position-only" in scenes["gestureRigMap"]["mappingStatus"]
           assert len(scenes["scenes"]) == 4
           assert all(scene["submission"]["schema"] == "visualize.browser-submission.v1" for scene in scenes["scenes"])
           assert sum(len(scene["submission"]["commands"]) for scene in scenes["scenes"]) >= 60
