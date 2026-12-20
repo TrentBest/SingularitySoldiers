@@ -103,12 +103,19 @@ function renderFrame(now) {
   }
   frameHandle=requestAnimationFrame(renderFrame);
 }
+async function loadPinnedProviderModule(path) {
+  const response=await fetch(PROVIDER_ROOT+path,{cache:"force-cache"});
+  if(!response.ok) throw new Error("Pinned Visualize module fetch failed: "+path+" ("+response.status+")");
+  const source=await response.text();
+  const moduleUrl=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));
+  try{return await import(moduleUrl);}finally{URL.revokeObjectURL(moduleUrl);}
+}
 async function initialize() {
   try {
     status.textContent="Loading pinned Visualize provider modules…";
     const [parserModule,backendModule] = await Promise.all([
-      import(PROVIDER_ROOT+"browser-submission.mjs"),
-      import(PROVIDER_ROOT+"browser-webgpu-backend.mjs")
+      loadPinnedProviderModule("browser-submission.mjs"),
+      loadPinnedProviderModule("browser-webgpu-backend.mjs")
     ]);
     parseSubmission=parserModule.parseVisualizerBrowserSubmission;
     renderBackend=backendModule.createVisualizerWebGpuBackend;
@@ -120,6 +127,8 @@ async function initialize() {
     const sceneDocument=await sceneResponse.json();
     policy=await policyResponse.json();
     if(sceneDocument.schema!=="singularity-soldiers.cinematic-scenes.v1"||sceneDocument.evidenceClass!=="ILLUSTRATIVE_SYNTHETIC_SCENES_NOT_LIVE_RAWWAR_OR_HISTORICAL_RECONSTRUCTION") throw new Error("Unsupported or unlabelled scene manifest.");
+    if(sceneDocument.visualizerProvider?.revision!==VISUALIZE_REVISION||sceneDocument.coordinateSpace?.unit!=="metre") throw new Error("Scene/provider revision or coordinate-unit provenance mismatch.");
+    if(!/^[0-9a-f]{40}$/.test(sceneDocument.source?.revision||"")) throw new Error("Scene source revision is not a full commit SHA.");
     if(policy.generatedBy!=="TheSingularityWorkshop.Renderer.ObserverRepresentationPolicy+RendererComputationMachine"||policy.selectionMatrix.length!==45) throw new Error("Renderer policy manifest failed validation.");
     scenes=sceneDocument.scenes;
     if(!Array.isArray(scenes)||scenes.length<3) throw new Error("At least three scene snapshots are required.");
