@@ -108,7 +108,7 @@ jobs:
               "assets/archive.js", "assets/outpost.js", "assets/barracks.js",
               "assets/history.css", "assets/history.js",
               "assets/atlas.css", "assets/atlas.js", "assets/imperial-host.css",
-              "assets/imperial-host.js", "data/historical-reconstruction-catalog.v1.json",
+              "assets/imperial-host.js", "data/historical-reconstruction-catalog.v1.json", "data/gesture-motion-trace.v1.json",
               "data/episodes/the-next-shift-roman.v1.json",
               "contracts/historical-reconstruction-profile.v1.schema.json",
               "contracts/historical-episode.v1.schema.json", ".nojekyll",
