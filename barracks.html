@@ -14,12 +14,12 @@
   <header class="topbar">
     <a class="brand" href="index.html"><span class="brand-mark">SS</span><span><strong>SINGULARITY</strong><small>TRAINING BARRACKS</small></span></a>
     <nav aria-label="Barracks navigation"><a href="outpost.html">Outpost</a><a href="index.html">Archive</a><a href="field-manual.html">Field manual</a></nav>
-    <span class="top-state"><i></i> LOCAL TRAINING SIM / FIXTURE</span>
+    <span class="top-state"><i></i> LIVE FORMATION STUDY / LOCAL</span>
   </header>
   <main id="main-content" tabindex="-1">
     <section class="hero">
       <div><p class="eyebrow">TRAINING WING / MODULE 001</p><h1>Find the rhythm.<br><em>Hold the line.</em></h1>
-      <p class="lede">A first exercise in coordinated movement. Match the cadence with alternating feet, listen for facing calls, and use the translucent formation ghosts to find your place.</p>
+      <p class="lede">A living drill formation. Watch the squad step together, hear the instructor’s calls as on-field text, then take your place and answer the cadence.</p>
       <p class="notice">TRAINING PROTOTYPE · NO LIVE GESTURES PACKAGE OR RAWWAR CONNECTION</p></div>
       <div class="hero-mark" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="crest">✳</div><small>DRILL / 001</small></div>
     </section>
@@ -28,12 +28,17 @@
         <div class="stage-head"><span>FORMATION BAY / A</span><span id="phase">STANDBY</span></div>
         <div class="formation" id="formation" aria-label="Formation guide with translucent ghost positions">
           <div class="formation-grid"></div>
+          <div class="squad-display" id="squad-display" aria-label="Eight animated training soldiers marching in two ranks" data-phase="left">
+            <div class="squad-callout" id="squad-callout" aria-live="polite">SQUAD STANDING BY</div>
+            <div class="squad-rank"><span class="marcher" data-soldier="01"><i></i><b>01</b></span><span class="marcher" data-soldier="02"><i></i><b>02</b></span><span class="marcher" data-soldier="03"><i></i><b>03</b></span><span class="marcher" data-soldier="04"><i></i><b>04</b></span></div>
+            <div class="squad-rank rear"><span class="marcher" data-soldier="05"><i></i><b>05</b></span><span class="marcher" data-soldier="06"><i></i><b>06</b></span><span class="marcher" data-soldier="07"><i></i><b>07</b></span><span class="marcher" data-soldier="08"><i></i><b>08</b></span></div>
+          </div>
           <div class="ghost-row"><div class="ghost"><span>01</span><i></i></div><div class="ghost"><span>02</span><i></i></div><div class="ghost"><span>03</span><i></i></div><div class="ghost"><span>04</span><i></i></div></div>
           <div class="player-ghost" id="player-ghost"><span>YOU</span><div class="ghost-feet"><i id="ghost-left"></i><i id="ghost-right"></i></div></div>
           <div class="facing-indicator" id="facing-indicator">↑</div>
           <div class="ground-label">FOLLOW THE GHOSTS · KEEP YOUR INTERVAL</div>
         </div>
-        <div class="stage-foot"><span>FORMATION GUIDE</span><span id="formation-hint">Stand on the marked position, facing forward.</span></div>
+        <div class="stage-foot"><span>FORMATION GUIDE · 8 TRAINING ACTORS</span><span id="formation-hint">Stand on the marked position, facing forward.</span></div>
       </div>
       <aside class="instructor">
         <p class="eyebrow">DRILL INSTRUCTOR</p><div class="instructor-sigil">⌖</div>
@@ -53,7 +58,7 @@
         <div class="facing-buttons"><button type="button" data-facing="left" disabled>LEFT</button><button type="button" data-facing="front" disabled>FRONT</button><button type="button" data-facing="right" disabled>RIGHT</button><button type="button" data-facing="about" disabled>ABOUT</button></div>
       </div>
       <div class="drill-actions"><button class="primary" id="start" type="button">BEGIN DRILL ↗</button><button class="secondary" id="reset" type="button">RESET</button><label class="tempo">TEMPO <input id="tempo" type="range" min="60" max="120" step="5" value="80"><b id="tempo-value">80 BPM</b></label></div>
-      <p class="feedback" id="feedback" role="status" aria-live="polite">Instructor standing by. This exercise uses a visual metronome; no sound or motion sensor is required.</p>
+      <p class="feedback" id="feedback" role="status" aria-live="polite">Instructor standing by. Squad cadence is visualized locally; sound and live motion providers are not connected.</p>
     </section>
     <section class="principles">
       <article><span>01</span><h3>Cadence is shared.</h3><p>Your footfalls are individual inputs. The rhythm is the common reference that keeps a formation together.</p></article>
