@@ -124,7 +124,7 @@ jobs:
           from pathlib import Path
           site = Path("site")
           required = (
-              "index.html", "arrival.html", "outpost.html", "barracks.html", "field-manual.html",
+              "index.html", "arrival.html", "archive.html", "outpost.html", "barracks.html", "field-manual.html",
               "sourcebooks.html", "integration.html", "consumer-guide.html",
               "history.html", "atlas.html", "imperial-host.html",
               "assets/site.css", "assets/outpost.css", "assets/barracks.css",
