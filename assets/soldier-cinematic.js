@@ -60,6 +60,8 @@ function commandsAtRepresentation(scene, decision) {
 function currentScene() { return scenes[sceneIndex]; }
 function setScene(index, now=performance.now()) {
   sceneIndex = (index + scenes.length) % scenes.length;
+  paused = false;
+  pauseButton.textContent = "Pause";
   sceneStarted = now;
   const scene = currentScene();
   title.textContent = scene.title;
@@ -97,7 +99,7 @@ function renderFrame(now) {
     }
     const fill=Math.min(1,elapsed/DURATION_MS);
     progress.style.setProperty("--scene-fill",String(fill));
-    if (!reducedMotion && elapsed>=DURATION_MS) { if(sceneIndex<scenes.length-1) setScene(sceneIndex+1,now); else { enterLinks.hidden=false; paused=true; pauseButton.textContent="Sequence complete"; } }
+    if (!reducedMotion && elapsed>=DURATION_MS) { if(sceneIndex<scenes.length-1) setScene(sceneIndex+1,now); else { enterLinks.hidden=false; paused=true; pausedAt=now; pauseButton.textContent="Sequence complete"; } }
   }
   frameHandle=requestAnimationFrame(renderFrame);
 }
