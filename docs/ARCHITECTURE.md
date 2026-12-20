@@ -67,7 +67,7 @@ One operational truth; explicit stable identities; temporal truth for assignment
 
 ## Current topology
 
-The browser experience is a static site with local fixture data. Its first-person outpost uses a browser-side ray-cast renderer, a bounded movement controller, and click-to-inspect terminal projections; the searchable dossier archive is the detailed record view. There is no API, database, authentication layer, telemetry feed, or raWWar adapter in the current milestone. GitHub Pages is a future hosting option and is not deployed.
+The browser experience is a static Pages site with local, explicitly labeled fixture data. Its new Arrival entry sequence consumes the pinned Visualize `visualize.browser-submission.v1` parser/backend and a Renderer-generated policy manifest to present four synthetic soldier situations as depth-tested WebGPU geometry. The page host owns the canvas, camera, timing, and visitor controls; Visualize owns frame validation and WebGPU resource/draw execution; Renderer owns the generated observer representation policy. This proves a narrow provider-backed presentation path, not the still-unpublished atomic Renderer observer/frame/bucket batch envelope, a live Renderer runtime, physical-GPU performance, Physics locomotion, or authoritative raWWar state. The older Archive Outpost and Yuan Host remain local 2D ray-cast prototypes. There is no API, database, authentication layer, telemetry feed, or raWWar adapter in the current milestone. GitHub Pages publishes development previews from `development`.
 
 ## Required future evidence
 
