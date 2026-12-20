@@ -64,3 +64,10 @@ A VR acceptance slice should verify:
 3. Gesture vocabulary — learn, observe, mirror, and distinguish shared signals from individual variation, using the actual Gestures contract when available.
 4. Squad coordination — leader intent, acknowledgements, and safe recovery from missed signals.
 5. Field rehearsal — connect training lessons to a controlled raWWar scenario only after its authoritative interfaces exist.
+
+
+## Living formation preview — 2026-12-19
+
+The Barracks stage now includes an eight-actor, two-rank training formation. Beginning the drill starts a shared visual marching pulse; the actors alternate their emphasized step from the same drill beat, and instructor/cadence/facing calls appear in an on-stage callout. Pause and reset return the formation to standing by. The reduced-motion path suppresses the articulation animation while preserving the command text and drill state.
+
+This is intentionally a first visible slice, not a claim of skeletal animation, locomotion physics, Gestures execution, raWWar orders, or Renderer/Visualize integration. The figures are lightweight CSS training stand-ins, and the callout is a text delivery channel rather than synthesized speech. The next upgrade is to replace the stand-ins with the Workshop's supported rig/scene path while preserving the shared clock and event vocabulary; SingularitySFX remains the intended audio owner once its production consumer contract exists.
