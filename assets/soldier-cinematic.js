@@ -17,6 +17,8 @@ const enterLinks = document.querySelector("#enter-links");
 const DURATION_MS = 8500;
 let scenes = [];
 let policy = null;
+let gestureTrace = null;
+let gestureScale = 0.9;
 let sceneIndex = 0;
 let sceneStarted = 0;
 let paused = false;
@@ -50,15 +52,65 @@ function nearestRendererDecision(distance) {
 function commandsAtRepresentation(scene, decision) {
   const state = decision.fsmState;
   const allowedParts = state==="Interactive" || state==="Near" ? null :
-    state==="Distant" ? new Set([1,2,5,6,7]) :
+    state==="Distant" ? new Set([1,2,3,4,5,6]) :
     state==="Aggregate" ? new Set([1,2]) : new Set([1]);
   const representation = state==="Interactive" ? "interactive" : state==="Near" ? "near" : "distant";
   const commands = scene.submission.commands
     .filter(command => !allowedParts || allowedParts.has(command.partId))
-    .map(command => ({...command, representation}));
+    .map(command => ({...command, worldTransform:[...command.worldTransform], representation}));
   return commands;
 }
 function currentScene() { return scenes[sceneIndex]; }
+function interpolateGesturePoint(procedure, elapsedMs, phaseOffset, transformName) {
+  const duration=procedure.durationSeconds;
+  const localTime=((elapsedMs/1000 + phaseOffset*duration)%duration+duration)%duration;
+  const position=localTime/duration*(procedure.poses.length-1);
+  const first=Math.floor(position), second=Math.min(first+1,procedure.poses.length-1), blend=position-first;
+  const a=procedure.poses[first].transforms?.[transformName]?.position;
+  const b=procedure.poses[second].transforms?.[transformName]?.position;
+  if(!a||!b)return null;
+  const rootA=procedure.poses[first].transforms?.root?.position||[0,0,0];
+  const rootB=procedure.poses[second].transforms?.root?.position||[0,0,0];
+  return [0,1,2].map(axis=>{
+    const av=a[axis]-rootA[axis], bv=b[axis]-rootB[axis];
+    return av+(bv-av)*blend;
+  });
+}
+function applyGestureMotion(scene, submission, elapsedMs) {
+  if(!gestureTrace)return false;
+  const procedure=gestureTrace.procedures.find(item=>item.gestureId===scene.gestureId);
+  if(!procedure||!Array.isArray(procedure.poses)||procedure.poses.length<2)return false;
+  for(const rig of scene.rigs||[]) {
+    const pelvis=interpolateGesturePoint(procedure,elapsedMs,rig.phaseOffset,"pelvis");
+    if(!pelvis)continue;
+    const leftHand=interpolateGesturePoint(procedure,elapsedMs,rig.phaseOffset,"left_hand");
+    const rightHand=interpolateGesturePoint(procedure,elapsedMs,rig.phaseOffset,"right_hand");
+    const leftFoot=interpolateGesturePoint(procedure,elapsedMs,rig.phaseOffset,"left_foot");
+    const rightFoot=interpolateGesturePoint(procedure,elapsedMs,rig.phaseOffset,"right_foot");
+    const head=interpolateGesturePoint(procedure,elapsedMs,rig.phaseOffset,"head");
+    const shoulder=(side)=>[pelvis[0]+(side==="left"?-.36:.36),pelvis[1]+.55,pelvis[2]];
+    const midpoint=(a,b)=>a.map((value,index)=>(value+b[index])*.5);
+    const localPositions={
+      pelvis:[pelvis[0],pelvis[1]+.35,pelvis[2]],
+      head:head?[head[0],head[1]+.2,head[2]]:[pelvis[0],pelvis[1]+.95,pelvis[2]+.04],
+      leftArm:leftHand?midpoint(shoulder("left"),leftHand):null,
+      rightArm:rightHand?midpoint(shoulder("right"),rightHand):null,
+      leftLeg:leftFoot?midpoint([pelvis[0]-.15,pelvis[1]-.05,pelvis[2]],leftFoot):null,
+      rightLeg:rightFoot?midpoint([pelvis[0]+.15,pelvis[1]-.05,pelvis[2]],rightFoot):null,
+      pack:[pelvis[0],pelvis[1]+.15,pelvis[2]-.27]
+    };
+    for(const command of submission.commands) {
+      if(command.entityId!==rig.entityId)continue;
+      const partName=Object.keys(rig.parts).find(name=>rig.parts[name]===command.partId);
+      const local=localPositions[partName];
+      if(!local)continue;
+      command.worldTransform[12]=rig.origin[0]+local[0]*gestureScale;
+      command.worldTransform[13]=local[1]*gestureScale;
+      command.worldTransform[14]=rig.origin[2]+local[2]*gestureScale;
+    }
+  }
+  return true;
+}
 function setScene(index, now=performance.now()) {
   sceneIndex = (index + scenes.length) % scenes.length;
   paused = false;
@@ -88,6 +140,7 @@ function renderFrame(now) {
     const decision=nearestRendererDecision(distance);
     const input=JSON.parse(JSON.stringify(scene.submission));
     input.commands=commandsAtRepresentation(scene,decision);
+    applyGestureMotion(scene,input,elapsed);
     input.view.observerPosition=camera.eye;
     input.view.viewMatrix=lookAt(camera.eye,camera.target);
     input.view.projectionMatrix=perspective(canvas.width,canvas.height);
@@ -119,13 +172,22 @@ async function initialize() {
     ]);
     parseSubmission=parserModule.parseVisualizerBrowserSubmission;
     renderBackend=backendModule.createVisualizerWebGpuBackend;
-    const [sceneResponse,policyResponse]=await Promise.all([
+    const [sceneResponse,policyResponse,gestureResponse]=await Promise.all([
       fetch("data/soldier-cinematic.v1.json"),
-      fetch("data/renderer-policy.v1.json")
+      fetch("data/renderer-policy.v1.json"),
+      fetch("data/gesture-motion-trace.v1.json")
     ]);
     if(!sceneResponse.ok||!policyResponse.ok) throw new Error("Scene or Renderer policy artifact unavailable.");
     const sceneDocument=await sceneResponse.json();
     policy=await policyResponse.json();
+    gestureScale=sceneDocument.gestureRigMap?.scale??0.9;
+    if(gestureResponse.ok){
+      const trace=await gestureResponse.json();
+      if(trace.schema==="gestures.motion-trace.v1"&&trace.source?.revision==="ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1"){
+        gestureTrace=trace;
+        if(sceneDocument.scenes.some(scene=>!gestureTrace.procedures.some(item=>item.gestureId===scene.gestureId)))throw new Error("A scene references a missing Gestures procedure.");
+      }
+    }
     if(sceneDocument.schema!=="singularity-soldiers.cinematic-scenes.v1"||sceneDocument.evidenceClass!=="ILLUSTRATIVE_SYNTHETIC_SCENES_NOT_LIVE_RAWWAR_OR_HISTORICAL_RECONSTRUCTION") throw new Error("Unsupported or unlabelled scene manifest.");
     if(sceneDocument.visualizerProvider?.revision!==VISUALIZE_REVISION||sceneDocument.coordinateSpace?.unit!=="metre") throw new Error("Scene/provider revision or coordinate-unit provenance mismatch.");
     if(!/^[0-9a-f]{40}$/.test(sceneDocument.source?.revision||"")) throw new Error("Scene source revision is not a full commit SHA.");
@@ -145,7 +207,7 @@ async function initialize() {
     device.lost.then(info=>{backend?.dispose();backend=null;status.textContent="WebGPU device lost: "+info.message+". Use the archive links or reload.";});
     resize();
     setScene(0);
-    status.textContent="Visualize WebGPU backend active · "+scenes.length+" synthetic soldier situations · "+VISUALIZE_REVISION.slice(0,12);
+    status.textContent="Visualize WebGPU backend active · "+scenes.length+" synthetic situations · "+(gestureTrace?"Gestures local-pose rig mapping active":"static figure fallback")+" · "+VISUALIZE_REVISION.slice(0,12);
     if(reducedMotion) {
       status.textContent+=" · Reduced motion: automatic scene transitions disabled.";
       pauseButton.disabled=true;
