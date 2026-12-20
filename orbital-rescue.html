@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07101a">
+<meta name="description" content="Play a deterministic, fictional orbital habitat rescue coordination scenario.">
+<title>The Quiet Deck | SingularitySoldiers</title>
+<style>
+:root{color-scheme:dark;--bg:#07101a;--panel:#122333;--line:#355064;--ink:#edf4f8;--muted:#afc1cd;--accent:#83d7c2;--warn:#f0d28b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#19364a,transparent 52%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{width:min(1040px,calc(100% - 30px));margin:auto;padding:32px 0 64px}.eyebrow{text-transform:uppercase;letter-spacing:.15em;color:var(--accent);font-size:.76rem;font-weight:700}
+h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.03;margin:.4rem 0}h2{font-size:1.35rem;margin:.1rem 0 .6rem}p{color:var(--muted);max-width:76ch}
+.notice{border:1px solid #806d3e;background:#241f13;color:#f2dfaa;padding:13px 16px;border-radius:12px;margin:20px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:16px;margin-top:22px}.panel{background:linear-gradient(145deg,#142738,var(--panel));border:1px solid var(--line);border-radius:15px;padding:18px}.stack{display:grid;gap:12px}.item{border:1px solid var(--line);border-radius:11px;padding:12px;background:#0b1823}.item p{margin:.3rem 0}.tag{font-size:.76rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+button{font:inherit;color:var(--ink);background:#1b3548;border:1px solid #537186;border-radius:9px;padding:9px 13px;cursor:pointer;margin:4px 5px 4px 0}button:hover{background:#25475d}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);background:#1d4a48}
+button:disabled{opacity:.45;cursor:not-allowed}.actions{margin-top:14px}.status{font-weight:650;color:var(--accent)}.muted{color:var(--muted)}ol{padding-left:22px;color:var(--muted)}li{margin:.4rem 0}.log{min-height:120px;white-space:pre-wrap}.footer{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
+@media(max-width:720px){.layout{grid-template-columns:1fr}main{padding-top:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">SingularitySoldiers · fictional experience prototype</div>
+<h1>The Quiet Deck</h1>
+<p>A small coordination exercise aboard an invented orbital habitat. Build a shared picture, decide what deserves attention, adapt to a new report, and leave a trustworthy handover.</p>
+<div class="notice"><strong>SCIENCE FICTION · SYNTHETIC SCENARIO.</strong> All systems, people, reports, and procedures are invented for this prototype. This is not real spacecraft guidance, telemetry, or emergency procedure. No real-world operational decisions should be inferred.</div>
+<div class="layout">
+<section class="panel" aria-labelledby="stage-title">
+<div class="tag" id="stage-label">Stage 1 of 6 · Locate</div><h2 id="stage-title">Build a trustworthy picture</h2>
+<p id="stage-copy">Three sources disagree. Inspect each one and decide which report should remain marked uncertain.</p>
+<div id="stage-content" class="stack" aria-live="polite"></div>
+<div class="actions" id="stage-actions"></div>
+<p class="status" id="feedback" role="status" aria-live="polite">Scenario ready. No timer is running.</p>
+</section>
+<aside class="panel">
+<div class="tag">Situation board</div><h2>Quiet Deck / QD-04</h2>
+<p class="muted">Fictional habitat · scenario clock paused between decisions</p>
+<div class="item"><strong>Crew check-ins</strong><p id="crew-state">1 confirmed · 1 delayed · 1 unknown</p></div>
+<div class="item"><strong>Environmental status</strong><p id="system-state">Telemetry confidence mixed</p></div>
+<div class="item"><strong>Route picture</strong><p id="route-state">North link unverified · South link clear</p></div>
+<div class="item"><strong>Specialists</strong><p id="team-state">Systems · Liaison · Route</p></div>
+<div class="item"><strong>Handover record</strong><p id="handover-state">No handover recorded yet</p></div>
+</aside></div>
+<section class="panel" style="margin-top:16px"><div class="tag">Decision record</div><h2>What the team knows</h2><div class="log" id="decision-log">No decisions recorded yet.</div></section>
+<div class="footer"><a href="experiences.html">← Experience Constellation</a> · <a href="index.html">Archive arrival</a><p>Deterministic local prototype. Reload or choose Restart to reset. Keyboard and touch controls use ordinary buttons; no timed-only path, audio dependency, or spatial navigation requirement.</p></div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const state={step:0,inspected:new Set(),uncertain:"",priorities:[],assignments:{},route:"",verified:false,log:[],event:false,handed:false};
+const sources=[
+ {id:"sensor",name:"Habitat panel",time:"09:10",confidence:"medium",detail:"A pressure trend is reported, but the panel clock is two minutes behind the habitat clock."},
+ {id:"liaison",name:"Crew liaison",time:"09:12",confidence:"high",detail:"One crew member confirms they are safe; a second check-in is delayed. No explanation is confirmed."},
+ {id:"route",name:"Route specialist",time:"09:11",confidence:"low",detail:"The north link has not been visually checked. The south link was confirmed clear in the latest local report."}
+];
+const tasks=["Reconcile the stale habitat-panel reading","Confirm the delayed crew check-in","Keep the known-clear south link available"];
+const roles=["Systems specialist","Crew liaison","Route specialist"];
+function log(s){state.log.push(s);$("decision-log").textContent=state.log.map((x,i)=>(i+1)+". "+x).join("\n")}
+function board(){ $("crew-state").textContent=state.step>=3?"2 confirmed · 1 check-in pending":"1 confirmed · 1 delayed · 1 unknown";$("system-state").textContent=state.event?"Panel discrepancy isolated; local reading still needs confirmation":"Telemetry confidence mixed";$("route-state").textContent=state.verified?"South link confirmed clear · North link restricted":"North link unverified · South link clear";$("team-state").textContent=Object.keys(state.assignments).length?Object.entries(state.assignments).map(([k,v])=>k+": "+v).join(" · "):"Systems · Liaison · Route";$("handover-state").textContent=state.handed?"Recorded with one unresolved item":"No handover recorded yet"}
+function button(label,fn,disabled=false){const b=document.createElement("button");b.textContent=label;b.disabled=disabled;b.addEventListener("click",fn);$("stage-actions").append(b)}
+function render(){
+$("stage-actions").replaceChildren();$("stage-content").replaceChildren();
+const stages=[
+ ["Locate","Build a trustworthy picture","Inspect each source, then mark one report uncertain."],
+ ["Stabilize","Prioritize the work","Choose exactly two priorities. This is a coordination exercise, not a real-world procedure."],
+ ["Coordinate","Assign the specialists","Assign each fictional specialist to one of your selected priorities."],
+ ["Adapt","A new report arrives","The delayed crew member checks in. The habitat panel discrepancy remains unresolved; update your shared picture."],
+ ["Extract","Verify the route picture","Choose the known-clear route, or spend this step verifying the unverified link. Record the basis for your choice."],
+ ["Recover & debrief","Leave an honest handover","Account for people, decisions, and the one uncertainty that remains."]
+];$("stage-label").textContent="Stage "+(state.step+1)+" of 6 · "+stages[state.step][0];$("stage-title").textContent=stages[state.step][1];$("stage-copy").textContent=stages[state.step][2];$("feedback").textContent="";
+if(state.step===0){
+ sources.forEach(s=>{const d=document.createElement("div");d.className="item";d.innerHTML='<strong>'+s.name+'</strong><p class="muted">Observed '+s.time+' · confidence: '+s.confidence+'</p><p>'+s.detail+'</p>';const b=document.createElement("button");b.textContent=state.inspected.has(s.id)?"Inspected":"Inspect report";b.disabled=state.inspected.has(s.id);b.addEventListener("click",()=>{state.inspected.add(s.id);render()});d.append(b);$("stage-content").append(d)});
+ if(state.inspected.size===3){const d=document.createElement("div");d.className="item";d.innerHTML="<strong>Which report remains uncertain?</strong>";sources.forEach(s=>{const b=document.createElement("button");b.textContent=s.name;b.setAttribute("aria-pressed",String(state.uncertain===s.id));b.addEventListener("click",()=>{state.uncertain=s.id;render()});d.append(b)});$("stage-content").append(d)}
+ button("Continue to priorities",()=>{log("Inspected all three reports; marked "+sources.find(s=>s.id===state.uncertain).name+" as uncertain.");state.step++;render();board()},state.inspected.size!==3||!state.uncertain);
+}else if(state.step===1){
+ tasks.forEach(t=>{const b=document.createElement("button");b.textContent=(state.priorities.includes(t)?"✓ ":"＋ ")+t;b.setAttribute("aria-pressed",String(state.priorities.includes(t)));b.addEventListener("click",()=>{state.priorities=state.priorities.includes(t)?state.priorities.filter(x=>x!==t):state.priorities.length<2?[...state.priorities,t]:state.priorities;render()});$("stage-content").append(b)});
+ button("Confirm two priorities",()=>{log("Prioritized: "+state.priorities.join("; ")+".");state.step++;render();board()},state.priorities.length!==2);
+}else if(state.step===2){
+ roles.forEach(role=>{const d=document.createElement("div");d.className="item";const l=document.createElement("label");l.textContent=role+" ";const s=document.createElement("select");s.setAttribute("aria-label",role+" assignment");s.innerHTML='<option value="">Choose priority</option>'+state.priorities.map((p,i)=>'<option value="'+i+'">'+p+'</option>').join("");s.value=state.assignments[role]||"";s.addEventListener("change",()=>{state.assignments[role]=s.value;render()});l.append(s);d.append(l);$("stage-content").append(d)});
+ button("Confirm assignments",()=>{log("Assigned the three specialists across the selected tasks; coordinator retains the shared handover.");state.step++;state.event=true;render();board()},Object.keys(state.assignments).length!==3);
+}else if(state.step===3){
+ const d=document.createElement("div");d.className="item";d.innerHTML="<strong>New check-in · 09:14</strong><p>The previously delayed crew member confirms they are safe and waiting at the south link. This resolves the check-in uncertainty but does not resolve the stale panel reading.</p>";$("stage-content").append(d);
+ button("Update shared picture",()=>{log("New crew check-in confirmed. Kept the stale panel reading explicitly unresolved.");state.step++;render();board()});
+}else if(state.step===4){
+ ["Use the already confirmed south link","Verify the north link before changing the route plan"].forEach((v,i)=>{const b=document.createElement("button");b.textContent=v;b.setAttribute("aria-pressed",String(state.route===String(i)));b.addEventListener("click",()=>{state.route=String(i);render()});$("stage-content").append(b)});
+ button("Record route decision",()=>{state.verified=state.route==="1";log(state.verified?"Chose to verify the north link; it remains restricted in this scenario.":"Kept the route plan on the already confirmed south link.");state.step++;render();board()},state.route==="");
+}else{
+ const d=document.createElement("div");d.className="item";d.innerHTML="<strong>Handover summary</strong><p>People: all three check-in states accounted for; the delayed crew member is now confirmed safe.</p><p>Route: "+(state.verified?"north link remains restricted; south link remains the known-clear option":"south link retained as the known-clear option")+".</p><p>Unresolved: the habitat panel's stale reading still needs independent confirmation.</p>";$("stage-content").append(d);
+ button("Record transparent handover",()=>{state.handed=true;log("Handover recorded: crew accounted for, route status stated, panel discrepancy left unresolved.");board();$("feedback").textContent="Scenario complete. Debrief: the team improved its shared picture, preserved the known route status, and did not turn an uncertain panel reading into a fact.";const b=document.createElement("button");b.textContent="Restart scenario";b.addEventListener("click",()=>location.reload());$("stage-actions").replaceChildren(b)},state.handed);
+}
+board();
+}
+render();
+})();
+</script></body></html>
