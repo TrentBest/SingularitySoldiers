@@ -163,15 +163,15 @@ jobs:
           required = (
               "index.html", "arrival.html", "archive.html", "outpost.html", "barracks.html", "field-manual.html",
               "sourcebooks.html", "integration.html", "consumer-guide.html",
-              "history.html", "atlas.html", "imperial-host.html",
+              "history.html", "atlas.html", "experiences.html", "imperial-host.html",
               "assets/site.css", "assets/outpost.css", "assets/barracks.css",
               "assets/archive.js", "assets/outpost.js", "assets/barracks.js",
               "assets/history.css", "assets/history.js",
-              "assets/atlas.css", "assets/atlas.js", "assets/imperial-host.css",
-              "assets/imperial-host.js", "assets/soldier-cinematic.css", "assets/soldier-cinematic.js", "data/soldier-cinematic.v1.json", "data/renderer-policy.v1.json", "data/historical-reconstruction-catalog.v1.json", "data/gesture-motion-trace.v1.json",
+              "assets/atlas.css", "assets/atlas.js", "assets/experiences.js", "assets/imperial-host.css",
+              "assets/imperial-host.js", "assets/soldier-cinematic.css", "assets/soldier-cinematic.js", "data/soldier-cinematic.v1.json", "data/renderer-policy.v1.json", "data/historical-reconstruction-catalog.v1.json", "data/experience-portfolio.v1.json", "data/gesture-motion-trace.v1.json",
               "data/episodes/the-next-shift-roman.v1.json",
               "contracts/historical-reconstruction-profile.v1.schema.json",
-              "contracts/historical-episode.v1.schema.json", ".nojekyll",
+              "contracts/historical-episode.v1.schema.json", "contracts/experience-portfolio.v1.schema.json", ".nojekyll",
           )
           missing = [name for name in required if not (site / name).is_file()]
           if missing:

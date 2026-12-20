@@ -129,3 +129,11 @@ A successful build or artifact upload is not a deployment. Verify provider deplo
 - Current exact-head workflow runs were queued when last inspected. Deployment is not confirmed.
 - Experiences manifest v1 schema exists, but the Experience-level immutable publication identity/hash-byte boundary remains unresolved in Experiences #74. Portable Repository closure/FSM_COS binding remains in Experiences #55 and FSM_COS #51. SingularitySoldiers #5 is sequenced behind those upstream contracts; do not author a local duplicate or invent an Experience ID/hash.
 - NuGet remains frozen. No `master` mutation, branch cleanup, or ADP enrollment. Branch discrepancy remains `development` + `main`.
+
+
+## Experience Constellation continuation — 2026-12-19
+
+- The portfolio is now data-driven: 13 proposed experiences across six families are rendered from a versioned local catalog and checked against a JSON Schema 2020-12 contract.
+- Local proposal IDs are planning keys only; they are not canonical Experiences identities, bundle handles, versions, or digests.
+- The portal is included in the Pages staging builder and deployment artifact checks. Verify exact-head CI and the push-triggered deployment for the latest source before claiming publication.
+- All entries remain concepts. No historical context is approved by catalog inclusion; no fictional setting is presented as real history.

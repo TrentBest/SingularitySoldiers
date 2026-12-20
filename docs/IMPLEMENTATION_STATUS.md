@@ -188,3 +188,13 @@ Cross-repository coordination was added to [Gestures #30](https://github.com/Tre
 - Upstream exact-head build/test run [50564383287](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/actions/runs/50564383287) and Sith Policy run [50564382924](https://github.com/TrentBest/TheSingularityWorkshop.Gestures/actions/runs/50564382924) passed.
 - Downstream Pages workflow now generates and validates `data/gesture-motion-trace.v1.json` before site staging. The source revision is pinned deliberately; updating it requires an explicit reviewed source SHA change.
 - The current consumer uses the evaluated local foot-height tracks for CSS stand-in stepping. Hand tracks are included and validated but not yet visibly articulated. This is offline generated data, not live runtime integration or physical movement.
+
+
+## Experience Constellation portfolio — 2026-12-19
+
+- Added a data-driven proposal catalog with 13 distinct concepts across six era families: ancient, medieval/early modern, sail/industrial, modern, near-future, and far-future science fiction.
+- Each proposal carries its own player fantasy, role, repeatable loop, meaningful decisions, replay hooks, session target, readiness, accessibility path, and host targets.
+- All 13 remain `concept`. The catalog uses local planning IDs only and is not a canonical Experiences manifest. Historical proposals remain research-gated; fictional/science-fiction proposals are explicitly labeled.
+- The visitor portal `experiences.html` now renders from `data/experience-portfolio.v1.json` through `assets/experiences.js`. JSON Schema 2020-12 and site validation enforce unique proposal/family IDs, known era families, valid concept status, and local brief references.
+- The Pages staging builder now includes `experiences.html`; Archive Verification and Pages payload inspection include the portfolio data, schema, and renderer script.
+- Exact-head CI and Pages deployment evidence for this increment is pending. This does not establish browser/device acceptance or a canonical portable Experience runtime.
