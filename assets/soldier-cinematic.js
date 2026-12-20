@@ -65,7 +65,7 @@ function setScene(index, now=performance.now()) {
   title.textContent = scene.title;
   subtitle.textContent = scene.subtitle;
   caption.textContent = scene.caption;
-  progress.textContent = String(sceneIndex+1).padStart(2,"0") + " / " + String(scenes.length).padStart(2,"0");
+  progress.setAttribute("aria-label", "Scene " + (sceneIndex+1) + " of " + scenes.length);
   nextButton.textContent = sceneIndex===scenes.length-1 ? "Enter the archive" : "Next situation";
   enterLinks.hidden = sceneIndex!==scenes.length-1;
 }
@@ -97,7 +97,7 @@ function renderFrame(now) {
     }
     const fill=Math.min(1,elapsed/DURATION_MS);
     progress.style.setProperty("--scene-fill",String(fill));
-    if (!reducedMotion && elapsed>=DURATION_MS) setScene(sceneIndex+1,now);
+    if (!reducedMotion && elapsed>=DURATION_MS) { if(sceneIndex<scenes.length-1) setScene(sceneIndex+1,now); else { enterLinks.hidden=false; paused=true; pauseButton.textContent="Sequence complete"; } }
   }
   frameHandle=requestAnimationFrame(renderFrame);
 }
