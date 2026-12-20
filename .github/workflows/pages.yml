@@ -163,7 +163,7 @@ jobs:
           required = (
               "index.html", "arrival.html", "archive.html", "outpost.html", "barracks.html", "field-manual.html",
               "sourcebooks.html", "integration.html", "consumer-guide.html",
-              "history.html", "atlas.html", "experiences.html", "imperial-host.html",
+              "history.html", "atlas.html", "experiences.html", "orbital-rescue.html", "imperial-host.html",
               "assets/site.css", "assets/outpost.css", "assets/barracks.css",
               "assets/archive.js", "assets/outpost.js", "assets/barracks.js",
               "assets/history.css", "assets/history.js",
