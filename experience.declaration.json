@@ -107,7 +107,7 @@
       "claim": "The Arrival consumer uses a Renderer-generated observer representation policy manifest to select scene detail groups; it does not execute Renderer policy in the browser or claim the unfinished atomic observer/frame/bucket batch API.",
       "classification": "implemented",
       "evidence": "data/renderer-policy.v1.json generated from the pinned Visualize sample artifact; assets/soldier-cinematic.js; Visualize #61; Renderer #29"
-    },
+    }
   ],
   "interactionMode": {
     "archive": "browse-scroll",
