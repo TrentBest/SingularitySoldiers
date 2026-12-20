@@ -161,7 +161,7 @@ function resize() {
   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
 }
 function nextScene() {
-  if(sceneIndex===scenes.length-1){enterLinks.hidden=false;window.location.href="index.html";return;}
+  if(sceneIndex===scenes.length-1){enterLinks.hidden=false;window.location.href="archive.html";return;}
   setScene(sceneIndex+1);
 }
 nextButton.addEventListener("click",nextScene);
