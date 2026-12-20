@@ -273,7 +273,7 @@ def main():
 
     # Keyboard skip paths must lead to a real, focusable content target.
     skip_targets = {
-        "index.html": ("archive-content", "assets/site.css"),
+        "index.html": ("arrival-controls", "assets/soldier-cinematic.css"),
         "barracks.html": ("main-content", "assets/barracks.css"),
         "sourcebooks.html": ("main-content", "assets/site.css"),
         "integration.html": ("main-content", "assets/site.css"),
