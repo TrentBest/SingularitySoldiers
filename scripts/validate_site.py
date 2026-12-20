@@ -629,36 +629,41 @@ def main():
         ERRORS.append("arrival CSS must honor reduced-motion preferences")
     scene_path = ROOT / "data" / "soldier-cinematic.v1.json"
     policy_path = ROOT / "data" / "renderer-policy.v1.json"
-    try:
-        scene_doc = json.loads(scene_path.read_text(encoding="utf-8"))
-        policy_doc = json.loads(policy_path.read_text(encoding="utf-8"))
-        if scene_doc.get("schema") != "singularity-soldiers.cinematic-scenes.v1":
-            ERRORS.append("soldier cinematic scene schema is invalid")
-        if scene_doc.get("evidenceClass") != "ILLUSTRATIVE_SYNTHETIC_SCENES_NOT_LIVE_RAWWAR_OR_HISTORICAL_RECONSTRUCTION":
-            ERRORS.append("soldier cinematic must disclose its synthetic/non-authoritative status")
-        if scene_doc.get("visualizerProvider", {}).get("revision") != "8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e":
-            ERRORS.append("soldier cinematic Visualize provider revision is not the reviewed pin")
-        scenes = scene_doc.get("scenes", [])
-        if len(scenes) != 4:
-            ERRORS.append("soldier cinematic must contain four ordered situations")
-        for scene in scenes:
-            submission = scene.get("submission", {})
-            if submission.get("schema") != "visualize.browser-submission.v1":
-                ERRORS.append(f"scene has an unsupported Visualize submission: {scene.get('id')}")
-            if not submission.get("commands") or not submission.get("geometries") or not submission.get("materials"):
-                ERRORS.append(f"scene is missing drawable resources: {scene.get('id')}")
-            if submission.get("instances") != [] or submission.get("imageCompositions") != []:
-                ERRORS.append(f"scene uses unsupported Visualize v1 resources: {scene.get('id')}")
-            for command in submission.get("commands", []):
-                if command.get("instanceResourceId") is not None or command.get("instanceCount") != 1:
-                    ERRORS.append(f"scene contains unsupported instanced draw: {scene.get('id')}")
-                    break
-        if policy_doc.get("generatedBy") != "TheSingularityWorkshop.Renderer.ObserverRepresentationPolicy+RendererComputationMachine":
-            ERRORS.append("arrival policy artifact is not Renderer-generated")
-        if len(policy_doc.get("horizons", [])) != 8 or len(policy_doc.get("selectionMatrix", [])) != 45:
-            ERRORS.append("arrival Renderer policy manifest is incomplete")
-    except (OSError, json.JSONDecodeError) as error:
-        ERRORS.append(f"arrival scene or Renderer policy artifact is missing/invalid: {error}")
+    generator_path = ROOT / "scripts" / "build_soldier_cinematic.py"
+    if not scene_path.is_file() or not policy_path.is_file():
+        if not generator_path.is_file():
+            ERRORS.append("arrival scene generator is missing; Pages build cannot produce provider artifacts")
+    else:
+        try:
+            scene_doc = json.loads(scene_path.read_text(encoding="utf-8"))
+            policy_doc = json.loads(policy_path.read_text(encoding="utf-8"))
+            if scene_doc.get("schema") != "singularity-soldiers.cinematic-scenes.v1":
+                ERRORS.append("soldier cinematic scene schema is invalid")
+            if scene_doc.get("evidenceClass") != "ILLUSTRATIVE_SYNTHETIC_SCENES_NOT_LIVE_RAWWAR_OR_HISTORICAL_RECONSTRUCTION":
+                ERRORS.append("soldier cinematic must disclose its synthetic/non-authoritative status")
+            if scene_doc.get("visualizerProvider", {}).get("revision") != "8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e":
+                ERRORS.append("soldier cinematic Visualize provider revision is not the reviewed pin")
+            scenes = scene_doc.get("scenes", [])
+            if len(scenes) != 4:
+                ERRORS.append("soldier cinematic must contain four ordered situations")
+            for scene in scenes:
+                submission = scene.get("submission", {})
+                if submission.get("schema") != "visualize.browser-submission.v1":
+                    ERRORS.append(f"scene has an unsupported Visualize submission: {scene.get('id')}")
+                if not submission.get("commands") or not submission.get("geometries") or not submission.get("materials"):
+                    ERRORS.append(f"scene is missing drawable resources: {scene.get('id')}")
+                if submission.get("instances") != [] or submission.get("imageCompositions") != []:
+                    ERRORS.append(f"scene uses unsupported Visualize v1 resources: {scene.get('id')}")
+                for command in submission.get("commands", []):
+                    if command.get("instanceResourceId") is not None or command.get("instanceCount") != 1:
+                        ERRORS.append(f"scene contains unsupported instanced draw: {scene.get('id')}")
+                        break
+            if policy_doc.get("generatedBy") != "TheSingularityWorkshop.Renderer.ObserverRepresentationPolicy+RendererComputationMachine":
+                ERRORS.append("arrival policy artifact is not Renderer-generated")
+            if len(policy_doc.get("horizons", [])) != 8 or len(policy_doc.get("selectionMatrix", [])) != 45:
+                ERRORS.append("arrival Renderer policy manifest is incomplete")
+        except (OSError, json.JSONDecodeError) as error:
+            ERRORS.append(f"arrival scene or Renderer policy artifact is invalid: {error}")
 
     return report()
 
