@@ -74,12 +74,12 @@
       "evidence": "imperial-host.html; assets/imperial-host.js; docs/HISTORICAL_EXPERIENCE.md; docs/YUAN_HOST_SCENE_MODEL.md"
     },
     {
-      "claim": "No live raWWar, SURPS, StoryBuilder, Renderer, Visualize, GUI, Physics, Gestures, or CreatorNetwork integration is claimed.",
+      "claim": "No live raWWar, SURPS, GUI, Physics, Gestures, or CreatorNetwork integration is claimed. The separate Arrival page consumes the pinned Visualize browser WebGPU provider and a Renderer-generated policy artifact, but does not claim a live Renderer observer/frame/bucket batch handoff or StoryBuilder-authored scene.",
       "classification": "implemented",
       "evidence": "docs/ARCHITECTURE.md; docs/CONSUMER_COMPOSITION.md; docs/PAGES_EXPERIENCE.md"
     },
     {
-      "claim": "The Yuan Host first-person environment is a 2D ray-cast canvas prototype, not a spatial 3D runtime or a Renderer/Visualize integration.",
+      "claim": "The Yuan Host first-person environment remains a 2D ray-cast canvas prototype, not a spatial 3D runtime or a Renderer/Visualize integration; the separate Arrival page is the first bounded provider-backed 3D scene consumer.",
       "classification": "illustrative",
       "evidence": "imperial-host.html; assets/imperial-host.js; docs/PAGES_EXPERIENCE.md"
     },
@@ -98,10 +98,21 @@
       "classification": "verified",
       "evidence": "docs/HISTORICAL_EXPERIENCE.md; docs/YUAN_HOST_SCENE_MODEL.md; Atwood (2004), “Aju,” printed p. 6; “Song dynasty,” printed p. 511; https://turkistanilibrary.com/sites/default/files/encyclopedia_of_mongolia_and_the_mongol.pdf"
     }
+    {
+      "claim": "The Arrival page presents four synthetic soldier situations through Visualize browser-submission v1 and the pinned Visualize WebGPU backend.",
+      "classification": "implemented",
+      "evidence": "arrival.html; assets/soldier-cinematic.js; scripts/build_soldier_cinematic.py; Visualize source revision 8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e"
+    },
+    {
+      "claim": "The Arrival consumer uses a Renderer-generated observer representation policy manifest to select scene detail groups; it does not execute Renderer policy in the browser or claim the unfinished atomic observer/frame/bucket batch API.",
+      "classification": "implemented",
+      "evidence": "data/renderer-policy.v1.json generated from the pinned Visualize sample artifact; assets/soldier-cinematic.js; Visualize #61; Renderer #29"
+    },
   ],
   "interactionMode": {
     "archive": "browse-scroll",
-    "fieldExhibit": "first-person 2D ray-cast canvas prototype; exactly three inspectable landmarks; spatial 3D target not yet implemented"
+    "fieldExhibit": "first-person 2D ray-cast canvas prototype; exactly three inspectable landmarks; spatial 3D target not yet implemented",
+    "arrivalCinematic": "four synthetic 3D soldier situations through the pinned Visualize browser WebGPU backend and Renderer-generated representation policy artifact; no live observer/frame/bucket batch integration"
   },
   "controls": {
     "cinematic": [
@@ -110,6 +121,14 @@
       "pause / resume timed progression",
       "skip / explore now",
       "replay"
+    ],
+    "arrivalCinematic": [
+      "automatic timed sequence when reduced motion is not requested",
+      "manual next situation",
+      "pause and resume",
+      "replay",
+      "skip to archive",
+      "direct links to training, history, outpost, and archive"
     ],
     "fieldExhibit": [
       "WASD to move",
@@ -135,7 +154,9 @@
     "captionsRequired": false,
     "notes": "Field Notes buttons provide a keyboard-accessible route to all three landmark explanations without first-person navigation; closing a note restores focus to its originating button or canvas landmark target. These are source-level behaviors; desktop/mobile browser and screen-reader QA remain pending.",
     "fieldNotesDirectAccess": true,
-    "fieldNotesFocusRestoration": true
+    "fieldNotesFocusRestoration": true,
+    "arrivalCinematicReducedMotion": true,
+    "arrivalCinematicDirectAccess": true
   },
   "handoffs": [
     "atlas.html",
