@@ -214,3 +214,12 @@ Cross-repository coordination was added to [Gestures #30](https://github.com/Tre
 - Canonical authoring remains coordinated in [Experiences #84](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/84); the consumer remains tracked in [SingularitySoldiers #5](https://github.com/TrentBest/SingularitySoldiers/issues/5). Experiences #74 still owns the immutable Experience publication identity/canonical-byte boundary; Experiences #55 owns the verified-byte and FSM_COS binding handoff. Do not create a local manifest copy or guess IDs/digests.
 - Existing candidate briefs are ready for upstream selection: fictional **Orbital Rescue** and source-gated historical **The Next Shift**. Historical and educational claims retain their review gates.
 - NuGet remains frozen. No `master` mutation, branch administration, or package publication occurred. The repository still has the known `development` + bootstrap `main` discrepancy; it is reported, not changed.
+
+
+## Quiet Deck prototype publication checkpoint — 2026-12-20
+
+- `development` now exposes **The Quiet Deck**, a deterministic, fictional six-stage habitat-rescue coordination prototype at `orbital-rescue.html`. It uses synthetic reports and local decision state; it is not real spacecraft guidance, live telemetry, an authoritative simulation, or a canonical portable Experiences artifact.
+- Found and corrected a Pages packaging gap: the portfolio linked to the prototype, but the explicit staging allowlist omitted it. Added `orbital-rescue.html` to `scripts/build_site.py`, Archive Verification's staged-file assertions, and the Pages workflow's final payload assertions.
+- Fix commits: `6df61cac7498a1a291087e9f5c70ecafdc680f5a`, `ee027efde0c6526461a204c38a34d9a60ec3c0fb`, and `dc1fa131946c014fe484f7b497fe2aa636f8c639`. Exact-head Archive Verification, Sith Policy, and Pages publication runs are pending/in progress; deployment must not be claimed until the final deploy job succeeds.
+- The prototype remains a static browser proof. No shared AnyApp/WebApp/MyVR host execution, Experience identity, artifact digest, or cross-host composition is claimed. Experiences #74/#55 remain the upstream contract gates; local consumer tracking remains #5.
+- NuGet remains frozen; no `master` mutation, branch administration, or package publication.
