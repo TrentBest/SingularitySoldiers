@@ -645,10 +645,19 @@ def main():
                 ERRORS.append("soldier cinematic must disclose its synthetic/non-authoritative status")
             if scene_doc.get("visualizerProvider", {}).get("revision") != "8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e":
                 ERRORS.append("soldier cinematic Visualize provider revision is not the reviewed pin")
+            if scene_doc.get("gesturesProvider", {}).get("revision") != "ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1":
+                ERRORS.append("soldier cinematic Gestures trace revision is not the reviewed pin")
+            rig_map = scene_doc.get("gestureRigMap", {})
+            if rig_map.get("sourceFrame") != "gesture.local" or rig_map.get("targetFrame") != scene_doc.get("coordinateSpace", {}).get("id") or rig_map.get("scale", 0) <= 0:
+                ERRORS.append("soldier cinematic consumer rig map is missing its explicit coordinate mapping")
             scenes = scene_doc.get("scenes", [])
             if len(scenes) != 4:
                 ERRORS.append("soldier cinematic must contain four ordered situations")
             for scene in scenes:
+                if scene.get("gestureId") not in {"soldier.march", "soldier.controlled-halt", "soldier.tactical-advance", "soldier.salute"}:
+                    ERRORS.append(f"scene references an unknown Gestures procedure: {scene.get('id')}")
+                if not scene.get("rigs"):
+                    ERRORS.append(f"scene has no consumer-owned soldier rig map: {scene.get('id')}")
                 submission = scene.get("submission", {})
                 if submission.get("schema") != "visualize.browser-submission.v1":
                     ERRORS.append(f"scene has an unsupported Visualize submission: {scene.get('id')}")
