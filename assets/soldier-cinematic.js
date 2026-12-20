@@ -69,7 +69,6 @@ function setScene(index, now=performance.now()) {
   caption.textContent = scene.caption;
   progress.setAttribute("aria-label", "Scene " + (sceneIndex+1) + " of " + scenes.length);
   nextButton.textContent = sceneIndex===scenes.length-1 ? "Enter the archive" : "Next situation";
-  enterLinks.hidden = sceneIndex!==scenes.length-1;
 }
 function cameraFor(scene, elapsed) {
   const base=scene.observer.position, target=scene.observer.target;
@@ -153,6 +152,7 @@ async function initialize() {
   } catch(error) {
     status.textContent="3D presentation unavailable: "+(error?.message||String(error))+". The scene is not replaced by SVG or a second renderer; use the direct-access destinations below.";
     canvas.setAttribute("hidden","");
+    enterLinks.hidden=false;
   }
 }
 function resize() {
