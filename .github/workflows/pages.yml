@@ -33,6 +33,12 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.Gestures
           ref: ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1
           path: _providers/gestures
+      - name: Check out the pinned Visualize browser provider and Renderer policy artifact
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Visualize
+          ref: 8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e
+          path: _providers/visualize
       - name: Set up .NET 10 for the source-backed gesture evaluator
         uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d
         with:
@@ -82,6 +88,23 @@ jobs:
           echo "Publishing development revision: $GITHUB_SHA"
       - name: Install pinned JSON Schema validator
         run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
+      - name: Generate 3D soldier situations and validate Renderer policy manifest
+        run: |
+          python scripts/build_soldier_cinematic.py "$GITHUB_SHA" "_providers/visualize/samples/SoldierField/WebGpuRunner/renderer-policy.json"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          scenes = json.loads(Path("data/soldier-cinematic.v1.json").read_text(encoding="utf-8"))
+          policy = json.loads(Path("data/renderer-policy.v1.json").read_text(encoding="utf-8"))
+          assert scenes["schema"] == "singularity-soldiers.cinematic-scenes.v1"
+          assert scenes["visualizerProvider"]["revision"] == "8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e"
+          assert len(scenes["scenes"]) == 4
+          assert all(scene["submission"]["schema"] == "visualize.browser-submission.v1" for scene in scenes["scenes"])
+          assert sum(len(scene["submission"]["commands"]) for scene in scenes["scenes"]) >= 60
+          assert policy["generatedBy"] == "TheSingularityWorkshop.Renderer.ObserverRepresentationPolicy+RendererComputationMachine"
+          assert len(policy["selectionMatrix"]) == 45
+          print("Validated four synthetic scene snapshots against the pinned Visualize v1 provider and Renderer policy manifest.")
+          PY
       - name: Validate before packaging
         run: python scripts/validate_site.py
       - name: Set up Node.js
@@ -90,7 +113,7 @@ jobs:
           node-version: "22"
       - name: Check every visitor script syntax
         run: |
-          for script in assets/archive.js assets/outpost.js assets/barracks.js assets/history.js assets/imperial-host.js assets/atlas.js; do
+          for script in assets/archive.js assets/outpost.js assets/barracks.js assets/history.js assets/imperial-host.js assets/atlas.js assets/soldier-cinematic.js; do
             node --check "$script"
           done
       - name: Stage public site files
@@ -101,14 +124,14 @@ jobs:
           from pathlib import Path
           site = Path("site")
           required = (
-              "index.html", "outpost.html", "barracks.html", "field-manual.html",
+              "index.html", "arrival.html", "outpost.html", "barracks.html", "field-manual.html",
               "sourcebooks.html", "integration.html", "consumer-guide.html",
               "history.html", "atlas.html", "imperial-host.html",
               "assets/site.css", "assets/outpost.css", "assets/barracks.css",
               "assets/archive.js", "assets/outpost.js", "assets/barracks.js",
               "assets/history.css", "assets/history.js",
               "assets/atlas.css", "assets/atlas.js", "assets/imperial-host.css",
-              "assets/imperial-host.js", "data/historical-reconstruction-catalog.v1.json", "data/gesture-motion-trace.v1.json",
+              "assets/imperial-host.js", "assets/soldier-cinematic.css", "assets/soldier-cinematic.js", "data/soldier-cinematic.v1.json", "data/renderer-policy.v1.json", "data/historical-reconstruction-catalog.v1.json", "data/gesture-motion-trace.v1.json",
               "data/episodes/the-next-shift-roman.v1.json",
               "contracts/historical-reconstruction-profile.v1.schema.json",
               "contracts/historical-episode.v1.schema.json", ".nojekyll",
