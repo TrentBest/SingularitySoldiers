@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 PUBLIC_PAGES = (
     "index.html",
+    "arrival.html",
     "outpost.html",
     "barracks.html",
     "field-manual.html",
