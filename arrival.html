@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050a10">
+<meta name="description" content="Enter SingularitySoldiers through a source-labelled 3D WebGPU cinematic of illustrative soldier situations.">
+<title>Arrival | SingularitySoldiers</title>
+<link rel="stylesheet" href="assets/soldier-cinematic.css">
+<script type="module" src="assets/soldier-cinematic.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#arrival-controls">Skip cinematic controls</a>
+<main>
+<div class="kicker">SingularitySoldiers · visitor arrival · development preview</div>
+<h1>Every shift begins with people.</h1>
+<p>Step into a sequence of soldier situations: preparation, observation, sustainment, and handover. The scenes are illustrative teaching environments, not live operational data or historical reconstructions.</p>
+<section class="stage" aria-label="Three-dimensional soldier situation cinematic">
+<canvas id="cinematic-view" width="1440" height="810" aria-label="Workshop Visualize WebGPU rendering of an illustrative soldier situation"></canvas>
+<div class="overlay">
+<div class="scene-copy">
+<div class="eyebrow" id="scene-subtitle">01 / MUSTER</div>
+<h2 id="scene-title">Before the order</h2>
+<p id="scene-caption">A team gathers, checks its equipment, and learns who is beside it.</p>
+<div class="progress" id="scene-progress" aria-hidden="true"><span></span></div>
+</div>
+<div class="controls" id="arrival-controls">
+<button class="primary" id="next-scene" type="button">Next situation</button>
+<button id="pause-sequence" type="button">Pause</button>
+<button id="replay-sequence" type="button">Replay</button>
+<button id="skip-sequence" type="button">Skip to archive</button>
+</div>
+</div>
+</section>
+<p class="status" id="cinematic-status" role="status" aria-live="polite">Preparing the pinned Visualize WebGPU provider…</p>
+<p class="status policy" id="renderer-policy">Renderer policy manifest: loading.</p>
+<div class="access" id="enter-links" hidden>
+<a class="action" href="barracks.html">Enter the training barracks</a>
+<a class="action" href="atlas.html">Explore the history observatory</a>
+<a class="action" href="outpost.html">Visit the archive outpost</a>
+<a class="action" href="index.html">Open personnel archive</a>
+</div>
+<div class="footer"><span>VISUALIZE WEBGPU · PINNED PROVIDER</span><span>RENDERER-GENERATED POLICY MANIFEST</span><span>ILLUSTRATIVE SYNTHETIC SCENES</span></div>
+<p class="notice">Provider boundary: Visualize owns browser frame validation and WebGPU manifestation; this page owns the host canvas, camera, cinematic timing, and scene meaning. Renderer policy is a generated manifest lookup, not a live Renderer runtime or the still-unpublished observer/frame/bucket batch handoff. No raWWar, Physics, historical, or hardware-GPU claim is made.</p>
+</main>
+</body>
+</html>
