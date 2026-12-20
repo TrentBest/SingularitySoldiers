@@ -49,8 +49,9 @@ def transform(position, scale):
         position[0], position[1], position[2], 1,
     ]
 
-def build_scene(scene_id, title, subtitle, caption, eye, target, actors, props):
+def build_scene(scene_id, title, subtitle, caption, gesture_id, eye, target, actors, props):
     commands = []
+    rigs = []
     next_entity = 100
     def box(position, scale, material, entity, part):
         commands.append({
@@ -66,6 +67,7 @@ def build_scene(scene_id, title, subtitle, caption, eye, target, actors, props):
         entity = next_entity
         next_entity += 1
         x, z = actor["position"]
+        rigs.append({"entityId": entity, "origin": [x, 0.0, z], "phaseOffset": len(rigs) * 0.17, "parts": {"pelvis": 1, "head": 2, "leftArm": 3, "rightArm": 4, "leftLeg": 5, "rightLeg": 6, "pack": 7}})
         palette = actor.get("palette", 2)
         box([x, 1.25, z], [0.52, 0.82, 0.34], palette, entity, 1)
         box([x, 1.92, z], [0.34, 0.36, 0.32], 4, entity, 2)
@@ -113,6 +115,7 @@ def build_scene(scene_id, title, subtitle, caption, eye, target, actors, props):
     }
     return {
         "id": scene_id, "title": title, "subtitle": subtitle, "caption": caption,
+        "gestureId": gesture_id, "rigs": rigs,
         "observer": {"position": eye, "target": target},
         "submission": submission,
         "illustrative": True,
@@ -132,6 +135,7 @@ def main():
         build_scene(
             "muster", "Before the order", "01 / MUSTER",
             "A team gathers, checks its equipment, and learns who is beside it.",
+            "soldier.march",
             [0, 3.8, 10.5], [0, 1.0, 0],
             [{"position":[-2.0,0]},{"position":[0,0]},{"position":[2.0,0]}],
             [
@@ -143,6 +147,7 @@ def main():
         build_scene(
             "watch", "The quiet watch", "02 / OBSERVATION",
             "A watch is a shared responsibility: observe, communicate, and hand over clearly.",
+            "soldier.controlled-halt",
             [0.5, 4.0, 11.0], [0, 1.0, 0],
             [{"position":[-1.25,0]},{"position":[1.35,-1.0],"palette":8}],
             [
@@ -154,6 +159,7 @@ def main():
         build_scene(
             "sustainment", "The work behind the line", "03 / SUSTAINMENT",
             "Readiness depends on supply, repair, care, and the people who keep a team moving.",
+            "soldier.tactical-advance",
             [-0.8, 4.2, 11.5], [0, 0.95, 0],
             [{"position":[-2.1,0]},{"position":[1.8,0],"palette":8}],
             [
@@ -166,6 +172,7 @@ def main():
         build_scene(
             "handover", "Nothing ends at handover", "04 / CONTINUITY",
             "The next person inherits the task, the context, and the record of what happened.",
+            "soldier.salute",
             [0.0, 3.6, 10.0], [0, 1.0, 0],
             [{"position":[-1.0,0]},{"position":[1.0,0],"palette":8}],
             [
