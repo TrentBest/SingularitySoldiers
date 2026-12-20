@@ -27,6 +27,34 @@ jobs:
     steps:
       - name: Check out selected revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Check out Gestures motion provider at reviewed revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Gestures
+          ref: ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1
+          path: _providers/gestures
+      - name: Set up .NET 10 for the source-backed gesture evaluator
+        uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d
+        with:
+          dotnet-version: 10.0.x
+      - name: Export production Gestures evaluator traces
+        env:
+          GESTURES_REVISION: ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1
+        run: |
+          dotnet run --project _providers/gestures/tools/motion-trace-exporter/motion-trace-exporter.csproj --configuration Release -- --output "$GITHUB_WORKSPACE/data/gesture-motion-trace.v1.json" --source-revision "$GESTURES_REVISION"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("data/gesture-motion-trace.v1.json")
+          document = json.loads(path.read_text(encoding="utf-8"))
+          assert document["schema"] == "gestures.motion-trace.v1"
+          assert document["source"]["revision"] == "ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1"
+          march = next(item for item in document["procedures"] if item["gestureId"] == "soldier.march")
+          assert march["sampleCount"] >= 2 and len(march["poses"]) == march["sampleCount"]
+          for track in ("left_foot", "right_foot", "left_hand", "right_hand"):
+              assert any(item["transformName"] == track for item in march["tracks"]), track
+          print("Verified source-backed soldier.march trace:", march["sampleCount"], "samples")
+          PY
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065e
         with:
