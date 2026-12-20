@@ -111,6 +111,22 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
+      - name: Validate every scene through the pinned Visualize browser decoder
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { readFile } from "node:fs/promises";
+          import { parseVisualizerBrowserSubmission } from "./_providers/visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-submission.mjs";
+          const document = JSON.parse(await readFile("data/soldier-cinematic.v1.json", "utf8"));
+          assert.equal(document.scenes.length, 4);
+          for (const scene of document.scenes) {
+            const frame = parseVisualizerBrowserSubmission(scene.submission);
+            assert.ok(Object.isFrozen(frame));
+            assert.ok(frame.commands.length >= 15);
+            assert.ok(frame.commands.every(command => command.instanceResourceId === null));
+            console.log(scene.id + ": " + frame.commands.length + " ordered Visualize v1 draw commands accepted.");
+          }
+          NODE
       - name: Check every visitor script syntax
         run: |
           for script in assets/archive.js assets/outpost.js assets/barracks.js assets/history.js assets/imperial-host.js assets/atlas.js assets/soldier-cinematic.js; do
