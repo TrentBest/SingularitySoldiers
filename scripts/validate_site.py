@@ -617,8 +617,8 @@ def main():
             brief = item.get("brief")
             if brief and not (ROOT / brief).is_file():
                 ERRORS.append(f"experience brief is missing: {item.get('id')} / {brief}")
-        if len(families) < 6 or len(experiences) < 10:
-            ERRORS.append("experience portfolio must retain six era families and at least ten proposals")
+        if len(families) < 6 or len(experiences) < 20:
+            ERRORS.append("experience portfolio must retain six era families and at least twenty proposals")
     except (OSError, json.JSONDecodeError) as error:
         ERRORS.append(f"experience portfolio or schema is missing/invalid JSON: {error}")
     if not portfolio_page.is_file() or not portfolio_script.is_file():

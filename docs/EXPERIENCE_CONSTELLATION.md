@@ -92,3 +92,10 @@ The development branch is the active source and the GitHub Pages preview should 
 ## Visitor entry
 
 The proposal portal is [Experience Constellation](../experiences.html). It labels every entry as a concept until implementation, review, and release evidence justify a stronger status.
+
+
+## Expanded proposal slate — 2026-12-20
+
+The catalog now contains 31 distinct proposals across six broad families. Additional ancient concepts cover river administration, Roman records, and frontier survey; medieval concepts cover port mediation, stewardship, and overland travel; industrial concepts cover dockyard coordination, telegraphy, and shift stewardship. Modern proposals include World War I archival/correspondence work, World War II maritime sustainment, Cold War civilian information, and support/evacuation planning. Near-future proposals explore resilient communications and accountable autonomy; far-future proposals explore shared orbital infrastructure and remote expedition sustainment.
+
+Titles are design prompts, not claims that a particular historical episode has been selected or verified. Historical entries remain source-gated; educational support entries require expert review and are not medical or operational instruction; speculative entries remain explicitly fictional. All entries remain concepts and are not the canonical Experiences manifest.

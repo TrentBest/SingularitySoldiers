@@ -198,3 +198,10 @@ Cross-repository coordination was added to [Gestures #30](https://github.com/Tre
 - The visitor portal `experiences.html` now renders from `data/experience-portfolio.v1.json` through `assets/experiences.js`. JSON Schema 2020-12 and site validation enforce unique proposal/family IDs, known era families, valid concept status, and local brief references.
 - The Pages staging builder now includes `experiences.html`; Archive Verification and Pages payload inspection include the portfolio data, schema, and renderer script.
 - Exact-head CI and Pages deployment evidence for this increment is pending. This does not establish browser/device acceptance or a canonical portable Experience runtime.
+
+
+## Experience Constellation expansion — 2026-12-20
+
+- Expanded the data-driven portfolio from 13 to 31 proposals across six families, adding ancient administration/survey, medieval harbor/stewardship/travel, industrial dockyard/telegraph/workplace, World War I/II support and archive, Cold War civilian information, modern support/evacuation, near-future network/autonomy, and far-future habitat/expedition concepts.
+- Historical proposals remain unselected and research-gated. Educational support proposals require expert review and are not medical or operational instruction. Fictional proposals remain explicitly labeled.
+- Distinct loops emphasize records, logistics, communication, stewardship, maintenance, care, mediation, and accountable autonomy—not a reskinned combat loop. All entries remain concepts and use local planning IDs only.

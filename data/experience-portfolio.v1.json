@@ -469,6 +469,569 @@
         "MyVR"
       ],
       "brief": "docs/EXPERIENCE_ORBITAL_RESCUE.md"
+    },
+    {
+      "id": "river-kingdom-dispatch",
+      "title": "River Kingdom Dispatch",
+      "family": "ancient",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "Ancient river-valley administration; polity, date, and sources unselected.",
+      "role": "Courier/coordinator",
+      "fantasy": "Connect communities through floods and competing needs.",
+      "loop": [
+        "receive",
+        "verify",
+        "map",
+        "route",
+        "confirm",
+        "reconcile"
+      ],
+      "decisions": [
+        "Which report needs corroboration?",
+        "Which route serves the most urgent need?"
+      ],
+      "replay": "Seasonal conditions, broken routes, conflicting accounts.",
+      "duration": "15–30 min",
+      "readiness": "research-proposal",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "legions-ledger",
+      "title": "The Legion's Ledger",
+      "family": "ancient",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "Roman military administration; unit, province, date, and documents require source selection.",
+      "role": "Clerk/stores coordinator",
+      "fantasy": "Make daily obligations legible through records and accountability.",
+      "loop": [
+        "receive returns",
+        "cross-check",
+        "resolve discrepancies",
+        "allocate stores",
+        "record"
+      ],
+      "decisions": [
+        "Which discrepancy matters most?",
+        "What can be inferred from incomplete records?"
+      ],
+      "replay": "Record fragments, resource states, administrative dilemmas.",
+      "duration": "15–25 min",
+      "readiness": "primary-source-review-required",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "frontier-survey",
+      "title": "Frontier Survey",
+      "family": "ancient",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "Ancient frontier landscape selected after archaeological and documentary review.",
+      "role": "Surveyor/route planner",
+      "fantasy": "Understand a frontier as a lived network of terrain and communities.",
+      "loop": [
+        "observe",
+        "compare",
+        "mark uncertainty",
+        "survey",
+        "propose routes"
+      ],
+      "decisions": [
+        "Which observation is reliable?",
+        "What remains unknown?"
+      ],
+      "replay": "Terrain, evidence quality, competing objectives.",
+      "duration": "20–35 min",
+      "readiness": "archaeological-review-required",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "harbor-of-oaths",
+      "title": "Harbor of Oaths",
+      "family": "medieval",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "Medieval port; region, century, and legal context unselected.",
+      "role": "Harbor clerk",
+      "fantasy": "Resolve competing claims while keeping a busy port functioning.",
+      "loop": [
+        "register",
+        "inspect",
+        "hear disputes",
+        "negotiate",
+        "assign berths"
+      ],
+      "decisions": [
+        "Which claim has evidence?",
+        "When is mediation preferable?"
+      ],
+      "replay": "Tides, disputes, weather, port capacity.",
+      "duration": "20–35 min",
+      "readiness": "setting-and-record-review-required",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "castle-steward",
+      "title": "The Castle Steward",
+      "family": "medieval",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "Medieval fortified household or garrison; place and date require research.",
+      "role": "Steward/maintenance lead",
+      "fantasy": "Balance stores, repairs, staff welfare, and community needs.",
+      "loop": [
+        "inspect stores",
+        "hear requests",
+        "schedule repairs",
+        "assign labor",
+        "review reserves"
+      ],
+      "decisions": [
+        "What should be repaired first?",
+        "How should reserves be protected?"
+      ],
+      "replay": "Weather, seasonal stores, labor, infrastructure wear.",
+      "duration": "20–40 min",
+      "readiness": "research-proposal",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "caravan-passage",
+      "title": "Caravan Passage",
+      "family": "medieval",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "Researched overland travel corridor; region and period unselected.",
+      "role": "Route steward/interpreter",
+      "fantasy": "Keep a mixed group moving through uncertainty.",
+      "loop": [
+        "prepare",
+        "assess",
+        "negotiate",
+        "provision",
+        "adapt"
+      ],
+      "decisions": [
+        "Which information is trustworthy?",
+        "When should the group reroute?"
+      ],
+      "replay": "Route conditions, language barriers, market changes.",
+      "duration": "25–40 min",
+      "readiness": "regional-source-review-required",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "iron-and-tide",
+      "title": "Iron & Tide",
+      "family": "industrial",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "Age of Sail or early industrial shipyard; vessel, port, and period require research.",
+      "role": "Dockyard planner",
+      "fantasy": "Coordinate people, materials, tides, and deadlines.",
+      "loop": [
+        "survey",
+        "sequence repairs",
+        "allocate",
+        "coordinate",
+        "inspect"
+      ],
+      "decisions": [
+        "Which dependency blocks work?",
+        "What can safely be deferred?"
+      ],
+      "replay": "Vessel condition, weather windows, supply constraints.",
+      "duration": "20–40 min",
+      "readiness": "shipyard-and-period-review-required",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "telegraph-office",
+      "title": "The Telegraph Office",
+      "family": "industrial",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "Telegraph network and period selected from documented practice.",
+      "role": "Telegraph operator/clerk",
+      "fantasy": "Move information accurately through a network where ambiguity matters.",
+      "loop": [
+        "receive",
+        "transcribe",
+        "verify",
+        "prioritize",
+        "relay",
+        "archive"
+      ],
+      "decisions": [
+        "Which transcription is uncertain?",
+        "What must be preserved?"
+      ],
+      "replay": "Signal quality, message load, relay failures.",
+      "duration": "10–20 min",
+      "readiness": "primary-source-review-required",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "foundry-nightshift",
+      "title": "Foundry Nightshift",
+      "family": "industrial",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "Industrial workplace selected after labor, safety, and technology research.",
+      "role": "Shift coordinator/apprentice",
+      "fantasy": "Keep a workplace functioning while noticing human costs of production pressure.",
+      "loop": [
+        "handover",
+        "inspect",
+        "coordinate",
+        "respond",
+        "record"
+      ],
+      "decisions": [
+        "What condition makes work unsafe?",
+        "How should pressure be challenged?"
+      ],
+      "replay": "Equipment, staffing, maintenance, deadlines.",
+      "duration": "15–30 min",
+      "readiness": "labor-history-and-safety-review-required",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "mud-and-memory",
+      "title": "Mud & Memory",
+      "family": "modern",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "World War I support and correspondence; theater, date, role, and sources unselected.",
+      "role": "Records assistant",
+      "fantasy": "Trace how records connect distant service systems to home.",
+      "loop": [
+        "sort",
+        "verify",
+        "route correspondence",
+        "track gaps",
+        "preserve"
+      ],
+      "decisions": [
+        "What can be confirmed?",
+        "Which record stays unresolved?"
+      ],
+      "replay": "Incomplete archives, disrupted routes, changing records.",
+      "duration": "20–35 min",
+      "readiness": "archive-and-context-review-required",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "convoy-home",
+      "title": "Convoy Home",
+      "family": "modern",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "World War II maritime logistics; route, theater, and claims require research.",
+      "role": "Convoy support coordinator",
+      "fantasy": "Sustain an interdependent journey through planning, maintenance, and care.",
+      "loop": [
+        "review manifests",
+        "check readiness",
+        "coordinate",
+        "track",
+        "resolve shortages"
+      ],
+      "decisions": [
+        "Which dependency threatens schedule?",
+        "How allocate scarce support?"
+      ],
+      "replay": "Weather, maintenance, delayed cargo, communication gaps.",
+      "duration": "25–45 min",
+      "readiness": "historical-and-maritime-review-required",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "quiet-frontier",
+      "title": "The Quiet Frontier",
+      "family": "modern",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "Cold War civilian-support and communications context; country, period, and records require selection.",
+      "role": "Civil information officer",
+      "fantasy": "Help a community interpret uncertainty and maintain trust.",
+      "loop": [
+        "receive bulletins",
+        "check provenance",
+        "compare",
+        "coordinate",
+        "log uncertainty"
+      ],
+      "decisions": [
+        "What is verified versus rumored?",
+        "How communicate uncertainty?"
+      ],
+      "replay": "Conflicting bulletins, infrastructure interruptions, public needs.",
+      "duration": "20–35 min",
+      "readiness": "historical-and-civilian-context-review-required",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "aid-station",
+      "title": "Aid Station",
+      "family": "modern",
+      "classification": "educational-concept",
+      "status": "concept",
+      "setting": "Fictionalized support-training vignette requiring expert review; not medical instruction.",
+      "role": "Support team coordinator",
+      "fantasy": "Practice calm coordination and handoffs without diagnosis or treatment.",
+      "loop": [
+        "listen",
+        "identify needs",
+        "request qualified help",
+        "coordinate",
+        "handoff",
+        "debrief"
+      ],
+      "decisions": [
+        "What is within this role?",
+        "When request qualified help?"
+      ],
+      "replay": "Communication needs, resource availability, handoff quality.",
+      "duration": "10–20 min",
+      "readiness": "expert-review-required-not-medical-training",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp"
+      ],
+      "brief": null
+    },
+    {
+      "id": "evacuation-corridor",
+      "title": "Evacuation Corridor",
+      "family": "modern",
+      "classification": "educational-concept",
+      "status": "concept",
+      "setting": "Fictional civil-support planning exercise; routes and procedures require expert review.",
+      "role": "Community logistics coordinator",
+      "fantasy": "Help people reach support while balancing access and family unity.",
+      "loop": [
+        "map needs",
+        "verify capacity",
+        "coordinate transport",
+        "share updates",
+        "resolve barriers"
+      ],
+      "decisions": [
+        "Who is left out?",
+        "Which information needs confirmation?"
+      ],
+      "replay": "Route availability, transport capacity, communication needs.",
+      "duration": "20–35 min",
+      "readiness": "expert-and-accessibility-review-required",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "last-mile-mesh",
+      "title": "Last-Mile Mesh",
+      "family": "near-future",
+      "classification": "fictional",
+      "status": "concept",
+      "setting": "Fictional near-future disaster-response communications mesh.",
+      "role": "Network steward",
+      "fantasy": "Restore trusted communication when infrastructure is fragmented.",
+      "loop": [
+        "discover nodes",
+        "assess trust",
+        "route",
+        "negotiate bandwidth",
+        "repair",
+        "audit"
+      ],
+      "decisions": [
+        "Which node deserves trust?",
+        "When override automation?"
+      ],
+      "replay": "Node failures, degraded power, conflicting reports.",
+      "duration": "20–35 min",
+      "readiness": "fictional-concept",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "autonomous-wing",
+      "title": "Autonomous Wing",
+      "family": "near-future",
+      "classification": "fictional",
+      "status": "concept",
+      "setting": "Fictional human-machine support team; no real-world doctrine implied.",
+      "role": "Human supervisor",
+      "fantasy": "Coordinate autonomous teammates while keeping decisions accountable.",
+      "loop": [
+        "assign tasks",
+        "observe confidence",
+        "request evidence",
+        "intervene",
+        "reconcile"
+      ],
+      "decisions": [
+        "What autonomy is appropriate?",
+        "Which uncertainty needs human review?"
+      ],
+      "replay": "Agent reliability, communication gaps, safety objectives.",
+      "duration": "20–35 min",
+      "readiness": "fictional-concept",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "ring-station-accord",
+      "title": "Ring Station Accord",
+      "family": "far-future",
+      "classification": "science-fiction",
+      "status": "concept",
+      "setting": "Fictional orbital habitat with multiple communities and shared life support.",
+      "role": "Habitat mediator",
+      "fantasy": "Keep a fragile shared home functioning through negotiation and maintenance.",
+      "loop": [
+        "inspect",
+        "hear needs",
+        "negotiate",
+        "schedule maintenance",
+        "verify",
+        "publish"
+      ],
+      "decisions": [
+        "Which needs are shared?",
+        "How allocate scarce capacity?"
+      ],
+      "replay": "Habitat sectors, maintenance windows, community priorities.",
+      "duration": "25–45 min",
+      "readiness": "fictional-concept",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "ice-moon-lifeline",
+      "title": "Ice Moon Lifeline",
+      "family": "far-future",
+      "classification": "science-fiction",
+      "status": "concept",
+      "setting": "Fictional remote research settlement beneath an icy moon's surface.",
+      "role": "Expedition support specialist",
+      "fantasy": "Sustain a remote community where every repair and handover matters.",
+      "loop": [
+        "monitor",
+        "investigate",
+        "maintain",
+        "care",
+        "manage reserves",
+        "handover"
+      ],
+      "decisions": [
+        "What anomaly warrants investigation?",
+        "How should crew welfare reshape mission?"
+      ],
+      "replay": "Environmental changes, equipment degradation, research findings.",
+      "duration": "25–45 min",
+      "readiness": "fictional-concept",
+      "accessibility": "Accessible task-list and spatial route, keyboard/touch, readable text equivalents, pause and reduced-motion support.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
     }
   ]
 }

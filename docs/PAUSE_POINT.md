@@ -137,3 +137,11 @@ A successful build or artifact upload is not a deployment. Verify provider deplo
 - Local proposal IDs are planning keys only; they are not canonical Experiences identities, bundle handles, versions, or digests.
 - The portal is included in the Pages staging builder and deployment artifact checks. Verify exact-head CI and the push-triggered deployment for the latest source before claiming publication.
 - All entries remain concepts. No historical context is approved by catalog inclusion; no fictional setting is presented as real history.
+
+
+## Portfolio expansion checkpoint — 2026-12-20
+
+- Expanded proposal catalog to 31 concepts across six era families, with non-combat historical service, logistics, communications, stewardship, civilian support, and speculative habitat loops.
+- Historical contexts remain unselected and source-gated; support-training concepts remain expert-review-gated; fictional futures are labeled. No proposal is a playable release or canonical Experiences manifest entry.
+- Exact-head Archive Verification, Sith Policy, and push-triggered Pages deployment must pass before calling this revision published.
+- NuGet remains frozen; no branch administration or `master` mutation.
