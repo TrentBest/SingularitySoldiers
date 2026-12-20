@@ -97,7 +97,7 @@ function applyGestureMotion(scene, submission, elapsedMs) {
       rightArm:rightHand?midpoint(shoulder("right"),rightHand):null,
       leftLeg:leftFoot?midpoint([pelvis[0]-.15,pelvis[1]-.05,pelvis[2]],leftFoot):null,
       rightLeg:rightFoot?midpoint([pelvis[0]+.15,pelvis[1]-.05,pelvis[2]],rightFoot):null,
-      pack:[pelvis[0],pelvis[1]+.15,pelvis[2]-.27]
+      pack:[pelvis[0],pelvis[1]+.45,pelvis[2]-.27]
     };
     for(const command of submission.commands) {
       if(command.entityId!==rig.entityId)continue;
@@ -183,13 +183,14 @@ async function initialize() {
     gestureScale=sceneDocument.gestureRigMap?.scale??0.9;
     if(gestureResponse.ok){
       const trace=await gestureResponse.json();
-      if(trace.schema==="gestures.motion-trace.v1"&&trace.source?.revision==="ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1"){
+      if(trace.schema==="gestures.motion-trace.v1"&&trace.source?.revision==="ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1"&&trace.coordinateSpace?.frameId==="gesture.local"&&trace.coordinateSpace?.physicalStatus==="requested-motion-only"){
         gestureTrace=trace;
         if(sceneDocument.scenes.some(scene=>!gestureTrace.procedures.some(item=>item.gestureId===scene.gestureId)))throw new Error("A scene references a missing Gestures procedure.");
       }
     }
     if(sceneDocument.schema!=="singularity-soldiers.cinematic-scenes.v1"||sceneDocument.evidenceClass!=="ILLUSTRATIVE_SYNTHETIC_SCENES_NOT_LIVE_RAWWAR_OR_HISTORICAL_RECONSTRUCTION") throw new Error("Unsupported or unlabelled scene manifest.");
     if(sceneDocument.visualizerProvider?.revision!==VISUALIZE_REVISION||sceneDocument.coordinateSpace?.unit!=="metre") throw new Error("Scene/provider revision or coordinate-unit provenance mismatch.");
+    if(sceneDocument.gesturesProvider?.revision!=="ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1"||!Number.isFinite(gestureScale)||gestureScale<=0) throw new Error("Gestures source pin or consumer rig-map scale is invalid.");
     if(!/^[0-9a-f]{40}$/.test(sceneDocument.source?.revision||"")) throw new Error("Scene source revision is not a full commit SHA.");
     if(policy.generatedBy!=="TheSingularityWorkshop.Renderer.ObserverRepresentationPolicy+RendererComputationMachine"||policy.selectionMatrix.length!==45) throw new Error("Renderer policy manifest failed validation.");
     scenes=sceneDocument.scenes;
