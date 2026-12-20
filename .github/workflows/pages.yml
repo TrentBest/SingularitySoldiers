@@ -116,6 +116,12 @@ jobs:
               procedure = procedures[scene["gestureId"]]
               assert len(procedure["poses"]) == procedure["sampleCount"] and procedure["sampleCount"] >= 2
               assert all(rig["parts"]["pelvis"] == 1 for rig in scene["rigs"])
+              transforms = procedure["poses"][0]["transforms"]
+              assert {"root", "pelvis", "left_hand", "right_hand"} <= set(transforms)
+              if scene["gestureId"] != "soldier.salute":
+                  assert {"left_foot", "right_foot"} <= set(transforms)
+              if scene["gestureId"] == "soldier.salute":
+                  assert "head" in transforms
           assert policy["generatedBy"] == "TheSingularityWorkshop.Renderer.ObserverRepresentationPolicy+RendererComputationMachine"
           assert len(policy["selectionMatrix"]) == 45
           print("Validated four Visualize scene frames, four Gestures procedures, consumer rig mappings, and Renderer policy.")
