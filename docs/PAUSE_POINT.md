@@ -154,3 +154,11 @@ A successful build or artifact upload is not a deployment. Verify provider deplo
 - Continue the portable Experience handoff through Experiences #84 and SingularitySoldiers #5. Experiences #74 (immutable identity/canonical bytes) and #55 (verified Repository closure/FSM_COS binding) remain upstream gates. Reuse the existing canonical schema and host work; do not add a parallel manifest or invent identity/digests.
 - Candidate selection: Orbital Rescue is explicitly fictional; The Next Shift remains source-gated. No historical episode is promoted to playable until its evidence and narrative gates pass.
 - NuGet remains frozen; no `master` mutation, branch administration, or package publication. The known `development` + `main` branch discrepancy remains unchanged.
+
+
+## Quiet Deck prototype continuation — 2026-12-20
+
+- New fictional six-stage coordination prototype: `orbital-rescue.html` (The Quiet Deck), linked from `experiences.html`. Synthetic scenario only; not spacecraft guidance, live telemetry, or a canonical Experiences artifact.
+- Corrected the Pages staging omission by adding the prototype to `scripts/build_site.py` and both Archive Verification and Pages artifact required-file lists. Commits: `6df61cac7498a1a291087e9f5c70ecafdc680f5a`, `ee027efde0c6526461a204c38a34d9a60ec3c0fb`, `dc1fa131946c014fe484f7b497fe2aa636f8c639`.
+- Exact-head workflows are still in progress; confirm the final Pages deploy job before claiming this prototype is live.
+- NuGet remains frozen. No `master` mutation or branch administration.
