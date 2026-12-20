@@ -18,6 +18,7 @@ PUBLIC_PAGES = (
     "history.html",
     "atlas.html",
     "experiences.html",
+    "orbital-rescue.html",
     "imperial-host.html",
 )
 
