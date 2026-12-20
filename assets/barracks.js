@@ -21,6 +21,8 @@
         if(!procedure.poses.every(pose=>pose.transforms&&pose.transforms[name]&&Array.isArray(pose.transforms[name].position)))throw new Error("Missing evaluated track: "+name);
       }
       marchTrace=procedure;traceDuration=procedure.durationSeconds;
+      marchTrace.footBaseline={left:Math.min(...procedure.poses.map(pose=>pose.transforms.left_foot.position[1])),right:Math.min(...procedure.poses.map(pose=>pose.transforms.right_foot.position[1]))};
+      if(active)startTracePlayback();
       if(traceStatus)traceStatus.textContent="GESTURES EVALUATOR TRACE LOADED · "+procedure.sampleCount+" SAMPLES · "+document.source.revision.slice(0,12);
       squad?.setAttribute("data-motion-source","gestures-evaluator");
     }).catch(error=>{
@@ -40,7 +42,7 @@
     const rightHandY=lerp(a.right_hand.position[1],b.right_hand.position[1]);
     marchers.forEach((actor,index)=>{
       const phase=(index%4)*0.035;
-      const lift=(index%2===0?leftY:rightY);
+      const lift=index%2===0?leftY-marchTrace.footBaseline.left:rightY-marchTrace.footBaseline.right;
       actor.style.transform="translateY("+(-lift*34)+"px)";
       actor.style.setProperty("--gesture-arm-balance",String(leftHandY-rightHandY+phase));
       actor.dataset.poseSample=String(first);
