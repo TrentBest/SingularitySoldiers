@@ -96,14 +96,28 @@ jobs:
           from pathlib import Path
           scenes = json.loads(Path("data/soldier-cinematic.v1.json").read_text(encoding="utf-8"))
           policy = json.loads(Path("data/renderer-policy.v1.json").read_text(encoding="utf-8"))
+          gestures = json.loads(Path("data/gesture-motion-trace.v1.json").read_text(encoding="utf-8"))
           assert scenes["schema"] == "singularity-soldiers.cinematic-scenes.v1"
           assert scenes["visualizerProvider"]["revision"] == "8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e"
+          assert scenes["gesturesProvider"]["revision"] == "ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1"
+          assert scenes["gestureRigMap"]["sourceFrame"] == "gesture.local"
+          assert scenes["gestureRigMap"]["targetFrame"] == scenes["coordinateSpace"]["id"]
           assert len(scenes["scenes"]) == 4
           assert all(scene["submission"]["schema"] == "visualize.browser-submission.v1" for scene in scenes["scenes"])
           assert sum(len(scene["submission"]["commands"]) for scene in scenes["scenes"]) >= 60
+          procedures = {item["gestureId"]: item for item in gestures["procedures"]}
+          assert gestures["schema"] == "gestures.motion-trace.v1"
+          assert gestures["source"]["revision"] == "ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1"
+          assert gestures["coordinateSpace"]["frameId"] == "gesture.local"
+          assert gestures["coordinateSpace"]["physicalStatus"] == "requested-motion-only"
+          assert {scene["gestureId"] for scene in scenes["scenes"]} == {"soldier.march", "soldier.controlled-halt", "soldier.tactical-advance", "soldier.salute"}
+          for scene in scenes["scenes"]:
+              procedure = procedures[scene["gestureId"]]
+              assert len(procedure["poses"]) == procedure["sampleCount"] and procedure["sampleCount"] >= 2
+              assert all(rig["parts"]["pelvis"] == 1 for rig in scene["rigs"])
           assert policy["generatedBy"] == "TheSingularityWorkshop.Renderer.ObserverRepresentationPolicy+RendererComputationMachine"
           assert len(policy["selectionMatrix"]) == 45
-          print("Validated four synthetic scene snapshots against the pinned Visualize v1 provider and Renderer policy manifest.")
+          print("Validated four Visualize scene frames, four Gestures procedures, consumer rig mappings, and Renderer policy.")
           PY
       - name: Validate before packaging
         run: python scripts/validate_site.py
