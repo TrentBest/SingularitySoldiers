@@ -1,4 +1,5 @@
 const VISUALIZE_REVISION = "8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e";
+const SUBMISSION_SCHEMA = "visualize.browser-submission.v1";
 const PROVIDER_ROOT = "https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/" + VISUALIZE_REVISION + "/samples/ArrayFirstWorkload/WebGpuRunner/";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canvas = document.querySelector("#cinematic-view");
@@ -131,6 +132,7 @@ async function initialize() {
     if(policy.generatedBy!=="TheSingularityWorkshop.Renderer.ObserverRepresentationPolicy+RendererComputationMachine"||policy.selectionMatrix.length!==45) throw new Error("Renderer policy manifest failed validation.");
     scenes=sceneDocument.scenes;
     if(!Array.isArray(scenes)||scenes.length<3) throw new Error("At least three scene snapshots are required.");
+    if(scenes.some(scene=>scene.submission?.schema!==SUBMISSION_SCHEMA)) throw new Error("A scene does not use the pinned Visualize browser submission schema.");
     if(!navigator.gpu) throw new Error("WebGPU is unavailable in this browser. Use the accessible archive links below.");
     const adapter=await navigator.gpu.requestAdapter();
     if(!adapter) throw new Error("No compatible WebGPU adapter was returned.");
