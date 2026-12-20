@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Introduce SingularitySoldiers as a soldier-domain consumer/integration archive, then let visitors explore historically grounded soldier eras and a first-person Yuan campaign reconstruction. This destination demonstrates the consumer's own presentation and teaching responsibilities; it does not claim live raWWar, SURPS, StoryBuilder, Renderer, Visualize, GUI, Physics, Gestures, or CreatorNetwork integrations.
+Introduce SingularitySoldiers as a soldier-domain consumer/integration archive, then let visitors explore historically grounded soldier eras and a first-person Yuan campaign reconstruction. This destination demonstrates the consumer's own presentation and teaching responsibilities. Its root Arrival is a bounded Visualize WebGPU consumer using a Renderer-generated policy artifact; it does not claim live raWWar, SURPS, StoryBuilder-authored canon, the Renderer observer/frame/bucket batch handoff, GUI, Physics, Gestures rig execution, or CreatorNetwork integration.
 
 ## Provider-backed 3D soldier arrival — development vertical slice
 
