@@ -189,7 +189,7 @@ def main():
         "coordinateSpace": {"id":"singularity-soldiers.cinematic.metre-right-handed-y-up","unit":"metre","handedness":"right-handed","upAxis":"Y"},
         "visualizerProvider": {"repository":"TrentBest/TheSingularityWorkshop.Visualize","revision":PROVIDER_REVISION,"schema":"visualize.browser-submission.v1","backend":"browser-webgpu-backend.mjs"},
         "gesturesProvider": {"repository":"TrentBest/TheSingularityWorkshop.Gestures","revision":"ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1","traceSchema":"gestures.motion-trace.v1"},
-        "gestureRigMap": {"sourceFrame":"gesture.local","targetFrame":"singularity-soldiers.cinematic.metre-right-handed-y-up","axisMapping":{"x":"right","y":"up","z":"forward"},"scale":0.9,"mappingStatus":"illustrative-consumer-pose-mapping; no root world integration, collision, or physical contact"},
+        "gestureRigMap": {"sourceFrame":"gesture.local","targetFrame":"singularity-soldiers.cinematic.metre-right-handed-y-up","axisMapping":{"x":"right","y":"up","z":"forward"},"scale":0.9,"mappingStatus":"position-only illustrative box-rig mapping; rotation and scale channels are not applied; no root world integration, collision, or physical contact"},
         "rendererPolicy": {"repository":"TrentBest/TheSingularityWorkshop.Renderer","artifactRepository":"TrentBest/TheSingularityWorkshop.Visualize","artifactRevision":PROVIDER_REVISION,"artifactPath":"samples/SoldierField/WebGpuRunner/renderer-policy.json","generatedBy":policy["generatedBy"],"schemaVersion":policy["schemaVersion"]},
         "evidenceClass": "ILLUSTRATIVE_SYNTHETIC_SCENES_NOT_LIVE_RAWWAR_OR_HISTORICAL_RECONSTRUCTION",
         "scenes": scenes,
