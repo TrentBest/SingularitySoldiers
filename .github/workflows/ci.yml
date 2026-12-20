@@ -41,13 +41,14 @@ jobs:
           node --check assets/history.js
           node --check assets/imperial-host.js
           node --check assets/atlas.js
+          node --check assets/experiences.js
       - name: Build and inspect Pages artifact without deploying
         run: |
           python scripts/build_site.py
           python - <<'PY'
           from pathlib import Path
           site = Path("site")
-          required = ("index.html", "outpost.html", "barracks.html", "field-manual.html", "sourcebooks.html", "integration.html", "consumer-guide.html", "history.html", "atlas.html", "imperial-host.html", "assets/site.css", "assets/outpost.css", "assets/barracks.css", "assets/archive.js", "assets/outpost.js", "assets/barracks.js", "assets/history.css", "assets/history.js", "assets/atlas.css", "assets/atlas.js", "assets/imperial-host.css", "assets/imperial-host.js", "data/historical-reconstruction-catalog.v1.json", "data/episodes/the-next-shift-roman.v1.json", "contracts/historical-reconstruction-profile.v1.schema.json", "contracts/historical-episode.v1.schema.json", ".nojekyll")
+          required = ("index.html", "outpost.html", "barracks.html", "field-manual.html", "sourcebooks.html", "integration.html", "consumer-guide.html", "history.html", "atlas.html", "experiences.html", "imperial-host.html", "assets/site.css", "assets/outpost.css", "assets/barracks.css", "assets/archive.js", "assets/outpost.js", "assets/barracks.js", "assets/history.css", "assets/history.js", "assets/atlas.css", "assets/atlas.js", "assets/experiences.js", "assets/imperial-host.css", "assets/imperial-host.js", "data/historical-reconstruction-catalog.v1.json", "data/episodes/the-next-shift-roman.v1.json", "contracts/historical-reconstruction-profile.v1.schema.json", "contracts/historical-episode.v1.schema.json", "data/experience-portfolio.v1.json", "contracts/experience-portfolio.v1.schema.json", ".nojekyll")
           missing = [name for name in required if not (site / name).is_file()]
           if missing:
               raise SystemExit("Pages artifact is incomplete: " + ", ".join(missing))

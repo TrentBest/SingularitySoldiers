@@ -17,6 +17,7 @@ PUBLIC_PAGES = (
     "consumer-guide.html",
     "history.html",
     "atlas.html",
+    "experiences.html",
     "imperial-host.html",
 )
 

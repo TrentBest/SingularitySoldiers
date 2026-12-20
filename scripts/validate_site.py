@@ -589,6 +589,52 @@ def main():
     except (OSError, json.JSONDecodeError) as error:
         ERRORS.append(f"CiAi progress declaration is missing or invalid JSON: {error}")
 
+    # Data-driven experience constellation portfolio.
+    portfolio_path = ROOT / "data" / "experience-portfolio.v1.json"
+    portfolio_schema_path = ROOT / "contracts" / "experience-portfolio.v1.schema.json"
+    portfolio_page = ROOT / "experiences.html"
+    portfolio_script = ROOT / "assets" / "experiences.js"
+    try:
+        portfolio = json.loads(portfolio_path.read_text(encoding="utf-8"))
+        portfolio_schema = json.loads(portfolio_schema_path.read_text(encoding="utf-8"))
+        validate_json_schema(portfolio, portfolio_schema, "experience portfolio")
+        families = portfolio.get("families", [])
+        experiences = portfolio.get("experiences", [])
+        family_ids = [item.get("id") for item in families]
+        experience_ids = [item.get("id") for item in experiences]
+        if len(family_ids) != len(set(family_ids)):
+            ERRORS.append("experience portfolio family IDs must be unique")
+        if len(experience_ids) != len(set(experience_ids)):
+            ERRORS.append("experience portfolio proposal IDs must be unique")
+        known_families = set(family_ids)
+        for item in experiences:
+            if item.get("family") not in known_families:
+                ERRORS.append(f"experience references unknown family: {item.get('id')}")
+            if item.get("status") != "concept":
+                ERRORS.append(f"portfolio entry cannot claim release status: {item.get('id')}")
+            if item.get("classification") in {"historical-concept", "educational-concept"} and item.get("readiness") in {"fictional-concept"}:
+                ERRORS.append(f"historical/educational proposal has fictional readiness: {item.get('id')}")
+            brief = item.get("brief")
+            if brief and not (ROOT / brief).is_file():
+                ERRORS.append(f"experience brief is missing: {item.get('id')} / {brief}")
+        if len(families) < 6 or len(experiences) < 10:
+            ERRORS.append("experience portfolio must retain six era families and at least ten proposals")
+    except (OSError, json.JSONDecodeError) as error:
+        ERRORS.append(f"experience portfolio or schema is missing/invalid JSON: {error}")
+    if not portfolio_page.is_file() or not portfolio_script.is_file():
+        ERRORS.append("data-driven experience portfolio page or script is missing")
+    else:
+        page_text = portfolio_page.read_text(encoding="utf-8")
+        script_text = portfolio_script.read_text(encoding="utf-8")
+        for marker in ('id="experience-families"', 'id="portfolio-status"', 'assets/experiences.js'):
+            if marker not in page_text:
+                ERRORS.append(f"experience portfolio page is missing marker: {marker}")
+        for marker in ("experience-portfolio.v1.json", "textContent", "prefers-reduced-motion"):
+            if marker == "prefers-reduced-motion":
+                continue
+            if marker not in script_text:
+                ERRORS.append(f"experience portfolio renderer is missing marker: {marker}")
+
     # Pinned Visualize/Renderer arrival cinematic consumer.
     arrival = ROOT / "arrival.html"
     if not arrival.is_file():

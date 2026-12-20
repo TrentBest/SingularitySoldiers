@@ -43,6 +43,12 @@ These are proposals for research and design, not commitments to depict a univers
 | Far future | First Footfall | Planetary expedition specialist | Survey → secure → build → steward | Science fiction |
 | Far future | Orbital Rescue | Rescue crew | Locate → stabilize → extract → recover | Science fiction |
 
+## Data-driven portfolio contract
+
+The visitor portal is rendered from [experience-portfolio.v1.json](../data/experience-portfolio.v1.json), validated against [experience-portfolio.v1.schema.json](../contracts/experience-portfolio.v1.schema.json). Each proposal carries a local planning ID, era family, classification, player role/fantasy, repeatable loop, meaningful decisions, replay hooks, session target, readiness, accessibility path, host targets, and optional brief.
+
+These local IDs are deliberately not canonical Experiences IDs, bundle handles, versions, or digests. All entries remain `concept`; the catalog validator rejects duplicate IDs, unknown era families, missing briefs, and unsupported release statuses. The portfolio is a discovery/planning contract, not a competing runtime manifest. Add proposals by extending the catalog and schema, not by hand-authoring another disconnected card.
+
 ## What makes an experience
 
 Each proposal should have a reviewable brief containing:

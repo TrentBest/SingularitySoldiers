@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trentbest.github.io/SingularitySoldiers/contracts/experience-portfolio.v1.schema.json",
+  "title": "SingularitySoldiers Experience Portfolio",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "status", "title", "principles", "families", "experiences"],
+  "properties": {
+    "schema": {"const": "singularity-soldiers.experience-portfolio.v1"},
+    "status": {"const": "proposal-catalog-not-canonical-experiences-manifest"},
+    "title": {"type": "string", "minLength": 1},
+    "principles": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "families": {"type": "array", "minItems": 6, "items": {"$ref": "#/$defs/family"}},
+    "experiences": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/experience"}}
+  },
+  "$defs": {
+    "family": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "description"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "title": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1}
+      }
+    },
+    "experience": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "family", "classification", "status", "setting", "role", "fantasy", "loop", "decisions", "replay", "duration", "readiness", "accessibility", "hosts", "brief"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "title": {"type": "string", "minLength": 1},
+        "family": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "classification": {"enum": ["historical-concept", "educational-concept", "fictional", "science-fiction"]},
+        "status": {"const": "concept"},
+        "setting": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1},
+        "fantasy": {"type": "string", "minLength": 1},
+        "loop": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 1}},
+        "decisions": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+        "replay": {"type": "string", "minLength": 1},
+        "duration": {"type": "string", "minLength": 1},
+        "readiness": {"type": "string", "minLength": 1},
+        "accessibility": {"type": "string", "minLength": 1},
+        "hosts": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["WebApp", "AnyApp", "MyVR"]}},
+        "brief": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

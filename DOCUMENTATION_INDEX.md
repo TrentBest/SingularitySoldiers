@@ -4,8 +4,9 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 
 ## Start with the experience
 
-- [Experience Constellation](experiences.html) — proposed player experiences from ancient history through speculative futures and science fiction; concepts are clearly distinguished from playable releases.
+- [Experience Constellation](experiences.html) — data-driven portfolio of 13 distinct proposed experiences across six era families, with player roles, decision loops, replay hooks, readiness, and accessibility paths; all remain concepts.
 - [Experience Constellation design](docs/EXPERIENCE_CONSTELLATION.md) — portfolio principles, candidate player loops, evidence boundaries, and shared Workshop ownership.
+- [Portfolio data contract](contracts/experience-portfolio.v1.schema.json) and [proposal catalog](data/experience-portfolio.v1.json) — local planning catalog only; not canonical portable Experience manifests.
 
 - [Workshop Stack Review](docs/WORKSHOP_STACK_REVIEW.md) — source-checked ownership map and required provider/host integration gates for the next immersive experience.
 - [The Next Shift](docs/EXPERIENCE_THE_NEXT_SHIFT.md) — playable historical immersion concept; implementation is explicitly gated on the stack review.
