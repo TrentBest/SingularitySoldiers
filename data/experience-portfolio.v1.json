@@ -2,28 +2,473 @@
   "schema": "singularity-soldiers.experience-portfolio.v1",
   "status": "proposal-catalog-not-canonical-experiences-manifest",
   "title": "SingularitySoldiers Experience Constellation",
-  "principles": ["distinct-player-loops", "people-before-spectacle", "historical-evidence", "fiction-explicitly-labeled", "shared-workshop-contracts", "accessible-by-design"],
+  "principles": [
+    "distinct-player-loops",
+    "people-before-spectacle",
+    "historical-evidence",
+    "fiction-explicitly-labeled",
+    "shared-workshop-contracts",
+    "accessible-by-design"
+  ],
   "families": [
-    {"id":"ancient","title":"Ancient worlds","description":"Source-bounded service, engineering, supply, and institutions."},
-    {"id":"medieval","title":"Medieval and early-modern worlds","description":"Garrisons, fortifications, maritime service, and changing institutions."},
-    {"id":"industrial","title":"Sail and industrial transformation","description":"Shipboard life, navigation, maintenance, communications, and production."},
-    {"id":"modern","title":"Modern service","description":"Training, support, recovery, communications, and teamwork."},
-    {"id":"near-future","title":"Near futures","description":"Human-machine teams and contested infrastructure in declared fiction."},
-    {"id":"far-future","title":"Far-future science fiction","description":"Expeditionary, orbital, and deep-space service in declared fiction."}
+    {
+      "id": "ancient",
+      "title": "Ancient worlds",
+      "description": "Source-bounded service, engineering, supply, and institutions."
+    },
+    {
+      "id": "medieval",
+      "title": "Medieval and early-modern worlds",
+      "description": "Garrisons, fortifications, maritime service, and changing institutions."
+    },
+    {
+      "id": "industrial",
+      "title": "Sail and industrial transformation",
+      "description": "Shipboard life, navigation, maintenance, communications, and production."
+    },
+    {
+      "id": "modern",
+      "title": "Modern service",
+      "description": "Training, support, recovery, communications, and teamwork."
+    },
+    {
+      "id": "near-future",
+      "title": "Near futures",
+      "description": "Human-machine teams and contested infrastructure in declared fiction."
+    },
+    {
+      "id": "far-future",
+      "title": "Far-future science fiction",
+      "description": "Expeditionary, orbital, and deep-space service in declared fiction."
+    }
   ],
   "experiences": [
-    {"id":"next-shift","title":"The Next Shift","family":"ancient","classification":"historical-concept","status":"concept","setting":"A Roman service context to be selected only after source review.","role":"A person assigned to a bounded service task; exact identity and status remain unestablished.","fantasy":"Make sense of an unfamiliar duty station and get the work safely handed over.","loop":["orient","inspect","prepare","respond","report","handover"],"decisions":["Which evidence should guide the next task?","What needs attention before work continues?","When should uncertainty be escalated?"],"replay":"Different reviewed duties and decision consequences after a context is selected.","duration":"15–25 minutes (design target)","readiness":"historical-context-unselected","accessibility":"Direct task list, keyboard/touch interaction, pause/exit, captions and text equivalents.","hosts":["WebApp","AnyApp","MyVR"],"brief":"docs/EXPERIENCE_THE_NEXT_SHIFT.md"},
-    {"id":"walls-roads-water","title":"Walls, Roads & Water","family":"ancient","classification":"historical-concept","status":"concept","setting":"An evidence-selected ancient infrastructure network; place and period unselected.","role":"Engineer or supply specialist.","fantasy":"Keep a settlement and its surrounding service network functioning.","loop":["inspect","map constraints","plan work","allocate supplies","maintain","coordinate"],"decisions":["Repair now or preserve scarce material?","Which community need is most urgent?","How should a disruption change the plan?"],"replay":"Different infrastructure conditions, resource constraints, and stakeholder priorities.","duration":"20–40 minutes (design target)","readiness":"research-proposal","accessibility":"Map plus ordered task view; keyboard/touch and non-spatial route.","hosts":["WebApp","AnyApp","MyVR"],"brief":null},
-    {"id":"long-watch","title":"The Long Watch","family":"medieval","classification":"historical-concept","status":"concept","setting":"A bounded watchstanding context to be selected and source-reviewed.","role":"Watch member / signaler.","fantasy":"Notice what matters before the rest of the crew needs to know.","loop":["scan","interpret","cross-check","signal","coordinate","record"],"decisions":["Is an observation reliable?","Who needs the information?","When is it safer to wait for confirmation?"],"replay":"Changing visibility, conflicting reports, and communication constraints.","duration":"10–20 minutes (design target)","readiness":"setting-unselected","accessibility":"Text-first observation board, adjustable visual intensity, audio-independent signals.","hosts":["WebApp","AnyApp","MyVR"],"brief":null},
-    {"id":"siegeworks","title":"Siegeworks","family":"medieval","classification":"historical-concept","status":"concept","setting":"A historically bounded fortified place, not yet selected.","role":"Engineer or quartermaster.","fantasy":"Keep people, structures, and supplies functioning under sustained pressure.","loop":["assess","prioritize","allocate","repair","negotiate","adapt"],"decisions":["Which repair prevents the most cascading harm?","How should scarce stores be shared?","What can be resolved through negotiation?"],"replay":"Different infrastructure damage, supply routes, weather, and civic pressures.","duration":"25–45 minutes (design target)","readiness":"setting-unselected","accessibility":"Accessible site plan and task queue alongside spatial navigation.","hosts":["WebApp","AnyApp","MyVR"],"brief":null},
-    {"id":"below-waterline","title":"Below the Waterline","family":"industrial","classification":"historical-concept","status":"concept","setting":"Ship, route, service role, and era require research.","role":"Shipboard crew specialist.","fantasy":"Keep a vessel and crew functioning through a demanding passage.","loop":["inspect","diagnose","maintain","navigate","manage stores","handover"],"decisions":["Which defect is urgent?","How should work be distributed?","When should a route or schedule change?"],"replay":"Weather, equipment condition, stores, and crew readiness variations.","duration":"20–40 minutes (design target)","readiness":"ship-and-era-unselected","accessibility":"Deck plan plus direct station selection; captions and text logs.","hosts":["WebApp","AnyApp","MyVR"],"brief":null},
-    {"id":"signal-and-steam","title":"Signal & Steam","family":"industrial","classification":"historical-concept","status":"concept","setting":"An industrial-era communications and transport network to be researched.","role":"Signaler or logistics coordinator.","fantasy":"Move the right information and resources through a fragile network.","loop":["receive","verify","prioritize","route","confirm","recover"],"decisions":["Which message is trustworthy?","What should move first?","How do delays alter downstream commitments?"],"replay":"Network outages, message ambiguity, and competing demands.","duration":"15–30 minutes (design target)","readiness":"research-proposal","accessibility":"Readable network graph and keyboard-operable routing controls.","hosts":["WebApp","AnyApp"],"brief":null},
-    {"id":"ready-room","title":"Ready Room","family":"modern","classification":"educational-concept","status":"concept","setting":"A clearly identified training context; real-world details require expert review.","role":"Trainee or instructor.","fantasy":"Turn preparation and teamwork into confidence under pressure.","loop":["prepare","check","rehearse","coordinate","debrief","improve"],"decisions":["What has not been checked?","How should a team resolve conflicting assumptions?","What should change after debrief?"],"replay":"Different team compositions, equipment states, and learning objectives.","duration":"10–25 minutes (design target)","readiness":"educational-concept-review-required","accessibility":"Checklist-first interaction, adjustable timing, captions and transcript.","hosts":["WebApp","AnyApp","MyVR"],"brief":null},
-    {"id":"after-the-signal","title":"After the Signal","family":"modern","classification":"educational-concept","status":"concept","setting":"A carefully reviewed recovery and support context.","role":"Recovery or support specialist.","fantasy":"Help people and systems move from crisis toward stability.","loop":["assess","listen","coordinate care","restore","reconnect","follow up"],"decisions":["What does the person need first?","Which specialist should be involved?","How can continuity be preserved?"],"replay":"Different needs, resource constraints, and long-term follow-up paths.","duration":"15–30 minutes (design target)","readiness":"expert-and-context-review-required","accessibility":"Conversation text, non-timed decisions, clear opt-out and content notes.","hosts":["WebApp","AnyApp"],"brief":null},
-    {"id":"human-in-the-loop","title":"Human in the Loop","family":"near-future","classification":"fictional","status":"concept","setting":"An explicitly fictional near-future human-machine operations setting.","role":"Human-machine team lead.","fantasy":"Make accountable decisions while supervising capable autonomous teammates.","loop":["observe","question","authorize","intervene","explain","audit"],"decisions":["What evidence is sufficient to delegate?","When should autonomy be constrained?","Who is accountable for an outcome?"],"replay":"Different system reliability, incomplete context, and delegation policies.","duration":"20–35 minutes (design target)","readiness":"fictional-concept","accessibility":"Readable system state, full decision history, keyboard/touch and non-spatial route.","hosts":["WebApp","AnyApp","MyVR"],"brief":null},
-    {"id":"broken-lifeline","title":"Broken Lifeline","family":"near-future","classification":"fictional","status":"concept","setting":"A fictional contested frontier infrastructure network.","role":"Recovery coordinator.","fantasy":"Restore essential services while protecting the people who depend on them.","loop":["diagnose","prioritize","dispatch","repair","sustain","review"],"decisions":["Which failure has the greatest cascading effect?","How should scarce repair capacity be shared?","When is a temporary fix too risky?"],"replay":"Different infrastructure graphs, resource scarcity, and stakeholder needs.","duration":"20–40 minutes (design target)","readiness":"fictional-concept","accessibility":"Network and task-list views; no timed-only critical path.","hosts":["WebApp","AnyApp","MyVR"],"brief":null},
-    {"id":"far-watch","title":"Far Watch","family":"far-future","classification":"science-fiction","status":"concept","setting":"An explicitly fictional deep-space expedition.","role":"Long-duration vessel crew member.","fantasy":"Keep a crew and mission alive where help is far away.","loop":["monitor","investigate","maintain","care","decide","handover"],"decisions":["What anomaly deserves attention?","How should crew welfare affect mission plans?","What knowledge must survive a long handover?"],"replay":"Unknown phenomena, maintenance cycles, and crew condition.","duration":"25–45 minutes (design target)","readiness":"fictional-concept","accessibility":"Station list, readable telemetry, adjustable visual/audio effects.","hosts":["WebApp","AnyApp","MyVR"],"brief":null},
-    {"id":"first-footfall","title":"First Footfall","family":"far-future","classification":"science-fiction","status":"concept","setting":"An explicitly fictional planetary expedition.","role":"Planetary expedition specialist.","fantasy":"Establish a safe foothold without treating an unknown world as disposable.","loop":["survey","assess risk","secure","build","steward","report"],"decisions":["What should remain undisturbed?","Which infrastructure is essential first?","How should uncertainty shape exploration?"],"replay":"Different environments, survey findings, and settlement priorities.","duration":"25–45 minutes (design target)","readiness":"fictional-concept","accessibility":"Map and direct task access alongside spatial exploration.","hosts":["WebApp","AnyApp","MyVR"],"brief":null},
-    {"id":"orbital-rescue","title":"Orbital Rescue","family":"far-future","classification":"science-fiction","status":"concept","setting":"An explicitly fictional damaged orbital habitat.","role":"Rescue crew member / coordinator.","fantasy":"Coordinate a rescue where navigation, life support, and teamwork all matter.","loop":["locate","stabilize","coordinate","extract","recover","debrief"],"decisions":["Which hazard must be controlled first?","How should rescue capacity be allocated?","What information must reach the next crew?"],"replay":"Different habitat layouts, failures, and rescue constraints.","duration":"15–35 minutes (design target)","readiness":"fictional-concept","accessibility":"Accessible habitat map, text-first rescue board, pause and reduced-motion paths.","hosts":["WebApp","AnyApp","MyVR"],"brief":null}
+    {
+      "id": "next-shift",
+      "title": "The Next Shift",
+      "family": "ancient",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "A Roman service context to be selected only after source review.",
+      "role": "A person assigned to a bounded service task; exact identity and status remain unestablished.",
+      "fantasy": "Make sense of an unfamiliar duty station and get the work safely handed over.",
+      "loop": [
+        "orient",
+        "inspect",
+        "prepare",
+        "respond",
+        "report",
+        "handover"
+      ],
+      "decisions": [
+        "Which evidence should guide the next task?",
+        "What needs attention before work continues?",
+        "When should uncertainty be escalated?"
+      ],
+      "replay": "Different reviewed duties and decision consequences after a context is selected.",
+      "duration": "15–25 minutes (design target)",
+      "readiness": "historical-context-unselected",
+      "accessibility": "Direct task list, keyboard/touch interaction, pause/exit, captions and text equivalents.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": "docs/EXPERIENCE_THE_NEXT_SHIFT.md"
+    },
+    {
+      "id": "walls-roads-water",
+      "title": "Walls, Roads & Water",
+      "family": "ancient",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "An evidence-selected ancient infrastructure network; place and period unselected.",
+      "role": "Engineer or supply specialist.",
+      "fantasy": "Keep a settlement and its surrounding service network functioning.",
+      "loop": [
+        "inspect",
+        "map constraints",
+        "plan work",
+        "allocate supplies",
+        "maintain",
+        "coordinate"
+      ],
+      "decisions": [
+        "Repair now or preserve scarce material?",
+        "Which community need is most urgent?",
+        "How should a disruption change the plan?"
+      ],
+      "replay": "Different infrastructure conditions, resource constraints, and stakeholder priorities.",
+      "duration": "20–40 minutes (design target)",
+      "readiness": "research-proposal",
+      "accessibility": "Map plus ordered task view; keyboard/touch and non-spatial route.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "long-watch",
+      "title": "The Long Watch",
+      "family": "medieval",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "A bounded watchstanding context to be selected and source-reviewed.",
+      "role": "Watch member / signaler.",
+      "fantasy": "Notice what matters before the rest of the crew needs to know.",
+      "loop": [
+        "scan",
+        "interpret",
+        "cross-check",
+        "signal",
+        "coordinate",
+        "record"
+      ],
+      "decisions": [
+        "Is an observation reliable?",
+        "Who needs the information?",
+        "When is it safer to wait for confirmation?"
+      ],
+      "replay": "Changing visibility, conflicting reports, and communication constraints.",
+      "duration": "10–20 minutes (design target)",
+      "readiness": "setting-unselected",
+      "accessibility": "Text-first observation board, adjustable visual intensity, audio-independent signals.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "siegeworks",
+      "title": "Siegeworks",
+      "family": "medieval",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "A historically bounded fortified place, not yet selected.",
+      "role": "Engineer or quartermaster.",
+      "fantasy": "Keep people, structures, and supplies functioning under sustained pressure.",
+      "loop": [
+        "assess",
+        "prioritize",
+        "allocate",
+        "repair",
+        "negotiate",
+        "adapt"
+      ],
+      "decisions": [
+        "Which repair prevents the most cascading harm?",
+        "How should scarce stores be shared?",
+        "What can be resolved through negotiation?"
+      ],
+      "replay": "Different infrastructure damage, supply routes, weather, and civic pressures.",
+      "duration": "25–45 minutes (design target)",
+      "readiness": "setting-unselected",
+      "accessibility": "Accessible site plan and task queue alongside spatial navigation.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "below-waterline",
+      "title": "Below the Waterline",
+      "family": "industrial",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "Ship, route, service role, and era require research.",
+      "role": "Shipboard crew specialist.",
+      "fantasy": "Keep a vessel and crew functioning through a demanding passage.",
+      "loop": [
+        "inspect",
+        "diagnose",
+        "maintain",
+        "navigate",
+        "manage stores",
+        "handover"
+      ],
+      "decisions": [
+        "Which defect is urgent?",
+        "How should work be distributed?",
+        "When should a route or schedule change?"
+      ],
+      "replay": "Weather, equipment condition, stores, and crew readiness variations.",
+      "duration": "20–40 minutes (design target)",
+      "readiness": "ship-and-era-unselected",
+      "accessibility": "Deck plan plus direct station selection; captions and text logs.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "signal-and-steam",
+      "title": "Signal & Steam",
+      "family": "industrial",
+      "classification": "historical-concept",
+      "status": "concept",
+      "setting": "An industrial-era communications and transport network to be researched.",
+      "role": "Signaler or logistics coordinator.",
+      "fantasy": "Move the right information and resources through a fragile network.",
+      "loop": [
+        "receive",
+        "verify",
+        "prioritize",
+        "route",
+        "confirm",
+        "recover"
+      ],
+      "decisions": [
+        "Which message is trustworthy?",
+        "What should move first?",
+        "How do delays alter downstream commitments?"
+      ],
+      "replay": "Network outages, message ambiguity, and competing demands.",
+      "duration": "15–30 minutes (design target)",
+      "readiness": "research-proposal",
+      "accessibility": "Readable network graph and keyboard-operable routing controls.",
+      "hosts": [
+        "WebApp",
+        "AnyApp"
+      ],
+      "brief": null
+    },
+    {
+      "id": "ready-room",
+      "title": "Ready Room",
+      "family": "modern",
+      "classification": "educational-concept",
+      "status": "concept",
+      "setting": "A clearly identified training context; real-world details require expert review.",
+      "role": "Trainee or instructor.",
+      "fantasy": "Turn preparation and teamwork into confidence under pressure.",
+      "loop": [
+        "prepare",
+        "check",
+        "rehearse",
+        "coordinate",
+        "debrief",
+        "improve"
+      ],
+      "decisions": [
+        "What has not been checked?",
+        "How should a team resolve conflicting assumptions?",
+        "What should change after debrief?"
+      ],
+      "replay": "Different team compositions, equipment states, and learning objectives.",
+      "duration": "10–25 minutes (design target)",
+      "readiness": "educational-concept-review-required",
+      "accessibility": "Checklist-first interaction, adjustable timing, captions and transcript.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "after-the-signal",
+      "title": "After the Signal",
+      "family": "modern",
+      "classification": "educational-concept",
+      "status": "concept",
+      "setting": "A carefully reviewed recovery and support context.",
+      "role": "Recovery or support specialist.",
+      "fantasy": "Help people and systems move from crisis toward stability.",
+      "loop": [
+        "assess",
+        "listen",
+        "coordinate care",
+        "restore",
+        "reconnect",
+        "follow up"
+      ],
+      "decisions": [
+        "What does the person need first?",
+        "Which specialist should be involved?",
+        "How can continuity be preserved?"
+      ],
+      "replay": "Different needs, resource constraints, and long-term follow-up paths.",
+      "duration": "15–30 minutes (design target)",
+      "readiness": "expert-and-context-review-required",
+      "accessibility": "Conversation text, non-timed decisions, clear opt-out and content notes.",
+      "hosts": [
+        "WebApp",
+        "AnyApp"
+      ],
+      "brief": null
+    },
+    {
+      "id": "human-in-the-loop",
+      "title": "Human in the Loop",
+      "family": "near-future",
+      "classification": "fictional",
+      "status": "concept",
+      "setting": "An explicitly fictional near-future human-machine operations setting.",
+      "role": "Human-machine team lead.",
+      "fantasy": "Make accountable decisions while supervising capable autonomous teammates.",
+      "loop": [
+        "observe",
+        "question",
+        "authorize",
+        "intervene",
+        "explain",
+        "audit"
+      ],
+      "decisions": [
+        "What evidence is sufficient to delegate?",
+        "When should autonomy be constrained?",
+        "Who is accountable for an outcome?"
+      ],
+      "replay": "Different system reliability, incomplete context, and delegation policies.",
+      "duration": "20–35 minutes (design target)",
+      "readiness": "fictional-concept",
+      "accessibility": "Readable system state, full decision history, keyboard/touch and non-spatial route.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "broken-lifeline",
+      "title": "Broken Lifeline",
+      "family": "near-future",
+      "classification": "fictional",
+      "status": "concept",
+      "setting": "A fictional contested frontier infrastructure network.",
+      "role": "Recovery coordinator.",
+      "fantasy": "Restore essential services while protecting the people who depend on them.",
+      "loop": [
+        "diagnose",
+        "prioritize",
+        "dispatch",
+        "repair",
+        "sustain",
+        "review"
+      ],
+      "decisions": [
+        "Which failure has the greatest cascading effect?",
+        "How should scarce repair capacity be shared?",
+        "When is a temporary fix too risky?"
+      ],
+      "replay": "Different infrastructure graphs, resource scarcity, and stakeholder needs.",
+      "duration": "20–40 minutes (design target)",
+      "readiness": "fictional-concept",
+      "accessibility": "Network and task-list views; no timed-only critical path.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "far-watch",
+      "title": "Far Watch",
+      "family": "far-future",
+      "classification": "science-fiction",
+      "status": "concept",
+      "setting": "An explicitly fictional deep-space expedition.",
+      "role": "Long-duration vessel crew member.",
+      "fantasy": "Keep a crew and mission alive where help is far away.",
+      "loop": [
+        "monitor",
+        "investigate",
+        "maintain",
+        "care",
+        "decide",
+        "handover"
+      ],
+      "decisions": [
+        "What anomaly deserves attention?",
+        "How should crew welfare affect mission plans?",
+        "What knowledge must survive a long handover?"
+      ],
+      "replay": "Unknown phenomena, maintenance cycles, and crew condition.",
+      "duration": "25–45 minutes (design target)",
+      "readiness": "fictional-concept",
+      "accessibility": "Station list, readable telemetry, adjustable visual/audio effects.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "first-footfall",
+      "title": "First Footfall",
+      "family": "far-future",
+      "classification": "science-fiction",
+      "status": "concept",
+      "setting": "An explicitly fictional planetary expedition.",
+      "role": "Planetary expedition specialist.",
+      "fantasy": "Establish a safe foothold without treating an unknown world as disposable.",
+      "loop": [
+        "survey",
+        "assess risk",
+        "secure",
+        "build",
+        "steward",
+        "report"
+      ],
+      "decisions": [
+        "What should remain undisturbed?",
+        "Which infrastructure is essential first?",
+        "How should uncertainty shape exploration?"
+      ],
+      "replay": "Different environments, survey findings, and settlement priorities.",
+      "duration": "25–45 minutes (design target)",
+      "readiness": "fictional-concept",
+      "accessibility": "Map and direct task access alongside spatial exploration.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": null
+    },
+    {
+      "id": "orbital-rescue",
+      "title": "Orbital Rescue",
+      "family": "far-future",
+      "classification": "science-fiction",
+      "status": "concept",
+      "setting": "An explicitly fictional damaged orbital habitat.",
+      "role": "Rescue crew member / coordinator.",
+      "fantasy": "Coordinate a rescue where navigation, life support, and teamwork all matter.",
+      "loop": [
+        "locate",
+        "stabilize",
+        "coordinate",
+        "extract",
+        "recover",
+        "debrief"
+      ],
+      "decisions": [
+        "Which hazard must be controlled first?",
+        "How should rescue capacity be allocated?",
+        "What information must reach the next crew?"
+      ],
+      "replay": "Different habitat layouts, failures, and rescue constraints.",
+      "duration": "15–35 minutes (design target)",
+      "readiness": "fictional-concept",
+      "accessibility": "Accessible habitat map, text-first rescue board, pause and reduced-motion paths.",
+      "hosts": [
+        "WebApp",
+        "AnyApp",
+        "MyVR"
+      ],
+      "brief": "docs/EXPERIENCE_ORBITAL_RESCUE.md"
+    }
   ]
 }
