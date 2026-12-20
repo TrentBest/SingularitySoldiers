@@ -107,12 +107,17 @@
       "claim": "The Arrival consumer uses a Renderer-generated observer representation policy manifest to select scene detail groups; it does not execute Renderer policy in the browser or claim the unfinished atomic observer/frame/bucket batch API.",
       "classification": "implemented",
       "evidence": "data/renderer-policy.v1.json generated from the pinned Visualize sample artifact; assets/soldier-cinematic.js; Visualize #61; Renderer #29"
+    },
+    {
+      "claim": "The four Arrival situations select pinned Gestures soldier procedures and map their named local positions into a consumer-owned cuboid rig after subtracting the provider-local root pose.",
+      "classification": "implemented",
+      "evidence": "data/gesture-motion-trace.v1.json; scripts/build_soldier_cinematic.py; assets/soldier-cinematic.js; Gestures source revision ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1; mapping omits rotation, scale, world-root integration, and physical contact"
     }
   ],
   "interactionMode": {
     "archive": "browse-scroll",
     "fieldExhibit": "first-person 2D ray-cast canvas prototype; exactly three inspectable landmarks; spatial 3D target not yet implemented",
-    "arrivalCinematic": "four synthetic 3D soldier situations through the pinned Visualize browser WebGPU backend and Renderer-generated representation policy artifact; no live observer/frame/bucket batch integration"
+    "arrivalCinematic": "four synthetic 3D soldier situations through the pinned Visualize browser WebGPU backend and Renderer-generated representation policy artifact; four pinned Gestures local-position procedures mapped to a consumer-owned cuboid rig; no live observer/frame/bucket batch integration, rotations, world-root movement, or physical contact"
   },
   "controls": {
     "cinematic": [
