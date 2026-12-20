@@ -8,6 +8,7 @@ SITE = ROOT / "site"
 PUBLIC_PAGES = (
     "index.html",
     "arrival.html",
+    "archive.html",
     "outpost.html",
     "barracks.html",
     "field-manual.html",
