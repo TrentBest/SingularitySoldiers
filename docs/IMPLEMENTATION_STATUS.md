@@ -223,3 +223,11 @@ Cross-repository coordination was added to [Gestures #30](https://github.com/Tre
 - Fix commits: `6df61cac7498a1a291087e9f5c70ecafdc680f5a`, `ee027efde0c6526461a204c38a34d9a60ec3c0fb`, and `dc1fa131946c014fe484f7b497fe2aa636f8c639`. Exact-head Archive Verification, Sith Policy, and Pages publication runs are pending/in progress; deployment must not be claimed until the final deploy job succeeds.
 - The prototype remains a static browser proof. No shared AnyApp/WebApp/MyVR host execution, Experience identity, artifact digest, or cross-host composition is claimed. Experiences #74/#55 remain the upstream contract gates; local consumer tracking remains #5.
 - NuGet remains frozen; no `master` mutation, branch administration, or package publication.
+
+
+## Quiet Deck evidence-led debrief — 2026-12-20
+
+- Added a decision debrief to the final stage of the fictional Quiet Deck prototype. It reports the player's selected uncertainty label, the two priorities and specialist coverage, the crew check-in update and remaining unknown, and the route rationale/status.
+- The debrief is descriptive rather than a fabricated score: it makes the scenario's evidence and unresolved items visible without pretending there is one universally correct operational answer.
+- Source change: [4f9bbfac70c3398cb87ea521a6e2104cfb40bf53](https://github.com/TrentBest/SingularitySoldiers/commit/4f9bbfac70c3398cb87ea521a6e2104cfb40bf53). Exact-head Archive Verification, Sith Policy, and Pages deployment evidence is pending.
+- Still a deterministic, fictional browser prototype; no live telemetry, spacecraft procedure, authoritative simulation, canonical Experiences artifact, or shared AnyApp/WebApp/MyVR runtime is claimed. NuGet remains frozen; no `master` mutation or branch administration.
