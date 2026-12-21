@@ -162,3 +162,11 @@ A successful build or artifact upload is not a deployment. Verify provider deplo
 - Corrected the Pages staging omission by adding the prototype to `scripts/build_site.py` and both Archive Verification and Pages artifact required-file lists. Commits: `6df61cac7498a1a291087e9f5c70ecafdc680f5a`, `ee027efde0c6526461a204c38a34d9a60ec3c0fb`, `dc1fa131946c014fe484f7b497fe2aa636f8c639`.
 - Exact-head workflows are still in progress; confirm the final Pages deploy job before claiming this prototype is live.
 - NuGet remains frozen. No `master` mutation or branch administration.
+
+
+## Current Quiet Deck continuation point — 2026-12-21
+
+- Latest `development` head: `708c45c57879b6641589d7864750889ad18b5564`; exact-head Archive Verification, Sith Policy, and Pages publication all succeeded (runs `50728857666`, `50728857718`, and `50728857933`).
+- The Quiet Deck now includes evidence-labelled decisions, specialist coverage, a transparent handover, in-session alternate-run comparison, and focus-preserving specialist assignment. It remains a fictional static browser prototype, not a live simulation or canonical portable Experience.
+- Next architectural step is consumer-side work under SingularitySoldiers #5, sequenced behind Experiences #84 and the existing Experiences #74/#55 identity/binding contracts. Reuse AnyApp/WebApp/MyVR host work; ServerApp and ConsoleApp remain optional. Do not fork manifest schemas or invent portable IDs/digests.
+- Keep the Pages preview current on `development`; do not claim browser/device acceptance without testing it. NuGet remains frozen; do not mutate `master` or administer branches. Bootstrap `main` remains a known, untouched exception.
