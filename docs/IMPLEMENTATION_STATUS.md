@@ -231,3 +231,11 @@ Cross-repository coordination was added to [Gestures #30](https://github.com/Tre
 - The debrief is descriptive rather than a fabricated score: it makes the scenario's evidence and unresolved items visible without pretending there is one universally correct operational answer.
 - Source change: [4f9bbfac70c3398cb87ea521a6e2104cfb40bf53](https://github.com/TrentBest/SingularitySoldiers/commit/4f9bbfac70c3398cb87ea521a6e2104cfb40bf53). Exact-head Archive Verification, Sith Policy, and Pages deployment evidence is pending.
 - Still a deterministic, fictional browser prototype; no live telemetry, spacecraft procedure, authoritative simulation, canonical Experiences artifact, or shared AnyApp/WebApp/MyVR runtime is claimed. NuGet remains frozen; no `master` mutation or branch administration.
+
+
+## Quiet Deck alternate-run comparison — 2026-12-20
+
+- Added an in-session replay loop to **The Quiet Deck**. After recording a transparent handover, the visitor can replay the six-stage scenario with different decisions without reloading the page.
+- Completed runs are retained in the current page session and summarized side by side at the next debrief: uncertainty label, selected priorities, route decision, and the remaining unresolved crew/panel facts. The comparison is descriptive, not a score or claim that one choice is universally correct. Reloading the page intentionally starts a fresh session.
+- Source change: [f2bf23ed7c6d59f400f8d2932d00d3c8658562a5](https://github.com/TrentBest/SingularitySoldiers/commit/f2bf23ed7c6d59f400f8d2932d00d3c8658562a5). Exact-head validation and Pages deployment are pending; no browser acceptance is claimed.
+- The prototype remains fictional and local. It does not provide real spacecraft procedures, live telemetry, authoritative simulation, canonical Experiences identity, or shared AnyApp/WebApp/MyVR host execution. NuGet remains frozen; no master mutation or branch administration.
