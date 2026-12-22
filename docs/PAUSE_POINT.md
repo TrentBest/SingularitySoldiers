@@ -177,3 +177,14 @@ A successful build or artifact upload is not a deployment. Verify provider deplo
 - Added a source-level regression assertion in `scripts/validate_site.py` and added `assets/soldier-cinematic.js` to the Archive Verification Node syntax-check list.
 - These checks protect the visitor-flow contract and ensure the arrival controller is syntax-checked; they do not establish browser/device acceptance or WebGPU availability.
 - NuGet remains frozen. No `master` mutation or branch administration.
+
+
+## Portable Experience handoff recheck — 2026-12-21
+
+- Re-read Experiences `development` at `62dd6527a9e2907410e6358ce3c02b691ba8c00d`. Its newest commit documents Model Railway track asset resolution; it does not change the Soldier Experience identity or runtime-binding contract.
+- Experiences #74 remains open. The canonical-byte/content-inventory and cross-language `experienceId` proposals are still review-only; no normative Experience publication identity, package digest, or pointer has been adopted.
+- Experiences #55 remains open. Repository-backed exact-revision byte closure is implemented upstream, but the platform/FSM_COS local-slot and Domain materialization binding plus typed FSM_Execution handoff are not established as a complete consumer path.
+- Experiences #84 remains the canonical Soldier definition owner. SingularitySoldiers #5 remains the downstream consumer work item. AnyApp's source-mode adapter and ConsoleApp's read-only inspector are useful peer evidence, not proof that this repository can activate the Experience; MyVR's source-mode path still lacks verified-byte retrieval/activation.
+- No local manifest, identity, digest, Repository handle, or FSM_COS slot was added. The existing StoryBuilder `experience.declaration.json` remains a destination declaration only.
+- Next consumer step remains gated on upstream #74/#55 and #84. Continue preserving the independently useful static Pages preview; no browser/device acceptance is inferred from CI.
+- NuGet remains frozen. No `master` mutation, branch administration, package publication, or publication-pointer movement.
