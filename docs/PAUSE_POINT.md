@@ -170,3 +170,10 @@ A successful build or artifact upload is not a deployment. Verify provider deplo
 - The Quiet Deck now includes evidence-labelled decisions, specialist coverage, a transparent handover, in-session alternate-run comparison, and focus-preserving specialist assignment. It remains a fictional static browser prototype, not a live simulation or canonical portable Experience.
 - Next architectural step is consumer-side work under SingularitySoldiers #5, sequenced behind Experiences #84 and the existing Experiences #74/#55 identity/binding contracts. Reuse AnyApp/WebApp/MyVR host work; ServerApp and ConsoleApp remain optional. Do not fork manifest schemas or invent portable IDs/digests.
 - Keep the Pages preview current on `development`; do not claim browser/device acceptance without testing it. NuGet remains frozen; do not mutate `master` or administer branches. Bootstrap `main` remains a known, untouched exception.
+
+## Arrival skip-path correction — 2026-12-21
+
+- Fixed the Arrival cinematic's “Skip to archive” control: it now navigates directly to `archive.html` instead of returning to `index.html`.
+- Added a source-level regression assertion in `scripts/validate_site.py` and added `assets/soldier-cinematic.js` to the Archive Verification Node syntax-check list.
+- These checks protect the visitor-flow contract and ensure the arrival controller is syntax-checked; they do not establish browser/device acceptance or WebGPU availability.
+- NuGet remains frozen. No `master` mutation or branch administration.
