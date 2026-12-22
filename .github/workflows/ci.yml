@@ -42,6 +42,7 @@ jobs:
           node --check assets/imperial-host.js
           node --check assets/atlas.js
           node --check assets/experiences.js
+          node --check assets/soldier-cinematic.js
       - name: Build and inspect Pages artifact without deploying
         run: |
           python scripts/build_site.py
