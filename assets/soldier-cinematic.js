@@ -239,7 +239,7 @@ pauseButton.addEventListener("click",()=>{
   else{sceneStarted+=performance.now()-pausedAt;pauseButton.textContent="Pause";}
 });
 replayButton.addEventListener("click",()=>{paused=false;pauseButton.textContent="Pause";setScene(0);});
-skipButton.addEventListener("click",()=>{window.location.href="index.html";});
+skipButton.addEventListener("click",()=>{window.location.href="archive.html";});
 window.addEventListener("resize",resize);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!paused){paused=true;pausedAt=performance.now();pauseButton.textContent="Resume sequence";}});
 window.addEventListener("pagehide",()=>{disposed=true;if(frameHandle)cancelAnimationFrame(frameHandle);backend?.dispose();context?.unconfigure();device?.destroy();},{once:true});
