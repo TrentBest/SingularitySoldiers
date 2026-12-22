@@ -671,6 +671,8 @@ def main():
         for marker in ("createVisualizerWebGpuBackend", "parseVisualizerBrowserSubmission", "visualize.browser-submission.v1", "selectionMatrix", "prefers-reduced-motion", "WebGPU"):
             if marker.lower() not in source.lower():
                 ERRORS.append(f"arrival host is missing provider/accessibility marker: {marker}")
+        if 'skipButton.addEventListener("click",()=>{window.location.href="archive.html";});' not in source:
+            ERRORS.append("arrival skip control must navigate directly to the personnel archive")
         if "three.js" in source.lower() or "three.module" in source.lower():
             ERRORS.append("arrival host must not introduce an external renderer")
     if cinematic_css.is_file() and "prefers-reduced-motion" not in cinematic_css.read_text(encoding="utf-8"):
