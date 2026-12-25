@@ -248,3 +248,12 @@ Cross-repository coordination was added to [Gestures #30](https://github.com/Tre
 - [The Quiet Deck prototype](https://trentbest.github.io/SingularitySoldiers/orbital-rescue.html) remains a deterministic, fictional, local browser experience. Workflow deployment is verified; independent browser/device/screen-reader acceptance is not claimed.
 - Canonical multi-host authoring remains owned by [Experiences #84](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/84), with consumer integration in [SingularitySoldiers #5](https://github.com/TrentBest/SingularitySoldiers/issues/5). Experiences #74/#55 remain the immutable identity and Repository/FSM_COS binding contracts. No local manifest, Experience identity, digest, host slot, or repository handle is invented.
 - NuGet remains frozen. No `master` mutation, branch administration, or package publication occurred. The known `development` + bootstrap `main` discrepancy remains unchanged.
+
+## Arrival rig-mapping checkpoint — 2026-12-24
+
+- Arrival's consumer-owned cuboid rig now derives limb orientation and segment length from the pinned Gestures endpoint positions. Arms align shoulder-to-hand; legs align hip-to-foot. This is a visual mapping over requested local pose samples, not a second gait evaluator or Physics result.
+- The Visualize provider pin remains `8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e`; the Gestures evaluator/trace pin remains `ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1`. Current catalog rotations/scales are identity, so provider rotation/scale channels remain unused. No root/world integration, collision, contact, or physical locomotion is claimed.
+- Updated `arrival.html`, `assets/soldier-cinematic.js`, `scripts/build_soldier_cinematic.py`, and `scripts/validate_site.py` to implement, disclose, and guard the mapping.
+- Archive Verification passed on the intermediate `1aad1cb` head; final exact-head policy, archive, and Pages workflow results are pending. Do not infer deployment from an earlier run.
+- This does not satisfy the remaining real-device/browser acceptance in issue #6 or the canonical portable Experience consumer acceptance in issue #5. Experiences #74/#55/#84 remain upstream dependencies.
+- NuGet remains frozen; no `master` mutation or branch administration. The bootstrap `main` exception remains unchanged.
