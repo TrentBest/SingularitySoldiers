@@ -188,3 +188,11 @@ A successful build or artifact upload is not a deployment. Verify provider deplo
 - No local manifest, identity, digest, Repository handle, or FSM_COS slot was added. The existing StoryBuilder `experience.declaration.json` remains a destination declaration only.
 - Next consumer step remains gated on upstream #74/#55 and #84. Continue preserving the independently useful static Pages preview; no browser/device acceptance is inferred from CI.
 - NuGet remains frozen. No `master` mutation, branch administration, package publication, or publication-pointer movement.
+
+## Arrival rig-mapping continuation — 2026-12-24
+
+- Extended the provider-backed Arrival consumer so Gestures endpoint positions now drive both limb-box centers and their orientation/length. The consumer derives each arm/leg box basis from shoulder/hand or hip/foot endpoints; it does not add a second gait evaluator or claim a physical skeleton.
+- The source-backed Gestures trace remains pinned at `ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1`; Visualize remains pinned at `8aa0f83c78fbdc9e03df7de69c8e2e1704e79c6e`. Provider rotation/scale channels are still unused because the current soldier catalog supplies identity rotations/scales; root/world integration, collision, and contact remain out of scope.
+- Updated the generated scene provenance description, visible Arrival disclosure, and site validator to require the endpoint-derived rig mapping. Archive Verification passed for the intermediate source head; final exact-head Sith Policy, Archive Verification, and Pages deployment must be checked before calling this checkpoint published.
+- This is a consumer-side visual rig improvement only. It does not close SingularitySoldiers #6 browser/device acceptance or #5 canonical portable Experience integration. Experiences #74/#55/#84 remain the identity/binding/definition dependencies.
+- No NuGet publication, `master` mutation, or branch administration. The bootstrap `main` branch remains untouched.
