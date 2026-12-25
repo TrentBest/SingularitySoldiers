@@ -35,6 +35,30 @@ let disposed = false;
 function normalize(v) { const length = Math.hypot(...v) || 1; return v.map(value => value / length); }
 function dot(a,b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
 function cross(a,b) { return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+function orientBoxAlongSegment(command, start, end) {
+  const matrix = command.worldTransform;
+  const direction = end.map((value, index) => value - start[index]);
+  const length = Math.hypot(...direction);
+  if (length < 1e-4) return;
+  const y = direction.map(value => value / length);
+  let reference = [0, 0, 1];
+  let x = cross(y, reference);
+  if (Math.hypot(...x) < 1e-5) {
+    reference = [1, 0, 0];
+    x = cross(y, reference);
+  }
+  x = normalize(x);
+  const z = normalize(cross(x, y));
+  const sx = Math.hypot(matrix[0], matrix[1], matrix[2]) || 0.2;
+  const sz = Math.hypot(matrix[8], matrix[9], matrix[10]) || 0.2;
+  matrix[0] = x[0] * sx; matrix[1] = x[1] * sx; matrix[2] = x[2] * sx; matrix[3] = 0;
+  matrix[4] = y[0] * length; matrix[5] = y[1] * length; matrix[6] = y[2] * length; matrix[7] = 0;
+  matrix[8] = z[0] * sz; matrix[9] = z[1] * sz; matrix[10] = z[2] * sz; matrix[11] = 0;
+  matrix[12] = (start[0] + end[0]) * 0.5;
+  matrix[13] = (start[1] + end[1]) * 0.5;
+  matrix[14] = (start[2] + end[2]) * 0.5;
+  matrix[15] = 1;
+}
 function lookAt(eye,target) {
   const z=normalize(eye.map((v,i)=>v-target[i]));
   const x=normalize(cross([0,1,0],z));
@@ -92,23 +116,38 @@ function applyGestureMotion(scene, submission, elapsedMs) {
     const head=interpolateGesturePoint(procedure,elapsedMs,rig.phaseOffset,"head",loop);
     const shoulder=(side)=>[pelvis[0]+(side==="left"?-.36:.36),pelvis[1]+.55,pelvis[2]];
     const midpoint=(a,b)=>a.map((value,index)=>(value+b[index])*.5);
+    const leftHip=[pelvis[0]-.15,pelvis[1]-.05,pelvis[2]];
+    const rightHip=[pelvis[0]+.15,pelvis[1]-.05,pelvis[2]];
+    const leftShoulder=shoulder("left"), rightShoulder=shoulder("right");
     const localPositions={
       pelvis:[pelvis[0],pelvis[1]+.35,pelvis[2]],
       head:head?[head[0],head[1]+.2,head[2]]:[pelvis[0],pelvis[1]+.95,pelvis[2]+.04],
-      leftArm:leftHand?midpoint(shoulder("left"),leftHand):null,
-      rightArm:rightHand?midpoint(shoulder("right"),rightHand):null,
-      leftLeg:leftFoot?midpoint([pelvis[0]-.15,pelvis[1]-.05,pelvis[2]],leftFoot):null,
-      rightLeg:rightFoot?midpoint([pelvis[0]+.15,pelvis[1]-.05,pelvis[2]],rightFoot):null,
+      leftArm:leftHand?midpoint(leftShoulder,leftHand):null,
+      rightArm:rightHand?midpoint(rightShoulder,rightHand):null,
+      leftLeg:leftFoot?midpoint(leftHip,leftFoot):null,
+      rightLeg:rightFoot?midpoint(rightHip,rightFoot):null,
       pack:[pelvis[0],pelvis[1]+.45,pelvis[2]-.27]
+    };
+    const localSegments={
+      leftArm:leftHand?[leftShoulder,leftHand]:null,
+      rightArm:rightHand?[rightShoulder,rightHand]:null,
+      leftLeg:leftFoot?[leftHip,leftFoot]:null,
+      rightLeg:rightFoot?[rightHip,rightFoot]:null
     };
     for(const command of submission.commands) {
       if(command.entityId!==rig.entityId)continue;
       const partName=Object.keys(rig.parts).find(name=>rig.parts[name]===command.partId);
       const local=localPositions[partName];
       if(!local)continue;
-      command.worldTransform[12]=rig.origin[0]+local[0]*gestureScale;
-      command.worldTransform[13]=local[1]*gestureScale;
-      command.worldTransform[14]=rig.origin[2]+local[2]*gestureScale;
+      const segment=localSegments[partName];
+      if(segment) {
+        const toWorld=point=>[rig.origin[0]+point[0]*gestureScale,point[1]*gestureScale,rig.origin[2]+point[2]*gestureScale];
+        orientBoxAlongSegment(command,toWorld(segment[0]),toWorld(segment[1]));
+      } else {
+        command.worldTransform[12]=rig.origin[0]+local[0]*gestureScale;
+        command.worldTransform[13]=local[1]*gestureScale;
+        command.worldTransform[14]=rig.origin[2]+local[2]*gestureScale;
+      }
     }
   }
   return true;
