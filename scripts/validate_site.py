@@ -668,7 +668,7 @@ def main():
             ERRORS.append(f"arrival dependency is missing: {path.relative_to(ROOT)}")
     if cinematic_js.is_file():
         source = cinematic_js.read_text(encoding="utf-8")
-        for marker in ("createVisualizerWebGpuBackend", "parseVisualizerBrowserSubmission", "visualize.browser-submission.v1", "selectionMatrix", "prefers-reduced-motion", "WebGPU"):
+        for marker in ("createVisualizerWebGpuBackend", "parseVisualizerBrowserSubmission", "visualize.browser-submission.v1", "selectionMatrix", "prefers-reduced-motion", "WebGPU", "orientBoxAlongSegment", "localSegments"):
             if marker.lower() not in source.lower():
                 ERRORS.append(f"arrival host is missing provider/accessibility marker: {marker}")
         if 'skipButton.addEventListener("click",()=>{window.location.href="archive.html";});' not in source:
@@ -696,7 +696,7 @@ def main():
             if scene_doc.get("gesturesProvider", {}).get("revision") != "ebf64fb3e4a19479f5b9eda83a017632fa9d8cc1":
                 ERRORS.append("soldier cinematic Gestures trace revision is not the reviewed pin")
             rig_map = scene_doc.get("gestureRigMap", {})
-            if rig_map.get("sourceFrame") != "gesture.local" or rig_map.get("targetFrame") != scene_doc.get("coordinateSpace", {}).get("id") or rig_map.get("scale", 0) <= 0 or "position-only" not in rig_map.get("mappingStatus", ""):
+            if rig_map.get("sourceFrame") != "gesture.local" or rig_map.get("targetFrame") != scene_doc.get("coordinateSpace", {}).get("id") or rig_map.get("scale", 0) <= 0 or "position-only" not in rig_map.get("mappingStatus", "") or "consumer derives limb-box orientation and length from endpoint positions" not in rig_map.get("mappingStatus", ""):
                 ERRORS.append("soldier cinematic consumer rig map is missing its explicit coordinate mapping")
             scenes = scene_doc.get("scenes", [])
             if len(scenes) != 4:
