@@ -196,3 +196,14 @@ A successful build or artifact upload is not a deployment. Verify provider deplo
 - Updated the generated scene provenance description, visible Arrival disclosure, and site validator to require the endpoint-derived rig mapping. Archive Verification passed for the intermediate source head; final exact-head Sith Policy, Archive Verification, and Pages deployment must be checked before calling this checkpoint published.
 - This is a consumer-side visual rig improvement only. It does not close SingularitySoldiers #6 browser/device acceptance or #5 canonical portable Experience integration. Experiences #74/#55/#84 remain the identity/binding/definition dependencies.
 - No NuGet publication, `master` mutation, or branch administration. The bootstrap `main` branch remains untouched.
+
+
+## Arrival rig-mapping publication confirmation — 2026-12-26
+
+- Exact `development` head `db9aac85d7859632c3c9144d462558b99ba76816` completed Publish Soldier Archive run [51702177646](https://github.com/TrentBest/SingularitySoldiers/actions/runs/51702177646) successfully.
+- The development archive build job `159826479279` passed provider checkout, Gestures trace export, Renderer policy validation, Visualize browser-decoder validation, visitor-script syntax checks, full Pages payload inspection, and artifact upload. The CiAi reusable Pages deployment job `159826795616` also succeeded.
+- The deployed Arrival preview is [arrival.html](https://trentbest.github.io/SingularitySoldiers/arrival.html). Issue [#6](https://github.com/TrentBest/SingularitySoldiers/issues/6) records the exact-head publication evidence.
+- Publication does not establish real-device WebGPU success, browser compatibility, keyboard/screen-reader acceptance, live Renderer frame/bucket integration, Physics-backed motion/contact, raWWar data, historical reconstruction, or portable Experience activation. Keep these as separate proof obligations.
+- Next practical acceptance step is a supported desktop browser/device pass with recorded adapter/backend outcome and direct-access fallback review. Do not claim that pass from CI.
+- Canonical portable Experience consumer work remains gated by Experiences #74/#55/#84 and SingularitySoldiers #5. No local identity, digest, manifest, or host slot is to be invented.
+- NuGet remains frozen. No `master` mutation, branch administration, package publication, or bootstrap-`main` cleanup occurred.
