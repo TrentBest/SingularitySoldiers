@@ -1,6 +1,6 @@
 # Gestures Motion System — Soldier Consumer Integration
 
-> **Status: pinned offline evaluator-trace bridge implemented; live provider integration remains unimplemented.** The Barracks Pages build now checks out a reviewed Gestures revision, runs its production .NET evaluator/exporter, validates the resulting `soldier.march` trace, and publishes the JSON as a Pages data asset. The browser interpolates the exported local foot samples for its formation stand-ins. This is a reproducible offline artifact bridge, not a live Gestures package/API adapter, multi-rig runtime, physical soldier, or raWWar/Physics integration.
+> **Status: pinned offline evaluator-trace bridge implemented; live provider integration remains unimplemented.** The Barracks Pages build now checks out a reviewed Gestures revision, runs its production .NET evaluator/exporter, validates the resulting `soldier.march` trace, and publishes the JSON as a Pages data asset. The browser interpolates the exported local transform positions and maps shoulder-to-hand and hip-to-foot endpoints into consumer-owned upper/lower limb boxes; elbow and knee landmarks are interpolated locally for presentation, and a neck box joins torso and head. The added segmentation improves visible articulation but is not a canonical skeleton, provider-defined elbow/knee data, a live Gestures package/API adapter, multi-rig runtime, physical soldier, or raWWar/Physics integration.
 
 ## Why Gestures is the motion provider
 
