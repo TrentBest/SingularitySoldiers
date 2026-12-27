@@ -4,7 +4,7 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 
 ## Start with the experience
 
-- [Experience Constellation](experiences.html) — data-driven portfolio of 13 distinct proposed experiences across six era families, with player roles, decision loops, replay hooks, readiness, and accessibility paths; all remain concepts.
+- [Experience Constellation](experiences.html) — data-driven portfolio of 31 distinct proposed experiences across six era families, with player roles, decision loops, replay hooks, readiness, and accessibility paths; all remain concepts.
 - [Experience Constellation design](docs/EXPERIENCE_CONSTELLATION.md) — portfolio principles, candidate player loops, evidence boundaries, and shared Workshop ownership.
 - [Orbital Rescue](docs/EXPERIENCE_ORBITAL_RESCUE.md) — explicitly fictional rescue scenario, coordination loop, accessibility requirements, and provider ownership boundaries; concept only.
 - [Portfolio data contract](contracts/experience-portfolio.v1.schema.json) and [proposal catalog](data/experience-portfolio.v1.json) — local planning catalog only; not canonical portable Experience manifests.
