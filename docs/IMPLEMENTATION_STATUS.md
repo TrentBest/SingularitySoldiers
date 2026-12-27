@@ -1,6 +1,6 @@
 # Implementation Status and Evidence
 
-Update this ledger whenever source, tests, or deployment state changes. Last evidence refresh: 2026-12-19 (UTC); formation/maneuver composition and Gestures crowd-provider requirements added.
+Update this ledger whenever source, tests, or deployment state changes. Last evidence refresh: 2026-12-26 (UTC); Arrival's endpoint-derived Gestures rig mapping and exact-head Pages deployment evidence recorded.
 
 ## Repository revival baseline
 
