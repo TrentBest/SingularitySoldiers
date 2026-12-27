@@ -67,7 +67,7 @@ def build_scene(scene_id, title, subtitle, caption, gesture_id, eye, target, act
         entity = next_entity
         next_entity += 1
         x, z = actor["position"]
-        rigs.append({"entityId": entity, "origin": [x, 0.0, z], "phaseOffset": len(rigs) * 0.17, "parts": {"pelvis": 1, "head": 2, "leftArm": 3, "rightArm": 4, "leftLeg": 5, "rightLeg": 6, "pack": 7}})
+        rigs.append({"entityId": entity, "origin": [x, 0.0, z], "phaseOffset": len(rigs) * 0.17, "parts": {"pelvis": 1, "head": 2, "leftArm": 3, "rightArm": 4, "leftLeg": 5, "rightLeg": 6, "pack": 7, "leftForearm": 8, "rightForearm": 9, "leftShin": 10, "rightShin": 11, "neck": 12}})
         palette = actor.get("palette", 2)
         box([x, 1.25, z], [0.52, 0.82, 0.34], palette, entity, 1)
         box([x, 1.92, z], [0.34, 0.36, 0.32], 4, entity, 2)
@@ -76,6 +76,12 @@ def build_scene(scene_id, title, subtitle, caption, gesture_id, eye, target, act
         box([x-0.16, 0.48, z], [0.22, 0.78, 0.25], 3, entity, 5)
         box([x+0.16, 0.48, z], [0.22, 0.78, 0.25], 3, entity, 6)
         box([x, 1.38, z-0.27], [0.42, 0.56, 0.18], 5, entity, 7)
+        # Additional independently articulated segments; all remain consumer-owned presentation geometry.
+        box([x-0.38, 0.96, z], [0.16, 0.38, 0.17], palette, entity, 8)
+        box([x+0.38, 0.96, z], [0.16, 0.38, 0.17], palette, entity, 9)
+        box([x-0.16, 0.12, z], [0.18, 0.42, 0.20], 3, entity, 10)
+        box([x+0.16, 0.12, z], [0.18, 0.42, 0.20], 3, entity, 11)
+        box([x, 1.72, z], [0.16, 0.22, 0.16], palette, entity, 12)
     for prop in props:
         entity = next_entity
         next_entity += 1
