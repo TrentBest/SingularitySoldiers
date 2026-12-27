@@ -119,20 +119,36 @@ function applyGestureMotion(scene, submission, elapsedMs) {
     const leftHip=[pelvis[0]-.15,pelvis[1]-.05,pelvis[2]];
     const rightHip=[pelvis[0]+.15,pelvis[1]-.05,pelvis[2]];
     const leftShoulder=shoulder("left"), rightShoulder=shoulder("right");
+    const elbow=(shoulderPoint,hand)=>hand?shoulderPoint.map((value,index)=>value+(hand[index]-value)*.52):null;
+    const knee=(hip,foot)=>foot?hip.map((value,index)=>value+(foot[index]-value)*.54):null;
+    const leftElbow=elbow(leftShoulder,leftHand), rightElbow=elbow(rightShoulder,rightHand);
+    const leftKnee=knee(leftHip,leftFoot), rightKnee=knee(rightHip,rightFoot);
+    const headCenter=head?[head[0],head[1]+.2,head[2]]:[pelvis[0],pelvis[1]+.95,pelvis[2]+.04];
+    const neckBase=[pelvis[0],pelvis[1]+.72,pelvis[2]];
     const localPositions={
       pelvis:[pelvis[0],pelvis[1]+.35,pelvis[2]],
-      head:head?[head[0],head[1]+.2,head[2]]:[pelvis[0],pelvis[1]+.95,pelvis[2]+.04],
-      leftArm:leftHand?midpoint(leftShoulder,leftHand):null,
-      rightArm:rightHand?midpoint(rightShoulder,rightHand):null,
-      leftLeg:leftFoot?midpoint(leftHip,leftFoot):null,
-      rightLeg:rightFoot?midpoint(rightHip,rightFoot):null,
+      head:headCenter,
+      leftArm:leftElbow?midpoint(leftShoulder,leftElbow):null,
+      rightArm:rightElbow?midpoint(rightShoulder,rightElbow):null,
+      leftForearm:leftHand&&leftElbow?midpoint(leftElbow,leftHand):null,
+      rightForearm:rightHand&&rightElbow?midpoint(rightElbow,rightHand):null,
+      leftLeg:leftKnee?midpoint(leftHip,leftKnee):null,
+      rightLeg:rightKnee?midpoint(rightHip,rightKnee):null,
+      leftShin:leftFoot&&leftKnee?midpoint(leftKnee,leftFoot):null,
+      rightShin:rightFoot&&rightKnee?midpoint(rightKnee,rightFoot):null,
+      neck:midpoint(neckBase,headCenter),
       pack:[pelvis[0],pelvis[1]+.45,pelvis[2]-.27]
     };
     const localSegments={
-      leftArm:leftHand?[leftShoulder,leftHand]:null,
-      rightArm:rightHand?[rightShoulder,rightHand]:null,
-      leftLeg:leftFoot?[leftHip,leftFoot]:null,
-      rightLeg:rightFoot?[rightHip,rightFoot]:null
+      leftArm:leftElbow?[leftShoulder,leftElbow]:null,
+      rightArm:rightElbow?[rightShoulder,rightElbow]:null,
+      leftForearm:leftHand&&leftElbow?[leftElbow,leftHand]:null,
+      rightForearm:rightHand&&rightElbow?[rightElbow,rightHand]:null,
+      leftLeg:leftKnee?[leftHip,leftKnee]:null,
+      rightLeg:rightKnee?[rightHip,rightKnee]:null,
+      leftShin:leftFoot&&leftKnee?[leftKnee,leftFoot]:null,
+      rightShin:rightFoot&&rightKnee?[rightKnee,rightFoot]:null,
+      neck:[neckBase,headCenter]
     };
     for(const command of submission.commands) {
       if(command.entityId!==rig.entityId)continue;
