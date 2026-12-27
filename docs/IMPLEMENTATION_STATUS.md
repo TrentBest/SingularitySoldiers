@@ -257,3 +257,12 @@ Cross-repository coordination was added to [Gestures #30](https://github.com/Tre
 - Archive Verification passed on the intermediate `1aad1cb` head; final exact-head policy, archive, and Pages workflow results are pending. Do not infer deployment from an earlier run.
 - This does not satisfy the remaining real-device/browser acceptance in issue #6 or the canonical portable Experience consumer acceptance in issue #5. Experiences #74/#55/#84 remain upstream dependencies.
 - NuGet remains frozen; no `master` mutation or branch administration. The bootstrap `main` exception remains unchanged.
+
+
+## Arrival rig-mapping publication confirmation — 2026-12-26
+
+- Published source revision: `db9aac85d7859632c3c9144d462558b99ba76816` on `development`.
+- Publish Soldier Archive [run 51702177646](https://github.com/TrentBest/SingularitySoldiers/actions/runs/51702177646) succeeded. Archive build job `159826479279` validated pinned Gestures/Visualize inputs, Renderer policy artifact, Visualize browser decoder scenes, visitor-script syntax, and the complete staged Pages payload; CiAi deployment job `159826795616` succeeded.
+- [Arrival preview](https://trentbest.github.io/SingularitySoldiers/arrival.html) now contains the endpoint-derived consumer rig mapping. Arms and legs align to Gestures shoulder/hand and hip/foot endpoint pairs; this remains a visual mapping of requested local poses, not physical skeleton or Physics-backed locomotion.
+- Real browser/device WebGPU acceptance and keyboard/screen-reader review remain unverified. CI proves build/decoder validation and deployment, not a visitor's GPU session.
+- No NuGet publication, `master` mutation, branch administration, or portable Experience identity/schema invention occurred.
