@@ -13,6 +13,12 @@ SingularitySoldiers is a **consumer, integration example, and learning experienc
 
 This repository is being revived from an empty GitHub repository. There is no committed Unity implementation here to preserve or claim as working software. The first milestone establishes the consumer boundary, evidence rules, and an interactive browser experience. Live soldier data remains blocked on an authoritative read contract in raWWar ([issue #18](https://github.com/TrentBest/raWWar/issues/18)).
 
+## ✦ Signature Experience — Leap Across Time
+
+The next product direction is **Leap Across Time**: an immersive first-person journey in which the player leaps between soldiers across ancient history, industrial and modern service, near-future possibilities, and far-future science fiction. Each chapter presents a distinct soldier and human dilemma; resolving it earns the next leap. This is not a kill-count campaign. Dilemmas may involve protection, logistics, engineering, communication, navigation, recovery, or difficult choices as well as combat.
+
+GitHub Pages is intended to host the first playable desktop FPS proof. AnyApp desktop and MyVR are intended host targets for the same portable Experience, subject to their actual integration contracts. The current cinematic and historical prototypes are groundwork, not a claim that this cross-era FPS already exists. See [Leap Across Time](docs/EXPERIENCE_LEAP_ACROSS_TIME.md) and [implementation issue #8](https://github.com/TrentBest/SingularitySoldiers/issues/8).
+
 ## ✳️ 00 — Identity
 
 SingularitySoldiers is not a second combat simulator, an isolated character creator, or a collection of disconnected lore pages.
