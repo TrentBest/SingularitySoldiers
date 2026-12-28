@@ -11,6 +11,7 @@ SingularitySoldiers is a consumer/integration example and learning companion for
 
 - [Workshop Stack Review](docs/WORKSHOP_STACK_REVIEW.md) — source-checked ownership map and required provider/host integration gates for the next immersive experience.
 - [The Next Shift](docs/EXPERIENCE_THE_NEXT_SHIFT.md) — playable historical immersion concept; implementation is explicitly gated on the stack review.
+- [Leap Across Time](docs/EXPERIENCE_LEAP_ACROSS_TIME.md) — first-person, cross-era soldier dilemma journey intended for Pages, desktop, and MyVR; product direction and acceptance gates, not yet a playable release.
 - [Living Soldier Experience](docs/LIVING_SOLDIER_EXPERIENCE.md) — applies the Bunnies living-system pattern to soldiers without duplicating raWWar simulation ownership.
 - [Development Preview and Multi-Host Experience](docs/DEVELOPMENT_PREVIEW.md) — continuous `development` Pages preview and the portable Experience → AnyApp/WebApp/MyVR host model.
 - [Canonical portable Experience work](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/84) — Experiences-owned identity, manifest, and immutable artifact handoff.
