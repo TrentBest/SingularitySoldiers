@@ -25,7 +25,7 @@ button:disabled{opacity:.45;cursor:not-allowed}.actions{margin-top:14px}.status{
 <div class="notice"><strong>SCIENCE FICTION · SYNTHETIC SCENARIO.</strong> All systems, people, reports, and procedures are invented for this prototype. This is not real spacecraft guidance, telemetry, or emergency procedure. No real-world operational decisions should be inferred.</div>
 <div class="layout">
 <section class="panel" aria-labelledby="stage-title">
-<div class="tag" id="stage-label">Stage 1 of 6 · Locate</div><h2 id="stage-title">Build a trustworthy picture</h2>
+<div class="tag" id="stage-label" role="status" aria-live="polite">Stage 1 of 6 · Locate</div><h2 id="stage-title" tabindex="-1">Build a trustworthy picture</h2>
 <p id="stage-copy">Three sources disagree. Inspect each one and decide which report should remain marked uncertain.</p>
 <div id="stage-content" class="stack" aria-live="polite"></div>
 <div class="actions" id="stage-actions"></div>
@@ -47,6 +47,7 @@ button:disabled{opacity:.45;cursor:not-allowed}.actions{margin-top:14px}.status{
 (()=>{
 const $=id=>document.getElementById(id);
 const state={step:0,inspected:new Set(),uncertain:"",priorities:[],assignments:{},route:"",verified:false,log:[],event:false,handed:false,completedRuns:[]};
+let lastRenderedStep=state.step;
 const sources=[
  {id:"sensor",name:"Habitat panel",time:"09:10",confidence:"medium",detail:"A pressure trend is reported, but the panel clock is two minutes behind the habitat clock."},
  {id:"liaison",name:"Crew liaison",time:"09:12",confidence:"high",detail:"One crew member confirms they are safe; a second check-in is delayed. No explanation is confirmed."},
@@ -67,6 +68,7 @@ const stages=[
  ["Extract","Verify the route picture","Both choices keep the known-clear south link available. Requesting north-link verification improves the evidence picture but creates a follow-up obligation; declining it preserves team capacity but leaves the north link unknown."],
  ["Recover & debrief","Leave an honest handover","Account for people, decisions, and the one uncertainty that remains."]
 ];$("stage-label").textContent="Stage "+(state.step+1)+" of 6 · "+stages[state.step][0];$("stage-title").textContent=stages[state.step][1];$("stage-copy").textContent=stages[state.step][2];$("feedback").textContent="";
+if(state.step!==lastRenderedStep){lastRenderedStep=state.step;$("stage-title").focus()}
 if(state.step===0){
  sources.forEach(s=>{const d=document.createElement("div");d.className="item";d.innerHTML='<strong>'+s.name+'</strong><p class="muted">Observed '+s.time+' · confidence: '+s.confidence+'</p><p>'+s.detail+'</p>';const b=document.createElement("button");b.textContent=state.inspected.has(s.id)?"Inspected":"Inspect report";b.disabled=state.inspected.has(s.id);b.addEventListener("click",()=>{state.inspected.add(s.id);render()});d.append(b);$("stage-content").append(d)});
  if(state.inspected.size===3){const d=document.createElement("div");d.className="item";d.innerHTML="<strong>Which report remains uncertain?</strong>";sources.forEach(s=>{const b=document.createElement("button");b.textContent=s.name;b.setAttribute("aria-pressed",String(state.uncertain===s.id));b.addEventListener("click",()=>{state.uncertain=s.id;render()});d.append(b)});$("stage-content").append(d)}
