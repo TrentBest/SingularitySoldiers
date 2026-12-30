@@ -9,7 +9,8 @@
 | `index.html` | Archive front door and synthetic personnel/organization teaching records | Across Time, Yuan Host, Outpost, Systems Atlas, Consumer Guide, Training, SURPS Reader | Primary navigation and section anchors |
 | `history.html` | Five-beat historical arrival and six source-linked era studies | Yuan Host reconstruction, source references | Archive link; Skip / Explore now; replay and pause |
 | `imperial-host.html` | Kublai Yuan campaign field reconstruction | Three inspectable campaign landmarks and their source notes | Return to historical archive; skip directly to Field Notes |
-| `outpost.html` | First-person archive terminal / consumer-side fixture experience | Personnel archive, Systems Atlas, Training, Field Manual, StoryBuilder | Existing skip path and explicit return-to-archive links |
+| `outpost.html` | First-person archive terminal / consumer-side fixture experience | Personnel archive, Systems Atlas, Training, Field Manual, StoryBuilder, Quiet Deck | Existing skip path and explicit return-to-archive links |
+| `orbital-rescue.html` | The Quiet Deck: synthetic, evidence-led crew coordination and handover scenario | Replay with a different approach; Leap Chamber / Outpost | Explicit replay and return-to-Leap-Chamber links |
 | `barracks.html` | Local marching/facing training prototype | Outpost, Archive, Field Manual | New skip-to-training-content path |
 | `field-manual.html` | Domain, ownership, and evidence reference | Outpost, Systems Atlas, Barracks, Archive | Existing skip path and section navigation |
 | `integration.html` | Systems Atlas and composition boundaries | Outpost, Consumer Guide, other consumer references | New skip-to-content path and Archive navigation |
@@ -23,6 +24,7 @@
 - Added reduced-motion-aware skip-link transitions and visible focus treatment to the corresponding stylesheets.
 - The history cinematic retains Skip / Explore now, replay, manual next-beat, pause/resume, and no-autoplay behavior when reduced motion is requested.
 - The Yuan Host canvas remains keyboard-focusable; Enter/Space activates the selected landmark, and closing Field Notes restores focus to the initiating control.
+- The Quiet Deck stage label is a polite live status region. Its stage heading is programmatically focusable, and focus moves there only when the scenario advances or replays; selecting an option does not steal focus.
 
 ## Evidence boundary and remaining acceptance
 
