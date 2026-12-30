@@ -1,6 +1,6 @@
 # Implementation Status and Evidence
 
-Update this ledger whenever source, tests, or deployment state changes. Last evidence refresh: 2026-12-29 (UTC); Arrival publication, exact-head archive checks, and the upstream Visualize scene-snapshot browser-export contract were rechecked.
+Update this ledger whenever source, tests, or deployment state changes. Last evidence refresh: 2026-12-30 (UTC). Latest published development checkpoint: `8fec0ea5bf375004ccc50cc894e37c75e9519404`; Archive Verification, Sith Policy, development archive build, and CiAi Pages deployment handoff all succeeded. The visitor-flow audit now includes The Quiet Deck route and its source-level stage-focus behavior. These workflow results do not establish browser/device or assistive-technology acceptance.
 
 ## Repository revival baseline
 
@@ -33,7 +33,7 @@ Update this ledger whenever source, tests, or deployment state changes. Last evi
 | Automated site validation | Exact-head Archive Verification passed on `fbfa639d76b37db59e6d1609595dbb86ba5dddc6` | [Run 50450957285](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50450957285): current source, documentation, local links/assets, visitor-script syntax, and complete Pages payload validation passed; no deployment occurred |
 | Sith Policy | Exact-head read-only policy report passed; expected branch mismatch warning remains | [Run 50450957251](https://github.com/TrentBest/SingularitySoldiers/actions/runs/50450957251): observed refs are `development` + `main`, not `development` + `master`; no mutation performed |
 | CiAi declarations | Implemented; validation pending | [Manifest](../.ciai/repository.json), [progress](../.ciai/progress.json), [integration boundary](CI_AI_INTEGRATION.md); ADP remains null/disabled |
-| GitHub Pages | Continuous development preview configured | Every push to `development` invokes the pinned CiAi Pages handoff after validation, visitor-script syntax checks, and complete payload inspection; deployment outcome is tracked separately from build success |
+| GitHub Pages | Continuous development preview configured; latest deployment confirmed | Commit `8fec0ea5bf375004ccc50cc894e37c75e9519404`: Archive Verification, Sith Policy, build, and pinned CiAi deployment handoff succeeded. This confirms workflow deployment, not independent browser/device acceptance |
 
 ## Evidence rules
 
@@ -43,7 +43,7 @@ A workflow file existing is not proof that it passed. A successful site build is
 
 ## Immediate next steps
 
-1. Complete desktop/mobile browser QA, screen-reader review, historical source review, and dossier relationship/provenance/event-correction review against the exact validated revision.
+1. Complete desktop/mobile browser QA, keyboard-only and screen-reader review, reduced-motion checks, historical source review, and dossier relationship/provenance/event-correction review against the exact validated revision. The source-level Quiet Deck stage-focus behavior is documented in [Visitor Flow Audit](VISITOR_FLOW_AUDIT.md), but still requires runtime acceptance.
 2. Review Soldiers Across Time and the Imperial Host in desktop/mobile browsers; validate historical claims, movement, collision, touch controls, landmark interaction, and reduced-motion behavior.
 3. Review the outpost and Barracks in desktop and mobile browsers; verify movement, collision, terminal selection, marching cadence, facing calls, keyboard focus, and reduced-motion behavior.
 4. Replace the pseudo-3D Yuan Host with the provider-backed spatial 3D consumer experience tracked in [issue #2](https://github.com/TrentBest/SingularitySoldiers/issues/2). Visualize now exposes a generic Experience scene-snapshot → browser-submission v1 export path in its development source; the Yuan Host consumer adapter still needs to map reviewed semantic landmarks to resolved geometry/material resources and ordered commands, then prove the result in a real browser/WebGPU session. Keep the person/team/unit/force design in [Living Soldier Experience](LIVING_SOLDIER_EXPERIENCE.md) conceptual until raWWar and provider contracts are source-backed.
@@ -266,3 +266,11 @@ Cross-repository coordination was added to [Gestures #30](https://github.com/Tre
 - [Arrival preview](https://trentbest.github.io/SingularitySoldiers/arrival.html) now contains the endpoint-derived consumer rig mapping. Arms and legs align to Gestures shoulder/hand and hip/foot endpoint pairs; this remains a visual mapping of requested local poses, not physical skeleton or Physics-backed locomotion.
 - Real browser/device WebGPU acceptance and keyboard/screen-reader review remain unverified. CI proves build/decoder validation and deployment, not a visitor's GPU session.
 - No NuGet publication, `master` mutation, branch administration, or portable Experience identity/schema invention occurred.
+
+
+## Visitor-flow audit publication — 2026-12-30
+
+- Commit [8fec0ea5bf375004ccc50cc894e37c75e9519404](https://github.com/TrentBest/SingularitySoldiers/commit/8fec0ea5bf375004ccc50cc894e37c75e9519404) updates `docs/VISITOR_FLOW_AUDIT.md` with the Quiet Deck visitor route, replay/return paths, and source-level keyboard focus behavior.
+- Exact-head Archive Verification [run 52645688111](https://github.com/TrentBest/SingularitySoldiers/actions/runs/52645688111), Sith Policy [run 52645688108](https://github.com/TrentBest/SingularitySoldiers/actions/runs/52645688108), and Publish Soldier Archive [run 52645688625](https://github.com/TrentBest/SingularitySoldiers/actions/runs/52645688625) succeeded. The publish run's build job `162918252548` and CiAi Pages deployment handoff job `162918572551` both completed successfully.
+- The Quiet Deck remains a deterministic fictional scenario; its source-level focus behavior is not a claim of screen-reader compatibility. Desktop/mobile browser, keyboard-only, and assistive-technology acceptance remain open.
+- The Pages preview continues to publish from `development`. The bootstrap branch discrepancy remains reported and unmodified; no NuGet publication, `master` mutation, branch administration, or ADP enrollment occurred.
